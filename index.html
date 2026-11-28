@@ -1263,17 +1263,18 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
      so the pattern is the same at every scale: zooming in shows the same spiral again. */
   /* Each picture is used once (Jay, 29 Nov 2026: "more of our work, no duplicates"). Frame n shows picture n mod the
      count, so any run of consecutive frames up to the count is all different; G is set so the frames on screen at
-     once (about 75 on a wide screen, not counting specks under 12px, more on big screens, which stay hidden) stay under the count. K keeps the zoom and flow the same speed as before. */
-  const GA=Math.PI*(3-Math.sqrt(5)),G=1.05,LG=Math.log(G),K=Math.log(1.032)/LG,TILE=.4,POOL=260;
+     once (about 45 on a wide screen, not counting specks under 12px, more on big screens, which stay hidden) stay under the count. K keeps the zoom and flow the same speed as before. */
+  const GA=Math.PI*(3-Math.sqrt(5)),G=1.075,LG=Math.log(G),K=Math.log(1.032)/LG,TILE=.48,POOL=260;
   const PORTFOLIO=['adore-flowers','black-knives-catering','chitten-and-co','chuffed-gifts','coastline-pools','damian-mccoy','forth-motors','held',
     'keep-the-change','kewpie-cruises','lauries-traditional-scottish-shortbread','little-big-markets','moonstruck-noosa-direction','tapd-out-plumbing',
-    'thai-thani-papamoa','troy-hall','wealthhealth','yellow-umbrella','arcade','lumin','mebo-videos','pride','tools'];
+    'thai-thani-papamoa','troy-hall','wealthhealth','yellow-umbrella','arcade','lumin','pride'];
   let pool=null,pics=null,preloaded=false;
   function build(){
     const W=window.PBWorkCases;if(!W||!W.list.length)return;
-    /* every desktop screen of each case (its website, dashboard and tools); a case with none shows its brand image */
-    const groups=W.list.map(c=>{const b=(c.shots||[]).filter(x=>x.frame!=='phone'&&x.frame!=='photo'&&x.src).map(x=>x.src+'-800w.webp');
-      return b.length?b:(c.img?[String(c.img).replace('-1600w.','-800w.')]:[])}).filter(g=>g.length);
+    /* each case's website and game screens plus its brand image; no dashboards or tools (Jay, 29 Nov 2026: "Sites,
+       brands, games etc. that look cool in those thumbs"). Volcanic's brand image repeats its website, so it's left out. */
+    const groups=W.list.map(c=>{const b=(c.shots||[]).filter(x=>/\/(site-desktop|game-play)$/.test(x.src||'')).map(x=>x.src+'-800w.webp');
+      if(c.img&&c.slug!=='volcanic-dive-squad')b.push(String(c.img).replace('-1600w.','-800w.'));return b}).filter(g=>g.length);
     PORTFOLIO.forEach(n=>groups.push(['/assets/portfolio/'+n+'.webp']));
     /* spread each client's screens evenly through the run, so the same client never sits side by side */
     pics=[...new Set(groups.flatMap((g,gi)=>g.map((u,i)=>({u,k:(i+.5+gi*.618%1*.5)/g.length}))).sort((a,b)=>a.k-b.k).map(x=>x.u))];
