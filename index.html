@@ -1742,6 +1742,9 @@ document.addEventListener('DOMContentLoaded',function(){
     /* Picked from the hero's "What's up?": a new issue of the articles that fit, then flick to the first one */
     window.PBMag={flush(){const Q=window.PBMagQueue||[];if(!Q.length)return;const {need,label}=Q.pop();Q.length=0;
       posts=need==='look'?all.slice(0,ISSUE):rank(need);picked=need==='look'?'':label;last=posts.length;L.dataset.i=R.dataset.i='';leaves.forEach(o=>{o.fi=o.bi=null});
+      /* the magazine opens below the picker (Jay, 1 Dec 2026), keeping the picker where it is on screen */
+      const wu=document.getElementById('whatsup');
+      if(wu&&wu.nextElementSibling!==sec){const y=wu.getBoundingClientRect().top;wu.after(sec);window.scrollTo({top:scrollY+wu.getBoundingClientRect().top-y,behavior:'instant'})}
       if(still){q=1;render();sec.scrollIntoView({behavior:'auto'});return}
       setH();requestAnimationFrame(()=>{const span=sec.offsetHeight-innerHeight;window.scrollTo({top:sec.offsetTop+span*qRest(1)/qMax(),behavior:'smooth'})})}};
     window.PBMag.flush();
