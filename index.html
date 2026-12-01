@@ -414,8 +414,9 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 .mt:not(.is-live) .mt__card--end{opacity:1}
 .mt:not(.is-live) .mt__spiral{opacity:.4}
 /* ─── FOUND EVERYWHERE (Jay's idea, 19 Nov 2026; built 28 Nov 2026) ───
-   A search bar types a customer's question as you scroll, then sends it out to four windows, one per place people
-   search: Google, Maps, the AI answers and Facebook/Instagram. "Your Business" comes up in each. What each window
+   A search bar types a customer's question as you scroll, then sends it out to ten windows, each drawn in the look
+   of its platform (Jay, 1 Dec 2026): Google, Google AI Mode, Bing, ChatGPT, Maps, the Business Profile, reviews,
+   Facebook, an Instagram profile and an email signature. "Your Business" comes up in each. What each window
    says we do is from the Handled and Tools pages. Wide screens: the windows land round the bar. Phones: they pile up
    under it, newest on top. Reduced motion: the bar and a grid of windows, all still. */
 .fe{position:relative;background:var(--ink-deep);color:var(--paper-base);height:var(--fe-h,360vh)}
@@ -431,37 +432,89 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 .fe__caret{width:2px;height:22px;background:#111;animation:fe-blink 1s steps(1) infinite}
 @keyframes fe-blink{50%{opacity:0}}
 .fe__wins{list-style:none;margin:0;padding:0}
-.fe__win{position:absolute;left:var(--wx,50%);top:var(--wy,50%);width:min(300px,26vw);display:flex;flex-direction:column;border-radius:12px;overflow:hidden;
-  background:#fff;color:#202124;box-shadow:0 24px 60px rgba(0,0,0,.6);opacity:0;transform:translate(-50%,-50%) scale(.2);will-change:transform,opacity}
-.fe__chrome{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#ebe8e1;font-size:var(--t-caption,13px);font-weight:700;letter-spacing:.04em;color:#444}
-.fe__chrome::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9c4b8;box-shadow:12px 0 0 #c9c4b8,24px 0 0 #c9c4b8;margin-right:30px}
-.fe__body{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 16px 14px;min-height:100px}
+.fe__win{position:absolute;left:var(--wx,50%);top:var(--wy,50%);width:var(--fe-ww,250px);display:flex;flex-direction:column;border-radius:12px;overflow:hidden;
+  background:#fff;color:#202124;box-shadow:0 24px 60px rgba(0,0,0,.6);opacity:0;transform:translate(-50%,-50%) scale(.2);will-change:transform,opacity;
+  font-family:Arial,Helvetica,sans-serif;font-size:var(--t-caption,13px);line-height:1.35}
+.fe__chrome{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;background:#ebe8e1;font-size:var(--t-caption,13px);font-weight:700;color:#444;font-family:'Figtree',sans-serif}
+.fe__chrome::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9c4b8;box-shadow:11px 0 0 #c9c4b8,22px 0 0 #c9c4b8;margin-right:26px;flex:0 0 auto}
+.fe__chrome span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fe__body{position:relative;display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px;min-height:112px}
 .fe__body p{margin:0}
-.fe__ln{display:block;height:8px;border-radius:4px;background:#e4e1da}
-.fe__ln--s{width:62%}
-.fe__url{font-size:var(--t-caption,13px);color:#4d5156}
-.fe__link{font-size:var(--t-body,17px);font-weight:600;color:#1a0dab;line-height:1.25}
-.fe__dim{display:flex;flex-direction:column;gap:7px;margin-top:8px;opacity:.6}
+.fe__cap{margin:0;padding:7px 12px;background:#0f1310;color:var(--mint);font-family:'Figtree',sans-serif;font-size:var(--t-caption,13px);font-weight:700;line-height:1.3}
 /* the found result glows mint when its window lands */
-.fe__win .fe__link,.fe__win .fe__place strong,.fe__win .fe__ans strong,.fe__win .fe__post strong{border-radius:4px;transition:box-shadow .6s .2s,background .6s .2s}
-.fe__win.is-lit .fe__link,.fe__win.is-lit .fe__place strong,.fe__win.is-lit .fe__ans strong,.fe__win.is-lit .fe__post strong{background:rgba(6,204,93,.16);box-shadow:0 0 0 4px rgba(6,204,93,.16)}
-.fe__map{background:linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),linear-gradient(0deg,transparent 58%,#fff 58% 63%,transparent 63%),linear-gradient(28deg,transparent 30%,#f7e7b0 30% 34%,transparent 34%),#e6efe0;justify-content:flex-end}
-.fe__pinmark{position:absolute;left:58%;top:16px;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#06CC5D;box-shadow:0 4px 8px rgba(0,0,0,.3)}
-.fe__place{display:flex;flex-direction:column;gap:2px;margin-top:30px;padding:10px 12px;border-radius:10px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:var(--t-caption,13px);color:#4d5156}
+.fe__hit{border-radius:4px;transition:box-shadow .6s .2s,background .6s .2s}
+.fe__win.is-lit .fe__hit{background:rgba(6,204,93,.18);box-shadow:0 0 0 4px rgba(6,204,93,.18)}
+.fe__fav{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-3px;border-radius:50%;background:#050505;box-shadow:inset 0 0 0 4px #050505,inset 0 0 0 14px #06CC5D}
+.fe__url{color:#4d5156;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fe__link{font-size:var(--t-small,15px);color:#1a0dab;line-height:1.25;align-self:flex-start}
+.fe__snip{color:#4d5156}
+.fe__stars{font-style:normal;color:#fbbc04;letter-spacing:-1px}
+.fe__av{display:inline-block;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#050505;box-shadow:inset 0 0 0 7px #050505,inset 0 0 0 30px #06CC5D}
+/* Google */
+.fe__glogo{font-family:'Product Sans',Arial,sans-serif;font-size:var(--t-h4,18px);font-weight:700;letter-spacing:-.5px;align-self:center}
+.fe__glogo b:nth-child(1),.fe__glogo b:nth-child(4){color:#4285f4}.fe__glogo b:nth-child(2),.fe__glogo b:nth-child(6){color:#ea4335}.fe__glogo b:nth-child(3){color:#fbbc04}.fe__glogo b:nth-child(5){color:#34a853}
+.fe__pill{border:1px solid #dfe1e5;border-radius:999px;padding:4px 12px;color:#202124;box-shadow:0 1px 4px rgba(32,33,36,.15);margin-bottom:4px!important}
+/* Google AI Mode */
+.fe__aim{display:flex;align-items:center;gap:6px;font-weight:700;color:#1f1f1f}
+.fe__spark{width:14px;height:14px;background:conic-gradient(#4285f4,#9b72cb,#d96570,#4285f4);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.fe__win--aimode .fe__ask{background:#e9eef6;border-radius:14px 14px 4px 14px}
+.fe__src{display:inline-flex;align-items:center;align-self:flex-start;padding:3px 8px;border-radius:999px;background:#f0f4f9;color:#444}
+/* Bing */
+.fe__blogo{display:flex;align-items:center;gap:6px;font-family:'Segoe UI',Arial,sans-serif;font-size:var(--t-small,15px);color:#444}
+.fe__bmark{width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,#37bdff,#0078d4 50%,#26d07c)}
+.fe__win--bing .fe__link{color:#001ba0;font-family:'Segoe UI',Arial,sans-serif}
+.fe__win--bing .fe__url{color:#006d21}
+/* ChatGPT */
+.fe__ask{align-self:flex-end;max-width:88%;padding:6px 10px;border-radius:16px;background:#f4f4f4;color:#0d0d0d}
+.fe__ans{color:#0d0d0d}
+.fe__ans strong{color:#0d0d0d}
+.fe__input{margin-top:auto!important;border:1px solid #e3e3e3;border-radius:999px;padding:4px 12px;color:#8f8f8f;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+/* Maps */
+.fe__map{background:linear-gradient(90deg,transparent 46%,#fff 46% 51%,transparent 51%),linear-gradient(0deg,transparent 60%,#fff 60% 64%,transparent 64%),
+  linear-gradient(28deg,transparent 30%,#fde293 30% 33%,transparent 33%),radial-gradient(40% 35% at 18% 20%,#c8e6c9 98%,transparent),radial-gradient(30% 40% at 95% 90%,#aadaff 98%,transparent),#e8eaed;justify-content:flex-end}
+.fe__pinmark{position:absolute;left:58%;top:12px;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ea4335;box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.fe__pinmark::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#a50e0e}
+.fe__place{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:10px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15);color:#4d5156}
 .fe__place strong{font-size:var(--t-small,15px);color:#202124;align-self:flex-start}
-.fe__btns{display:flex;gap:6px;margin-top:4px}
-.fe__btns i{font-style:normal;font-weight:700;color:#04A64A;border:1px solid #cfe9d9;border-radius:999px;padding:2px 10px}
-.fe__win--ai .fe__body{background:#f7f7f8}
-.fe__ask{align-self:flex-end;max-width:85%;padding:7px 12px;border-radius:14px 14px 4px 14px;background:#e6e6ea;font-size:var(--t-caption,13px)}
-.fe__ans{font-size:var(--t-small,15px);line-height:1.4}
-.fe__ans strong{color:#111}
-.fe__post{display:flex;align-items:center;gap:8px;font-size:var(--t-small,15px)}
+/* Business Profile */
+.fe__photos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3px;height:38px;margin:-10px -12px 2px;border-bottom:1px solid #eee}
+.fe__photos span{background:linear-gradient(135deg,#2d3a31,#0b0b0b)}.fe__photos span:nth-child(2){background:linear-gradient(160deg,#d9d4c9,#8c8577)}.fe__photos span:nth-child(3){background:linear-gradient(160deg,#06CC5D,#03703a)}
+.fe__gname{font-size:var(--t-small,15px);color:#202124;align-self:flex-start;font-weight:400}
+.fe__rate,.fe__meta{color:#4d5156}.fe__meta em{font-style:normal;color:#188038}
+.fe__acts{display:flex;gap:5px;margin-top:2px}
+.fe__acts i{font-style:normal;color:#0b57d0;border:1px solid #c4c7c5;border-radius:999px;padding:2px 8px;font-weight:700}
+/* Reviews */
+.fe__who{display:flex;align-items:center;gap:8px}
+.fe__who span:last-child{display:flex;flex-direction:column}
+.fe__face{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#7b1fa2;color:#fff;font-weight:700}
+.fe__rtext{color:#202124}
+.fe__reply{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border-left:3px solid #dadce0;background:#f8f9fa;color:#4d5156}
+.fe__reply b{color:#202124;align-self:flex-start}
+/* Facebook */
+.fe__win--meta .fe__chrome{background:#1877f2;color:#fff}.fe__win--meta .fe__chrome::before{background:#8fb8f7;box-shadow:11px 0 0 #8fb8f7,22px 0 0 #8fb8f7}
+.fe__post{display:flex;align-items:center;gap:8px}
 .fe__post span:last-child{display:flex;flex-direction:column;line-height:1.2}
-.fe__post small{font-size:var(--t-caption,13px);color:#65676b}
-.fe__av{width:30px;height:30px;border-radius:50%;background:#050505;box-shadow:inset 0 0 0 7px #050505,inset 0 0 0 30px #06CC5D}
-.fe__img{height:46px;border-radius:6px;background:linear-gradient(135deg,#1d2b22,#0b0b0b 60%,#06CC5D)}
-.fe__msg{align-self:flex-start;font-size:var(--t-caption,13px);font-weight:700;color:#0866ff;background:#e7f0ff;border-radius:6px;padding:4px 10px}
-.fe__cap{margin:0;padding:8px 16px;background:#0f1310;color:var(--mint);font-size:var(--t-caption,13px);font-weight:700;letter-spacing:.03em;line-height:1.35}
+.fe__post strong{color:#050505;align-self:flex-start}
+.fe__post small{color:#65676b;font-size:var(--t-caption,13px)}
+.fe__img{height:44px;border-radius:6px;background:linear-gradient(135deg,#1d2b22,#0b0b0b 60%,#06CC5D)}
+.fe__msg{align-self:flex-start;font-weight:700;color:#0866ff;background:#e7f0ff;border-radius:6px;padding:3px 10px}
+/* Instagram */
+.fe__ig{display:flex;align-items:center;gap:12px}
+.fe__ring{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
+.fe__ring .fe__av{width:34px;height:34px;border:2px solid #fff;box-shadow:inset 0 0 0 8px #050505,inset 0 0 0 30px #06CC5D}
+.fe__stats{display:flex;gap:10px;color:#262626}
+.fe__stats span{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.fe__handle{color:#262626;align-self:flex-start}
+.fe__bio{color:#262626}
+.fe__follow{align-self:stretch;text-align:center;background:#0095f6;color:#fff;font-weight:700;border-radius:8px;padding:3px 0}
+/* Email signature */
+.fe__mhead{color:#202124}
+.fe__mtext{color:#4d5156}
+.fe__sig{display:flex;align-items:center;gap:8px;margin-top:4px;padding-top:8px;border-top:1px solid #eee}
+.fe__sig>span:last-child{display:flex;flex-direction:column;line-height:1.25;color:#4d5156}
+.fe__sig b{color:#202124}
+.fe__sig strong{color:#04A64A;align-self:flex-start}
+.fe__sig small{font-size:var(--t-caption,13px)}
 @media(max-width:760px){
   .fe__pin{padding-top:calc(var(--header-height) + 20px)}
   .fe__bar{top:34px;height:50px;font-size:var(--t-small,15px)}
@@ -469,12 +522,12 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 }
 @media(min-width:761px) and (max-height:760px){.fe__pin{padding-top:calc(var(--header-height) + 20px)}.fe__stage{margin-bottom:12px}}
 @media (prefers-reduced-motion:reduce){.fe__caret{animation:none}}
-/* Reduced motion, or no script: the bar and the four windows in a grid */
+/* Reduced motion, or no script: the bar and the windows in a grid */
 .fe.is-still,.fe:not(.is-live){height:auto}
 .fe.is-still .fe__pin,.fe:not(.is-live) .fe__pin{position:static;height:auto;overflow:visible;padding-bottom:56px}
 .fe.is-still .fe__stage,.fe:not(.is-live) .fe__stage{display:flex;flex-direction:column;align-items:center;gap:28px;margin-top:32px}
 .fe.is-still .fe__bar,.fe:not(.is-live) .fe__bar{position:relative;left:auto;top:auto;transform:none}
-.fe.is-still .fe__wins,.fe:not(.is-live) .fe__wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,300px));justify-content:center;gap:20px;width:100%;max-width:680px;padding:0 16px}
+.fe.is-still .fe__wins,.fe:not(.is-live) .fe__wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,280px));justify-content:center;gap:20px;width:100%;max-width:1200px;padding:0 16px}
 .fe.is-still .fe__win,.fe:not(.is-live) .fe__win{position:relative;left:auto;top:auto;width:auto;opacity:1;transform:none}
 
 /* ─── STAND OUT (Jay's idea, 19 Nov 2026; built 28 Nov 2026) ───
@@ -867,10 +920,16 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 <div class="fe__stage">
 <div class="fe__bar" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="fe__q" data-q="electrician near me">electrician near me</span><span class="fe__caret"></span></div>
 <ul class="fe__wins">
-<li class="fe__win fe__win--google"><div class="fe__chrome"><span>Google</span></div><div class="fe__body"><p class="fe__url">yourbusiness.co.nz</p><p class="fe__link">Your Business | Electrician near you</p><span class="fe__ln"></span><span class="fe__ln fe__ln--s"></span><div class="fe__dim"><span class="fe__ln fe__ln--s"></span><span class="fe__ln"></span></div></div><p class="fe__cap">Ranking in Google</p></li>
-<li class="fe__win fe__win--maps"><div class="fe__chrome"><span>Maps</span></div><div class="fe__body fe__map"><span class="fe__pinmark"></span><div class="fe__place"><strong>Your Business</strong><span>Electrician · Open now</span><span class="fe__btns"><i>Call</i><i>Directions</i></span></div></div><p class="fe__cap">Your Maps listing, and a reply drafted for every Google review</p></li>
-<li class="fe__win fe__win--ai"><div class="fe__chrome"><span>AI answers</span></div><div class="fe__body"><p class="fe__ask">Who's a good electrician near me?</p><p class="fe__ans"><strong>Your Business</strong> is a good place to start.</p><span class="fe__ln"></span><span class="fe__ln fe__ln--s"></span></div><p class="fe__cap">ChatGPT, Perplexity and Google's AI Overviews</p></li>
-<li class="fe__win fe__win--meta"><div class="fe__chrome"><span>Facebook · Instagram</span></div><div class="fe__body"><div class="fe__post"><span class="fe__av"></span><span><strong>Your Business</strong><small>Sponsored</small></span></div><div class="fe__img"></div><span class="fe__msg">Send message</span></div><p class="fe__cap">Facebook and Instagram, the posting and the paid</p></li>
+<li class="fe__win fe__win--google"><div class="fe__chrome"><span>google.com</span></div><div class="fe__body"><p class="fe__glogo"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></p><p class="fe__pill">electrician near me</p><p class="fe__url"><span class="fe__fav"></span>yourbusiness.co.nz</p><p class="fe__link fe__hit">Your Business | Electrician near you</p><p class="fe__snip">Local, licensed and on time. Free quotes across the Bay.</p></div><p class="fe__cap">Ranking in Google</p></li>
+<li class="fe__win fe__win--aimode"><div class="fe__chrome"><span>Google AI Mode</span></div><div class="fe__body"><p class="fe__aim"><span class="fe__spark"></span>AI Mode</p><p class="fe__ask">Who's a good electrician near me?</p><p class="fe__ans"><strong class="fe__hit">Your Business</strong> is well reviewed locally, with free quotes and same-week jobs.</p><p class="fe__src"><span class="fe__fav"></span>yourbusiness.co.nz</p></div><p class="fe__cap">Google's AI Mode and AI Overviews</p></li>
+<li class="fe__win fe__win--bing"><div class="fe__chrome"><span>bing.com</span></div><div class="fe__body"><p class="fe__blogo"><span class="fe__bmark"></span>Microsoft Bing</p><p class="fe__url"><span class="fe__fav"></span>https://yourbusiness.co.nz</p><p class="fe__link fe__hit">Your Business: Electrician near you</p><p class="fe__snip">Local, licensed and on time. Free quotes across the Bay.</p></div><p class="fe__cap">Ranking in Bing</p></li>
+<li class="fe__win fe__win--ai"><div class="fe__chrome"><span>ChatGPT</span></div><div class="fe__body"><p class="fe__ask">Who's a good electrician near me?</p><p class="fe__ans"><strong class="fe__hit">Your Business</strong> is a good place to start. They're local, licensed and quick to reply.</p><p class="fe__input">Ask anything</p></div><p class="fe__cap">ChatGPT and Perplexity</p></li>
+<li class="fe__win fe__win--maps"><div class="fe__chrome"><span>Google Maps</span></div><div class="fe__body fe__map"><span class="fe__pinmark"></span><div class="fe__place"><strong class="fe__hit">Your Business</strong><span><b>4.9</b> <i class="fe__stars">★★★★★</i> (127)</span><span>Electrician · Open now</span></div></div><p class="fe__cap">Your Maps listing</p></li>
+<li class="fe__win fe__win--gbp"><div class="fe__chrome"><span>Business Profile</span></div><div class="fe__body"><div class="fe__photos"><span></span><span></span><span></span></div><strong class="fe__gname fe__hit">Your Business</strong><span class="fe__rate"><b>4.9</b> <i class="fe__stars">★★★★★</i> 127 reviews</span><span class="fe__meta">Electrician · <em>Open</em> · Closes 5 pm</span><span class="fe__acts"><i>Website</i><i>Directions</i><i>Call</i></span></div><p class="fe__cap">Your Google Business Profile, set up and kept current</p></li>
+<li class="fe__win fe__win--reviews"><div class="fe__chrome"><span>Google reviews</span></div><div class="fe__body"><p class="fe__who"><span class="fe__face">S</span><span><b>Sarah M.</b><i class="fe__stars">★★★★★</i></span></p><p class="fe__rtext">Turned up when they said, fixed it fast, left it tidy.</p><div class="fe__reply"><b class="fe__hit">Response from the owner</b>Thanks Sarah, great to hear. See you next time.</div></div><p class="fe__cap">A reply drafted for every Google review</p></li>
+<li class="fe__win fe__win--meta"><div class="fe__chrome"><span>Facebook</span></div><div class="fe__body"><div class="fe__post"><span class="fe__av"></span><span><strong class="fe__hit">Your Business</strong><small>Sponsored</small></span></div><div class="fe__img"></div><span class="fe__msg">Send message</span></div><p class="fe__cap">Facebook and Instagram, the posting and the paid</p></li>
+<li class="fe__win fe__win--insta"><div class="fe__chrome"><span>Instagram</span></div><div class="fe__body"><div class="fe__ig"><span class="fe__ring"><span class="fe__av"></span></span><span class="fe__stats"><span><b>248</b>posts</span><span><b>3,190</b>followers</span><span><b>512</b>following</span></span></div><strong class="fe__handle fe__hit">yourbusiness</strong><span class="fe__bio">Electrician · Bay of Plenty ⚡ Free quotes</span><span class="fe__follow">Follow</span></div><p class="fe__cap">Social profiles set up to match</p></li>
+<li class="fe__win fe__win--mail"><div class="fe__chrome"><span>Mail</span></div><div class="fe__body"><p class="fe__mhead"><b>Re: Quote for Saturday</b></p><p class="fe__mtext">All booked in. See you at 8.</p><div class="fe__sig"><span class="fe__av"></span><span><b>Sam Smith</b>Owner<strong class="fe__hit">Your Business</strong><small>021 123 4567 · yourbusiness.co.nz</small></span></div></div><p class="fe__cap">Email signatures for the whole team</p></li>
 </ul>
 </div>
 </div>
@@ -905,18 +964,6 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 </div>
 <p class="so__now" aria-hidden="true"></p>
 </div>
-</section>
-<!-- ─── BLOG LIBRARY ─── -->
-<section class="mag" id="blog" aria-labelledby="mag-title">
-<div class="mag__pin">
-<div class="container mag__head">
-<div><div class="section-eyebrow">From the blog</div><h2 class="section-title" id="mag-title">We know our shit.</h2></div>
-<a href="/blog" class="btn btn--outline">All articles</a>
-</div>
-<div class="mag__book" id="magBook" tabindex="0" aria-label="The PlainBlack journal" aria-roledescription="magazine"><div class="mag__pg mag__pg--l" id="magL"></div><div class="mag__pg mag__pg--r" id="magR"></div></div>
-<div class="container mag__nav"><button type="button" class="rv-btn" data-mag="-1">Previous</button><button type="button" class="rv-btn" data-mag="1">Next</button></div>
-</div>
-<dialog class="mag-read" id="magRead" aria-labelledby="magReadTitle"></dialog>
 </section>
 <!-- ─── BE SAFE ─── -->
 <section class="bs" id="safe" aria-labelledby="bs-title">
@@ -1020,6 +1067,19 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 </div>
 </div>
 </div>
+</section>
+
+<!-- ─── BLOG LIBRARY ─── -->
+<section class="mag" id="blog" aria-labelledby="mag-title">
+<div class="mag__pin">
+<div class="container mag__head">
+<div><div class="section-eyebrow">From the blog</div><h2 class="section-title" id="mag-title">We know our shit.</h2></div>
+<a href="/blog" class="btn btn--outline">All articles</a>
+</div>
+<div class="mag__book" id="magBook" tabindex="0" aria-label="The PlainBlack journal" aria-roledescription="magazine"><div class="mag__pg mag__pg--l" id="magL"></div><div class="mag__pg mag__pg--r" id="magR"></div></div>
+<div class="container mag__nav"><button type="button" class="rv-btn" data-mag="-1">Previous</button><button type="button" class="rv-btn" data-mag="1">Next</button></div>
+</div>
+<dialog class="mag-read" id="magRead" aria-labelledby="magReadTitle"></dialog>
 </section>
 
 <!-- ─── FOOTER ─── -->
@@ -1804,9 +1864,9 @@ document.addEventListener('DOMContentLoaded',function(){
 /* "Found everywhere" (28 Nov 2026). The section holds still while the scroll runs through it:
    0 to .22    the question types into the search bar, a letter at a time
    .24         the bar glows: sent
-   .26 to .8   the four windows fly out of the bar one after another and land (round the bar on wide screens,
+   .26 to .9   the ten windows fly out of the bar one after another and land (round the bar on wide screens,
                piled under it on phones, newest on top); each lights up "Your Business" as it lands
-   .8 to 1     hold
+   .9 to 1     hold
    Reduced motion: .is-still, everything shown at once. */
 (function(){
   const sec=document.getElementById('found');if(!sec)return;
@@ -1815,15 +1875,21 @@ document.addEventListener('DOMContentLoaded',function(){
   const stage=sec.querySelector('.fe__stage'),bar=sec.querySelector('.fe__bar'),q=sec.querySelector('.fe__q'),full=q.dataset.q,wins=[...sec.querySelectorAll('.fe__win')];
   const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,out=t=>1-Math.pow(1-t,3);
   /* where each window lands, as fractions of the stage: wide = round the bar, phone = one spot under it */
-  const WIDE=[[.2,.25,-3],[.8,.25,2.5],[.2,.75,2],[.8,.75,-2.5]];
-  let phone=false,H=0,W=0,spots=[];
-  /* wide: two columns at the edges with the bar between them, so nothing overlaps on a short laptop screen */
-  function layout(){W=stage.clientWidth;H=stage.clientHeight;phone=W<760;
+  /* wide: three down each side, two above the bar and two below it, in the order they fly out; tilt in degrees */
+  const WIDE=[['L',0,-3],['R',0,2.5],['T',0,2],['B',1,-2],['L',1,2],['R',1,-2.5],['T',1,-1.5],['B',0,1.5],['L',2,-2],['R',2,3]];
+  const TILT=[-2,1.5,-1,2,-1.5,1,-2,1.5,-1,2];
+  let phone=false,H=0,W=0,spots=[],fit=1;
+  function layout(){W=stage.clientWidth;H=stage.clientHeight;phone=W<760;fit=1;
     sec.style.setProperty('--fe-h',pbLen());
     bar.style.width='';
-    if(phone){spots=wins.map((w,i)=>[W/2,H*.48+i*18])}
-    else{const ww=wins[0].offsetWidth,m=Math.max(16,W*.03);bar.style.width=Math.max(260,Math.min(520,W-2*(m+ww)-48))+'px';
-      spots=wins.map((w,i)=>{const h=w.offsetHeight,x=WIDE[i][0]<.5?m+ww/2:W-m-ww/2,y=WIDE[i][1]<.5?Math.max(h/2+4,H*.25):Math.min(H-h/2-4,H*.75);return[x,y]})}
+    if(phone){sec.style.removeProperty('--fe-ww');spots=wins.map((w,i)=>[W/2,H*.5+i*8])}
+    else{const m=Math.max(12,W*.02),ww=Math.round(Math.max(210,Math.min(270,(W-2*m)/5.2)));sec.style.setProperty('--fe-ww',ww+'px');
+      /* a short screen shrinks the windows so three still stack down each side without overlapping */
+      const hmax=Math.max(...wins.map(w=>w.offsetHeight));fit=Math.min(1,(H-12)/(3*hmax+16));
+      const gap=Math.max(8,(W-2*m-5*ww)/4),cx=W/2,by=H/2,bw=Math.max(240,Math.min(460,W-2*(m+ww+gap)-24));bar.style.width=bw+'px';
+      spots=wins.map((w,i)=>{const h=w.offsetHeight*fit,[side,k]=WIDE[i];
+        if(side==='L'||side==='R'){const x=side==='L'?m+ww/2:W-m-ww/2,y=clamp(H*(k+.5)/3,h/2+2,H-h/2-2);return[x,y]}
+        const x=cx+(k?1:-1)*(ww*fit/2+gap/2),y=side==='T'?Math.max(h/2+2,by-34-h/2):Math.min(H-h/2-2,by+34+h/2);return[x,y]})}
     wins.forEach((w,i)=>{w.style.setProperty('--wx',spots[i][0]+'px');w.style.setProperty('--wy',spots[i][1]+'px')})}
   let ps=null,lastU=0;
   function update(){
@@ -1831,16 +1897,16 @@ document.addEventListener('DOMContentLoaded',function(){
     ps=ps==null||Math.abs(pt-ps)>.35?pt:ps+(pt-ps)*(1-Math.exp(-dt/.2));if(Math.abs(pt-ps)<.0002)ps=pt;const p=ps;
     const n=Math.round(clamp(p/.22)*full.length);if(q.textContent.length!==n)q.textContent=full.slice(0,n);
     bar.classList.toggle('is-sent',p>.24);
-    const bx=W/2,by=phone?34:H/2;
+    const bx=W/2,by=phone?34:H/2,STEP=.56/wins.length;
     wins.forEach((w,i)=>{
-      const f=out(clamp((p-.26-i*.13)/.13)),[tx,ty]=spots[i];
-      const dx=(bx-tx)*(1-f),dy=(by-ty)*(1-f),rot=(phone?[-2,1.5,-1,2][i]:WIDE[i][2])*f;
+      const f=out(clamp((p-.26-i*STEP)/.1)),[tx,ty]=spots[i];
+      const dx=(bx-tx)*(1-f),dy=(by-ty)*(1-f),rot=(phone?TILT[i]:WIDE[i][2])*f;
       w.style.opacity=clamp(f*2.5).toFixed(3);
-      w.style.transform=`translate(calc(-50% + ${dx.toFixed(1)}px),calc(-50% + ${dy.toFixed(1)}px)) scale(${lerp(.2,1,f).toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+      w.style.transform=`translate(calc(-50% + ${dx.toFixed(1)}px),calc(-50% + ${dy.toFixed(1)}px)) scale(${(lerp(.2,1,f)*fit).toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
       w.style.zIndex=String(i+1);
       w.classList.toggle('is-lit',f>=.98);
       /* on a phone the ones underneath dim as the next lands on top */
-      w.style.filter=phone?`brightness(${(1-.35*clamp((p-.26-(i+1)*.13)/.13)).toFixed(3)})`:'';
+      w.style.filter=phone?`brightness(${(1-.35*clamp((p-.26-(i+1)*STEP)/.1)).toFixed(3)})`:'';
     });
     if(ps!==pt)kick();
   }
