@@ -611,7 +611,7 @@
      and the dashboard opens a note about it. On only in a frame opened with ?pb-notes=1 (kept for the frame's session, so
      other pages opened in it keep it). The dashboard switches between Note and Browse. Only client.plainblackcreative.com
      is answered. Does nothing for visitors. Show where (25 Nov 2026): the dashboard names a noted part and this page
-     scrolls to it and outlines it. -->
+     scrolls to it and outlines it. Next note (2 Dec 2026): the note shows in a small callout on that part. -->
 <script>
 (function () {
   var DASH = 'https://client.plainblackcreative.com', KEY = 'pb-notes';
@@ -623,10 +623,13 @@
   try { on = sessionStorage.getItem(KEY + '-mode') !== 'browse'; } catch (e) {}
   var css = document.createElement('style');
   css.textContent = '.pbn-hover{outline:2px dashed #2f7cf6!important;outline-offset:3px;cursor:pointer!important}' +
-    '.pbn-picked{outline:3px solid #2f7cf6!important;outline-offset:3px}.pbn-hover *,.pbn-picked *{cursor:pointer!important}';
+    '.pbn-picked{outline:3px solid #2f7cf6!important;outline-offset:3px}.pbn-hover *,.pbn-picked *{cursor:pointer!important}' +
+    '.pbn-tip{position:absolute;z-index:2147483647;box-sizing:border-box;max-width:min(380px,calc(100vw - 16px));margin:0;padding:8px 12px;border-radius:10px;' +
+    'background:#2f7cf6;color:#fff;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}' +
+    '.pbn-tip b{display:block;font-size:13px;font-weight:600;opacity:.85}';
   document.head.appendChild(css);
   var PICK = 'img,video,h1,h2,h3,h4,h5,p,li,blockquote,figure,a,button,label,dt,dd,td,th';
-  var hover = null, picked = null;
+  var hover = null, picked = null, tip = null;
   function say(msg) { window.parent.postMessage(msg, DASH); }
   function block(el) {
     var b = el && el.closest ? el.closest(PICK) : null;
@@ -664,6 +667,27 @@
     });
     return best;
   }
+  /* The callout: the note on the part it is about, above it (below it at the top of the page). */
+  function untip() { if (tip) tip.remove(); tip = null; }
+  function place() {
+    if (!tip || !picked) return;
+    var r = picked.getBoundingClientRect(), sx = window.pageXOffset, sy = window.pageYOffset, w = document.documentElement.clientWidth;
+    var top = r.top + sy - tip.offsetHeight - 10;
+    if (top < sy + 4) top = r.bottom + sy + 10;
+    tip.style.top = Math.round(top) + 'px';
+    tip.style.left = Math.round(Math.max(sx + 8, Math.min(r.left + sx, sx + w - tip.offsetWidth - 8))) + 'px';
+  }
+  function tipOn(d) {
+    untip();
+    if (!picked || !d.note) return;
+    tip = document.createElement('div'); tip.className = 'pbn-tip'; tip.setAttribute('aria-hidden', 'true');
+    var h = document.createElement('b'); h.textContent = String(d.head || 'Note').slice(0, 40);
+    tip.appendChild(h); tip.appendChild(document.createTextNode(String(d.note).slice(0, 180)));
+    document.documentElement.appendChild(tip); place();
+    /* Again once the scroll and any reveal animation have moved the part. */
+    setTimeout(place, 700); setTimeout(place, 1500);
+  }
+  window.addEventListener('resize', place);
   function unhover() { if (hover) hover.classList.remove('pbn-hover'); hover = null; }
   document.addEventListener('mouseover', function (e) {
     if (!on) return;
@@ -675,19 +699,20 @@
     var b = block(e.target); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     if (picked) picked.classList.remove('pbn-picked');
-    picked = b; b.classList.add('pbn-picked');
+    untip(); picked = b; b.classList.add('pbn-picked');
     say({ type: 'pb-note-pick', section: sectionName(b), words: words(b).slice(0, 90), tag: b.tagName.toLowerCase(),
       id: (b.closest('[id]') || {}).id || '', page: here(), title: document.title });
   }, true);
   document.addEventListener('submit', function (e) { if (on) e.preventDefault(); }, true);
   window.addEventListener('message', function (e) {
     if (e.origin !== DASH || !e.data) return;
-    if (e.data.type === 'pb-note-clear') { if (picked) picked.classList.remove('pbn-picked'); picked = null; }
+    if (e.data.type === 'pb-note-clear') { if (picked) picked.classList.remove('pbn-picked'); picked = null; untip(); }
     if (e.data.type === 'pb-note-show') {
       var el = findPart(e.data);
       if (picked) picked.classList.remove('pbn-picked');
       picked = el;
-      if (el) { el.classList.add('pbn-picked'); try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) { el.scrollIntoView(); } }
+      if (el) { el.classList.add('pbn-picked'); tipOn(e.data); } else untip();
+      if (el) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) { el.scrollIntoView(); } }
       say({ type: 'pb-note-shown', found: !!el });
     }
     if (e.data.type === 'pb-note-mode') { on = !!e.data.on; try { sessionStorage.setItem(KEY + '-mode', on ? 'note' : 'browse'); } catch (x) {} if (!on) unhover(); }
