@@ -35,7 +35,7 @@ let pw;
 try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const out = new URL('../assets/work/', import.meta.url);
 
-const HIDE = '[data-hub-demo-bar], :has(> [data-adm-viewback]) { display: none !important; }';
+const HIDE = '[data-hub-demo-bar], :has(> [data-adm-viewback]), .ht-toast, .ht-ring, .ht-tip, .ht-card { display: none !important; }';
 const DESK = { w: 1440, h: 900, dpr: 2, sizes: [1600, 800] };
 const PHONE = { w: 390, h: 844, dpr: 3, mobile: true, sizes: [780, 390] };
 
@@ -113,10 +113,10 @@ const CLIENTS = {
     { name: 'mod-reviews', size: 'desk', open: 'reviews', wait: '(sample)' },
     { name: 'mod-analytics', size: 'desk', open: 'analytics', wait: 'Most-visited pages' },
     { name: 'mod-signatures', size: 'desk', open: 'assets', wait: 'Email signatures' }] },
-  'taca': { on: ['marketing', 'assets', 'letterhead'], demo: { services: ['Tax returns', 'Bookkeeping', 'Business advice', 'Xero setup'] }, views: [
+  /* The Lakes Accountants since 1 Dec 2026. Letterhead left out: it still carries the old Town & Country brand. */
+  'taca': { on: ['marketing', 'assets'], demo: { services: ['Tax returns', 'Bookkeeping', 'Business advice', 'Xero setup'] }, views: [
     { name: 'dash-tool', size: 'desk', open: 'marketing', wait: 'Business cards' },
-    { name: 'dash-phone', size: 'phone' },
-    { name: 'mod-letterhead', size: 'desk', open: 'letterhead', wait: 'TACA letterhead' }] },
+    { name: 'dash-phone', size: 'phone' }] },
   'mcindoe-media': { on: ['assets', 'signatures'], demo: { services: ['Video', 'Photography', 'Event content', 'Design'] }, views: [
     { name: 'dash-desktop', size: 'desk' },
     { name: 'mod-signatures', size: 'desk', open: 'assets', wait: 'Email signatures' }] },
