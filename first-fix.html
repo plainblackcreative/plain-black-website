@@ -1134,26 +1134,14 @@ const VERDICT_C_PLAYBOOK = {
     const url = state.answers.q3;
     if(!url || !(verdict.kind === 'A' || verdict.kind === 'D')) return verdict;
 
-    const systemPrompt = "You are PlainBlack, a small business invention studio in New Zealand and Australia. Voice: plain, direct, lightly irreverent, no jargon, no SaaS-speak, no em dashes (use commas or periods). Tone: like an experienced strategist sitting next to the founder.";
-    const userMsg = [
-      "Replace the generic recommendation below with one that is specific to the URL provided.",
-      "",
-      "URL: " + url,
-      "Stated problem area: " + q1Display(state.answers),
-      "What's winning for them: " + (state.answers.q2.length ? state.answers.q2.map(k => ASSET_LABEL[k] || k).join(', ') : 'nothing yet'),
-      "Their notes: " + (state.answers.q5 || 'none'),
-      "Generic recommendation (rewrite this): " + verdict.recommendation,
-      "",
-      "Constraints:",
-      "- One sentence, 25 to 40 words.",
-      "- Start with a verb (Rewrite, Audit, Name, Write, Pick, etc).",
-      "- Be specific: reference an element, pattern, or detail you can reasonably infer from the URL or their answers.",
-      "- No em dashes. Use commas, periods, or semicolons.",
-      "- Do not say 'I notice' or 'Looking at your site' or anything that sounds like a chatbot.",
-      "- Do not add an explanation or a why. Just the recommendation.",
-      "",
-      "Return ONLY the recommendation sentence. No preamble, no quotes, no markdown."
-    ].join('\n');
+    // The prompt and its instructions live in plainblack-api-proxy (src/prompts.ts, "first-fix").
+    const fields = {
+      url: url,
+      problem: q1Display(state.answers),
+      winning: state.answers.q2.length ? state.answers.q2.map(k => ASSET_LABEL[k] || k).join(', ') : 'nothing yet',
+      notes: state.answers.q5 || 'none',
+      generic: verdict.recommendation
+    };
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), FF_CONFIG.aiTimeoutMs);
@@ -1165,8 +1153,8 @@ const VERDICT_C_PLAYBOOK = {
         body: JSON.stringify({
           model: FF_CONFIG.model,
           max_tokens: 150,
-          system: systemPrompt,
-          messages: [{ role: 'user', content: userMsg }]
+          prompt: 'first-fix',
+          fields: fields
         })
       });
       clearTimeout(timeout);
