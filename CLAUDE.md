@@ -80,10 +80,13 @@ is GitHub. Don't be fooled by any of them:
 
 What is actually true:
 
-- **Build & serve:** GitHub Pages, **legacy Jekyll build**, from the `main` branch, path
-  `/`. Build config is [`_config.yml`](_config.yml). Push to `main` ⇒ GitHub Pages
-  rebuilds ⇒ live. **There is no Cloudflare Pages project.** There is no build step you
-  run locally; Jekyll runs on GitHub's side.
+- **Build & serve:** GitHub Pages, built by the workflow
+  [`.github/workflows/pages.yml`](.github/workflows/pages.yml) since 7 Dec 2026 (the legacy
+  Jekyll build before that). Jekyll builds the site with [`_config.yml`](_config.yml), then
+  `scripts/strip-comments.mjs` removes HTML and CSS comments from the output, so notes in the
+  source never reach the public page source. Merge to `main` ⇒ the workflow builds and
+  deploys ⇒ live. A pull request runs the build only. **There is no Cloudflare Pages
+  project.** There is no build step you run locally.
 - **`main` is protected here: changes arrive by pull request.** Zero approvals are
   required and admins are NOT exempt (checked 2026-09-22), so a direct push is refused
   for everyone. Open a PR and merge it; see Git & editing hygiene above.
@@ -94,7 +97,7 @@ What is actually true:
 - **Cloudflare's only jobs here:** DNS, the CDN/cache proxy on `www`, and edge SSL. It
   does **not** deploy the site.
 - **Check deploy status via GitHub, not Cloudflare:**
-  `gh api repos/plainblackcreative/plain-black-website/pages/builds/latest`.
+  `gh run list --workflow pages.yml --limit 3`.
 - **Cloudflare Workers are a separate thing and ARE real** — the forms/bot/leaderboard/etc.
   are Cloudflare *Workers* deployed manually with `wrangler`. That's genuine Cloudflare,
   but it's Workers, not Pages, and their source is **not** in this repo — it is in
