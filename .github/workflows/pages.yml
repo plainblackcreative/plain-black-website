@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Builds the site with Jekyll (the same build GitHub Pages ran before), removes HTML and CSS comments
-# from the output with scripts/strip-comments.mjs, and publishes it. The source keeps the comments:
+# Builds the site with Jekyll (the same build GitHub Pages ran before), removes HTML, CSS and JS comments
+# from the output with scripts/strip-comments.mjs, adds the PlainBlack welcome line, and publishes it. The source keeps the comments:
 # they are internal notes (7 Dec 2026). A pull request runs the build only; a push to main deploys.
 
 on:
@@ -36,7 +36,7 @@ jobs:
       - name: Remove comments
         run: |
           sudo chown -R "$(id -u)" _site
-          node scripts/strip-comments.mjs _site
+          node scripts/strip-comments.mjs _site --welcome "PlainBlack"
 
       - uses: actions/upload-pages-artifact@v3
         with:

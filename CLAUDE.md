@@ -83,7 +83,7 @@ What is actually true:
 - **Build & serve:** GitHub Pages, built by the workflow
   [`.github/workflows/pages.yml`](.github/workflows/pages.yml) since 7 Dec 2026 (the legacy
   Jekyll build before that). Jekyll builds the site with [`_config.yml`](_config.yml), then
-  `scripts/strip-comments.mjs` removes HTML and CSS comments from the output, so notes in the
+  `scripts/strip-comments.mjs` removes HTML, CSS and JS comments from the output and adds the welcome line, so notes in the
   source never reach the public page source. Merge to `main` ⇒ the workflow builds and
   deploys ⇒ live. A pull request runs the build only. **There is no Cloudflare Pages
   project.** There is no build step you run locally.

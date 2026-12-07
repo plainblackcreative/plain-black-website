@@ -82,7 +82,7 @@ node .claude/preview-server.js
 
 ## Deploy flow
 
-- **Site** — the workflow `.github/workflows/pages.yml` builds with Jekyll, removes HTML and CSS comments from the output (`scripts/strip-comments.mjs`), and deploys to **GitHub Pages**. No local build step. Merge to `main` ⇒ the workflow runs ⇒ live. Check status with `gh run list --workflow pages.yml --limit 3` (not the Cloudflare dashboard — Cloudflare is only the DNS/CDN proxy).
+- **Site** — the workflow `.github/workflows/pages.yml` builds with Jekyll, removes HTML, CSS and JS comments from the output and adds the welcome line (`scripts/strip-comments.mjs`), and deploys to **GitHub Pages**. No local build step. Merge to `main` ⇒ the workflow runs ⇒ live. Check status with `gh run list --workflow pages.yml --limit 3` (not the Cloudflare dashboard — Cloudflare is only the DNS/CDN proxy).
 - **Workers** — source is in other repos, not here (see [`WORKERS.md`](WORKERS.md)). Deploy manually from each Worker's own source dir: `cd <source dir> && npx wrangler deploy`. Each Worker's own README (in `plainblack-admin`) has the one-time KV + secret setup.
 
 ### Branch protection (recommended, not yet enabled)

@@ -1,110 +1,281 @@
 #!/usr/bin/env node
-// Removes HTML comments and CSS comments from the published copy of the site.
-// The source keeps them. The Pages workflow runs this on the Jekyll output, so the notes
-// never reach the public page source (Ian's review, 7 Dec 2026).
-//
-// HTML: every <!-- --> outside <script>, <style> and <textarea> goes, and CSS
-// comments inside <style> go. Script contents are left exactly as written.
-// CSS files: every /* */ goes. JS files are not touched.
-//
-// Usage: node scripts/strip-comments.mjs <dir>
-import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
-import { join, extname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+// Removes comments from what a website serves: HTML comments, comments in inline <script> and <style>,
+// and comments in .js and .css files. The source keeps them: they are internal notes (Ian's review,
+// 7 Dec 2026). One comment is added to each page's <head>: the PlainBlack welcome line.
+// Kept: licence comments (/*! ... */, @license, @preserve), IE conditional comments, and the welcome line.
+// No dependencies, so the same file runs in a Cloudflare Pages function and in Node.
 
-// Removes [s, e) from src. When the span is alone on its line(s), the whole
-// line goes with it so no blank line is left behind.
-function cut(src, s, e) {
-  let a = s;
-  while (a > 0 && (src[a - 1] === ' ' || src[a - 1] === '\t')) a--;
-  let b = e;
-  while (b < src.length && (src[b] === ' ' || src[b] === '\t')) b++;
-  const ownLine = (a === 0 || src[a - 1] === '\n') && (b === src.length || src[b] === '\n' || src[b] === '\r');
-  if (ownLine) {
-    if (src[b] === '\r') b++;
-    if (src[b] === '\n') b++;
-    return [a, b];
-  }
-  return [s, e];
+const WELCOME_MARK = 'enjoy the work created by PlainBlack';
+export const welcomeLine = (name) =>
+  `<!-- Welcome to the ${name} website. Have a look around the code and ${WELCOME_MARK}. plainblackcreative.com -->`;
+const keepBlock = (text) => /^\/\*!|@license|@preserve/i.test(text);
+
+// Applies edits [{ s, e, r }] (replace src[s..e) with r), given in order and not overlapping.
+function apply(src, edits) {
+  if (!edits.length) return src;
+  let out = '';
+  let at = 0;
+  for (const { s, e, r } of edits) { out += src.slice(at, s) + r; at = e; }
+  return out + src.slice(at);
 }
 
+const isSpace = (c) => c === ' ' || c === '\t';
+const isNl = (c) => c === '\n' || c === '\r' || c === '\u2028' || c === '\u2029';
+
+// The edit that removes comment [s, e). A comment alone on its line(s) takes the line with it.
+// A comment at the end of a line takes the spaces before it. Code on both sides keeps a separator:
+// a newline if the comment held one (JS semicolon insertion depends on it), else a space if the
+// two sides would otherwise join.
+function removal(src, s, e, sep) {
+  let a = s;
+  while (a > 0 && isSpace(src[a - 1])) a--;
+  let b = e;
+  while (b < src.length && isSpace(src[b])) b++;
+  const lineStart = a === 0 || isNl(src[a - 1]);
+  const lineEnd = b === src.length || isNl(src[b]);
+  if (lineStart && lineEnd) {
+    if (src[b] === '\r' && src[b + 1] === '\n') b += 2;
+    else if (b < src.length) b++;
+    return { s: a, e: b, r: '' };
+  }
+  if (lineEnd) return { s: a, e, r: '' };
+  if (lineStart) return { s, e: b, r: '' };
+  if (!sep) return { s, e, r: '' };
+  const text = src.slice(s, e);
+  if (/[\n\r\u2028\u2029]/.test(text)) return { s, e, r: '\n' };
+  if (a < s || b > e) return { s, e, r: '' };
+  return { s, e, r: ' ' };
+}
+
+// ---- CSS ----
 export function stripCss(src) {
-  let out = '';
+  const edits = [];
   let i = 0;
   while (i < src.length) {
     const c = src[i];
     if (c === '"' || c === "'") {
       let j = i + 1;
-      while (j < src.length && src[j] !== c && src[j] !== '\n') j += src[j] === '\\' ? 2 : 1;
-      out += src.slice(i, j + 1);
+      while (j < src.length && src[j] !== c && !isNl(src[j])) j += src[j] === '\\' ? 2 : 1;
       i = j + 1;
     } else if (c === '/' && src[i + 1] === '*') {
       const end = src.indexOf('*/', i + 2);
       const e = end === -1 ? src.length : end + 2;
-      const [a, b] = cut(src, i, e);
-      // Drop the indentation already copied when the whole line goes.
-      if (a < i) out = out.slice(0, out.length - (i - a));
-      // A comment separates tokens, so keep a space where removing it would join two.
-      const before = out[out.length - 1];
-      const after = src[b];
-      if (a === i && before && after && !/\s/.test(before) && !/\s/.test(after)) out += ' ';
-      i = b;
-    } else {
-      out += c;
-      i++;
-    }
+      if (!keepBlock(src.slice(i, e))) edits.push(removal(src, i, e, true));
+      i = e;
+    } else i++;
   }
-  return out;
+  return apply(src, edits);
 }
 
-const RAW = /<(script|style|textarea)\b/gi;
+// ---- JS ----
+// A tokenizer that knows strings, template literals, regular expressions and comments. Whether a "/"
+// starts a regular expression is read from the token before it, the usual rule.
+const REGEX_AFTER_WORD = new Set(['return', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'throw',
+  'case', 'do', 'else', 'yield', 'await', 'extends']);
+const isWordChar = (c) => /[A-Za-z0-9_$\u0080-￿\\]/.test(c);
 
-export function stripHtml(src) {
-  let out = '';
+export function stripJs(src) {
+  const edits = [];
+  const braces = []; // open "{" count inside each ${ } of a template literal
+  let i = 0;
+  let regexOk = true;
+  if (src.startsWith('#!')) { i = src.indexOf('\n'); if (i === -1) return src; }
+
+  // Reads a template literal's text from i (just after ` or a closing }) to its end or the next ${.
+  const template = () => {
+    while (i < src.length) {
+      const c = src[i];
+      if (c === '\\') { i += 2; continue; }
+      if (c === '`') { i++; regexOk = false; return; }
+      if (c === '$' && src[i + 1] === '{') { i += 2; braces.push(0); regexOk = true; return; }
+      i++;
+    }
+  };
+
+  while (i < src.length) {
+    const c = src[i];
+    const n = src[i + 1];
+    if (c === '/' && n === '/') {
+      let e = i + 2;
+      while (e < src.length && !isNl(src[e])) e++;
+      edits.push(removal(src, i, e, true));
+      i = e;
+    } else if (c === '/' && n === '*') {
+      const end = src.indexOf('*/', i + 2);
+      const e = end === -1 ? src.length : end + 2;
+      if (!keepBlock(src.slice(i, e))) edits.push(removal(src, i, e, true));
+      i = e;
+    } else if (c === '/') {
+      if (regexOk) {
+        let j = i + 1;
+        let cls = false;
+        let ok = false;
+        while (j < src.length && !isNl(src[j])) {
+          const d = src[j];
+          if (d === '\\') { j += 2; continue; }
+          if (d === '[') cls = true;
+          else if (d === ']') cls = false;
+          else if (d === '/' && !cls) { ok = true; break; }
+          j++;
+        }
+        if (ok) {
+          j++;
+          while (j < src.length && /[a-z]/i.test(src[j])) j++;
+          i = j;
+          regexOk = false;
+          continue;
+        }
+      }
+      i++;
+      if (src[i] === '=') i++;
+      regexOk = true;
+    } else if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < src.length && src[j] !== c) {
+        if (src[j] === '\\') j += 2;
+        else if (src[j] === '\n') break;
+        else j++;
+      }
+      i = j + 1;
+      regexOk = false;
+    } else if (c === '`') {
+      i++;
+      template();
+    } else if (c === '{') {
+      if (braces.length) braces[braces.length - 1]++;
+      i++;
+      regexOk = true;
+    } else if (c === '}') {
+      i++;
+      if (braces.length && braces[braces.length - 1] === 0) { braces.pop(); template(); continue; }
+      if (braces.length) braces[braces.length - 1]--;
+      regexOk = true;
+    } else if (c === ')' || c === ']') {
+      i++;
+      regexOk = false;
+    } else if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(n))) {
+      i++;
+      while (i < src.length && /[0-9A-Za-z_.]/.test(src[i])) {
+        if ((src[i] === 'e' || src[i] === 'E') && (src[i + 1] === '+' || src[i + 1] === '-')) i++;
+        i++;
+      }
+      regexOk = false;
+    } else if (isWordChar(c)) {
+      let j = i + 1;
+      while (j < src.length && isWordChar(src[j])) j++;
+      const word = src.slice(i, j);
+      const dot = (() => { let k = i - 1; while (k >= 0 && (isSpace(src[k]) || isNl(src[k]))) k--; return src[k] === '.' && src[k - 1] !== '.'; })();
+      regexOk = !dot && REGEX_AFTER_WORD.has(word);
+      i = j;
+    } else if ((c === '+' || c === '-') && n === c) {
+      i += 2;
+      regexOk = false;
+    } else if (isSpace(c) || isNl(c)) {
+      i++;
+    } else {
+      i++;
+      regexOk = true;
+    }
+  }
+  return apply(src, edits);
+}
+
+// ---- HTML ----
+const JS_TYPE = /^\s*(|text\/javascript|application\/javascript|module|text\/ecmascript|application\/ecmascript)\s*$/i;
+const RAW = /<(script|style|textarea|title)\b/gi;
+const keepHtmlComment = (text) => /^<!--\s*\[if |^<!--\s*<!\[endif\]|^<!\[endif\]/i.test(text) || text.includes(WELCOME_MARK);
+
+export function stripHtml(src, welcome) {
+  const edits = [];
   let i = 0;
   while (i < src.length) {
     const com = src.indexOf('<!--', i);
     RAW.lastIndex = i;
     const raw = RAW.exec(src);
     const rawAt = raw ? raw.index : -1;
-    if (com === -1 && rawAt === -1) { out += src.slice(i); break; }
+    if (com === -1 && rawAt === -1) break;
     if (com !== -1 && (rawAt === -1 || com < rawAt)) {
       const end = src.indexOf('-->', com + 4);
       const e = end === -1 ? src.length : end + 3;
-      const [a0, b] = cut(src, com, e);
-      const a = Math.max(a0, i);
-      out += src.slice(i, a);
-      i = b;
+      if (!keepHtmlComment(src.slice(com, e))) {
+        const ed = removal(src, com, e, false);
+        if (edits.length && ed.s < edits[edits.length - 1].e) ed.s = edits[edits.length - 1].e;
+        edits.push(ed);
+      }
+      i = e;
       continue;
     }
     const tag = raw[1].toLowerCase();
     const openEnd = src.indexOf('>', rawAt);
-    if (openEnd === -1) { out += src.slice(i); break; }
+    if (openEnd === -1) break;
     const close = src.toLowerCase().indexOf('</' + tag, openEnd + 1);
     const bodyEnd = close === -1 ? src.length : close;
     const body = src.slice(openEnd + 1, bodyEnd);
-    out += src.slice(i, openEnd + 1) + (tag === 'style' ? stripCss(body) : body);
+    let out = body;
+    if (tag === 'style') out = stripCss(body);
+    else if (tag === 'script') {
+      const type = /\btype\s*=\s*["']?([^"'\s>]*)/i.exec(src.slice(rawAt, openEnd));
+      const hasSrc = /\bsrc\s*=/i.test(src.slice(rawAt, openEnd));
+      if (!hasSrc && JS_TYPE.test(type ? type[1] : '')) out = stripJs(body);
+    }
+    if (out !== body) edits.push({ s: openEnd + 1, e: bodyEnd, r: out });
     i = bodyEnd;
+  }
+  let out = apply(src, edits);
+  if (welcome && !out.includes(WELCOME_MARK)) {
+    const m = /<head(\s[^>]*)?>/i.exec(out);
+    if (m) {
+      const at = m.index + m[0].length;
+      const nl = /^\r?\n([ \t]*)/.exec(out.slice(at));
+      out = out.slice(0, at) + (nl ? '\n' + nl[1] : '') + welcomeLine(welcome) + out.slice(at);
+    }
   }
   return out;
 }
 
-export function stripDir(dir) {
+// Picks the stripper for a content type or file name; null when the file is not HTML, CSS or JS.
+export function stripperFor(typeOrName) {
+  const t = String(typeOrName || '').toLowerCase();
+  if (/text\/html|\.html?$/.test(t)) return 'html';
+  if (/text\/css|\.css$/.test(t)) return 'css';
+  if (/javascript|ecmascript|\.m?js$/.test(t)) return 'js';
+  return null;
+}
+
+export function strip(kind, src, welcome) {
+  if (kind === 'html') return stripHtml(src, welcome);
+  if (kind === 'css') return stripCss(src);
+  if (kind === 'js') return stripJs(src);
+  return src;
+}
+
+// ---- Command line ----
+// node strip-comments.mjs <dir> [--welcome "Business Name"]
+// Rewrites every .html, .css, .js and .mjs file under <dir> in place: run it on a staged or built copy,
+// never on the source.
+import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export function stripDir(dir, welcome) {
   let changed = 0;
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
-    if (statSync(p).isDirectory()) { changed += stripDir(p); continue; }
-    const ext = extname(name).toLowerCase();
-    if (ext !== '.html' && ext !== '.css') continue;
+    if (statSync(p).isDirectory()) { changed += stripDir(p, welcome); continue; }
+    const kind = stripperFor(name);
+    if (!kind) continue;
     const src = readFileSync(p, 'utf8');
-    const out = ext === '.html' ? stripHtml(src) : stripCss(src);
+    const out = strip(kind, src, welcome);
     if (out !== src) { writeFileSync(p, out); changed++; }
   }
   return changed;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const dir = process.argv[2];
-  if (!dir) { console.error('Usage: node scripts/strip-comments.mjs <dir>'); process.exit(1); }
-  console.log(`Comments removed from ${stripDir(dir)} files`);
+  const args = process.argv.slice(2);
+  const w = args.indexOf('--welcome');
+  const welcome = w === -1 ? undefined : args[w + 1];
+  const dir = args.find((a, i) => !a.startsWith('--') && (w === -1 || i !== w + 1));
+  if (!dir) { console.error('Usage: node strip-comments.mjs <dir> [--welcome "Business Name"]'); process.exit(1); }
+  console.log(`Comments removed from ${stripDir(dir, welcome)} files`);
 }
