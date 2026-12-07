@@ -9,7 +9,7 @@ Internal admin lives at **[admin.plainblackcreative.com](https://admin.plainblac
 
 ## Architecture map
 
-The site is a static HTML / CSS / vanilla-JS site **hosted on GitHub Pages** (legacy Jekyll build from `main`, config in [`_config.yml`](_config.yml)). **It is not Cloudflare Pages** — Cloudflare only sits in front of `www` as a DNS/CDN proxy. See [CLAUDE.md](CLAUDE.md) → "Hosting & deploy" for the full, evidence-backed breakdown and why past sessions kept getting this wrong. Dynamic features (leaderboard, forms, tools) are backed by small Cloudflare *Workers* (a separate service from Pages), each holding their own secrets in Cloudflare and never in the repo.
+The site is a static HTML / CSS / vanilla-JS site **hosted on GitHub Pages** (Jekyll, built and deployed from `main` by [`.github/workflows/pages.yml`](.github/workflows/pages.yml), config in [`_config.yml`](_config.yml)). **It is not Cloudflare Pages** — Cloudflare only sits in front of `www` as a DNS/CDN proxy. See [CLAUDE.md](CLAUDE.md) → "Hosting & deploy" for the full, evidence-backed breakdown and why past sessions kept getting this wrong. Dynamic features (leaderboard, forms, tools) are backed by small Cloudflare *Workers* (a separate service from Pages), each holding their own secrets in Cloudflare and never in the repo.
 
 ```
 www.plainblackcreative.com  ──┬─▶  GitHub Pages (this repo, main branch, Jekyll, auto-builds)
@@ -82,7 +82,7 @@ node .claude/preview-server.js
 
 ## Deploy flow
 
-- **Site** — **GitHub Pages** builds (Jekyll) and deploys from `main`. No local build step; no CI script. Push to `main` ⇒ GitHub Pages rebuilds ⇒ live. Check status with `gh api repos/plainblackcreative/plain-black-website/pages/builds/latest` (not the Cloudflare dashboard — Cloudflare is only the DNS/CDN proxy).
+- **Site** — the workflow `.github/workflows/pages.yml` builds with Jekyll, removes HTML and CSS comments from the output (`scripts/strip-comments.mjs`), and deploys to **GitHub Pages**. No local build step. Merge to `main` ⇒ the workflow runs ⇒ live. Check status with `gh run list --workflow pages.yml --limit 3` (not the Cloudflare dashboard — Cloudflare is only the DNS/CDN proxy).
 - **Workers** — source is in other repos, not here (see [`WORKERS.md`](WORKERS.md)). Deploy manually from each Worker's own source dir: `cd <source dir> && npx wrangler deploy`. Each Worker's own README (in `plainblack-admin`) has the one-time KV + secret setup.
 
 ### Branch protection (recommended, not yet enabled)
