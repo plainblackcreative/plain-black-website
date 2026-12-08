@@ -134,7 +134,17 @@ const CLIENTS = {
   'mane': { on: ['shop', 'orders', 'till'], demo: { services: ['Knitwear', 'Denim', 'Shirts', 'Outerwear'] }, views: [
     { name: 'mod-shop', size: 'desk', open: 'shop', wait: 'Merino crew knit' },
     { name: 'mod-orders', size: 'desk', open: 'orders', wait: 'Merino crew knit' },
-    { name: 'mod-till', size: 'desk', open: 'till', wait: 'Suede chukka boots' }] }
+    { name: 'mod-till', size: 'desk', open: 'till', wait: 'Suede chukka boots' }] },
+  /* Website-only cards, added 8 Dec 2026: their live sites, no dashboard views. */
+  'black-knives-catering': { views: [] },
+  'hammond-floorings': { views: [] },
+  'troy-hall': { views: [] },
+  'spreyton-cricket-club': { views: [] },
+  'anas-swirl-frost': { views: [] },
+  'bmb-barbers': { views: [] },
+  'coastline-pools': { views: [] },
+  'sussit': { views: [] },
+  'nickis-eggs': { views: [] }
 };
 
 const browser = await pw.chromium.launch();
