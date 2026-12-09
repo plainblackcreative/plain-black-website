@@ -740,7 +740,9 @@ document.querySelectorAll('.bs-faq-q').forEach(btn => {
      and the dashboard opens a note about it. On only in a frame opened with ?pb-notes=1 (kept for the frame's session, so
      other pages opened in it keep it). The dashboard switches between Note and Browse. Only client.plainblackcreative.com
      is answered. Does nothing for visitors. Show where (25 Nov 2026): the dashboard names a noted part and this page
-     scrolls to it and outlines it. Next note (2 Dec 2026): the note shows in a small callout on that part. -->
+     scrolls to it and outlines it. Next note (2 Dec 2026): the note shows in a small callout on that part. Exact spot
+     (9 Dec 2026): a click also sends the part's place in the page (path) and where in it was clicked (at), and Show
+     where goes back to that very part, with a dot where they clicked; a note without them is found by its words. -->
 <script>
 (function () {
   var DASH = 'https://client.plainblackcreative.com', KEY = 'pb-notes';
@@ -755,10 +757,12 @@ document.querySelectorAll('.bs-faq-q').forEach(btn => {
     '.pbn-picked{outline:3px solid #2f7cf6!important;outline-offset:3px}.pbn-hover *,.pbn-picked *{cursor:pointer!important}' +
     '.pbn-tip{position:absolute;z-index:2147483647;box-sizing:border-box;max-width:min(380px,calc(100vw - 16px));margin:0;padding:8px 12px;border-radius:10px;' +
     'background:#2f7cf6;color:#fff;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}' +
-    '.pbn-tip b{display:block;font-size:13px;font-weight:600;opacity:.85}';
+    '.pbn-tip b{display:block;font-size:13px;font-weight:600;opacity:.85}' +
+    '.pbn-dot{position:absolute;z-index:2147483646;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#2f7cf6;border:3px solid #fff;' +
+    'box-shadow:0 0 0 2px #2f7cf6,0 4px 12px rgba(0,0,0,.3);pointer-events:none}';
   document.head.appendChild(css);
   var PICK = 'img,video,h1,h2,h3,h4,h5,p,li,blockquote,figure,a,button,label,dt,dd,td,th';
-  var hover = null, picked = null, tip = null;
+  var hover = null, picked = null, tip = null, dot = null, dotAt = null;
   function say(msg) { window.parent.postMessage(msg, DASH); }
   function block(el) {
     var b = el && el.closest ? el.closest(PICK) : null;
@@ -785,8 +789,24 @@ document.querySelectorAll('.bs-faq-q').forEach(btn => {
   function here() { return location.pathname + location.search.replace(/([?&])pb-notes=1(&|$)/, '$1').replace(/[?&]$/, ''); }
   function norm(s) { return String(s || '').replace(/\s+/g, ' ').replace(/…$/, '').trim().toLowerCase(); }
   function seen(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
-  /* The part a note is about: what a click would pick whose words start with the note's, shown first, in its section. */
+  /* The part's place in the page: each element's position among its parent's elements, from <body> down ("3.0.2"). */
+  function pathOf(el) {
+    var out = [];
+    for (var n = el; n && n !== document.body && n.parentElement; n = n.parentElement) out.unshift([].indexOf.call(n.parentElement.children, n));
+    return n === document.body ? out.join('.') : '';
+  }
+  function byPath(p) {
+    if (!/^\d+(\.\d+)*$/.test(String(p || ''))) return null;
+    var n = document.body;
+    String(p).split('.').forEach(function (i) { n = n && n.children[+i]; });
+    return n || null;
+  }
+  /* The part a note is about: the very part clicked (its path, while it is still the same kind of part with the same
+     words), else what a click would pick whose words start with the note's, shown first, in its section. */
   function findPart(d) {
+    var exact = byPath(d.path);
+    if (exact && block(exact) === exact && (!d.tag || exact.tagName.toLowerCase() === d.tag) &&
+      (!d.words || norm(words(exact).slice(0, 90)).indexOf(norm(d.words)) === 0)) return exact;
     var want = norm(d.words || d.section), sec = norm(d.section), best = null, top = -1;
     if (!want) return null;
     [].forEach.call(document.querySelectorAll(PICK), function (el) {
@@ -797,10 +817,12 @@ document.querySelectorAll('.bs-faq-q').forEach(btn => {
     return best;
   }
   /* The callout: the note on the part it is about, above it (below it at the top of the page). */
-  function untip() { if (tip) tip.remove(); tip = null; }
+  function untip() { if (tip) tip.remove(); tip = null; if (dot) dot.remove(); dot = null; dotAt = null; }
   function place() {
-    if (!tip || !picked) return;
+    if (!picked) return;
     var r = picked.getBoundingClientRect(), sx = window.pageXOffset, sy = window.pageYOffset, w = document.documentElement.clientWidth;
+    if (dot && dotAt) { dot.style.left = Math.round(r.left + sx + r.width * dotAt[0] / 100) + 'px'; dot.style.top = Math.round(r.top + sy + r.height * dotAt[1] / 100) + 'px'; }
+    if (!tip) return;
     var top = r.top + sy - tip.offsetHeight - 10;
     if (top < sy + 4) top = r.bottom + sy + 10;
     tip.style.top = Math.round(top) + 'px';
@@ -808,6 +830,12 @@ document.querySelectorAll('.bs-faq-q').forEach(btn => {
   }
   function tipOn(d) {
     untip();
+    var at = String(d.at || '').split(',').map(Number);
+    if (picked && at.length === 2 && at.every(function (v) { return v >= 0 && v <= 100; })) {
+      dotAt = at; dot = document.createElement('div'); dot.className = 'pbn-dot'; dot.setAttribute('aria-hidden', 'true');
+      document.documentElement.appendChild(dot); place();
+      setTimeout(place, 700); setTimeout(place, 1500);
+    }
     if (!picked || !d.note) return;
     tip = document.createElement('div'); tip.className = 'pbn-tip'; tip.setAttribute('aria-hidden', 'true');
     var h = document.createElement('b'); h.textContent = String(d.head || 'Note').slice(0, 40);
@@ -829,8 +857,10 @@ document.querySelectorAll('.bs-faq-q').forEach(btn => {
     e.preventDefault(); e.stopPropagation();
     if (picked) picked.classList.remove('pbn-picked');
     untip(); picked = b; b.classList.add('pbn-picked');
+    var r = b.getBoundingClientRect(), pc = function (v, len) { return len ? Math.max(0, Math.min(100, Math.round(v / len * 100))) : 50; };
     say({ type: 'pb-note-pick', section: sectionName(b), words: words(b).slice(0, 90), tag: b.tagName.toLowerCase(),
-      id: (b.closest('[id]') || {}).id || '', page: here(), title: document.title });
+      id: (b.closest('[id]') || {}).id || '', page: here(), title: document.title,
+      path: pathOf(b), at: pc(e.clientX - r.left, r.width) + ',' + pc(e.clientY - r.top, r.height) });
   }, true);
   document.addEventListener('submit', function (e) { if (on) e.preventDefault(); }, true);
   window.addEventListener('message', function (e) {
@@ -842,7 +872,7 @@ document.querySelectorAll('.bs-faq-q').forEach(btn => {
       picked = el;
       if (el) { el.classList.add('pbn-picked'); tipOn(e.data); } else untip();
       if (el) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) { el.scrollIntoView(); } }
-      say({ type: 'pb-note-shown', found: !!el });
+      say({ type: 'pb-note-shown', found: !!el, exact: !!(el && el === byPath(e.data.path)) });
     }
     if (e.data.type === 'pb-note-mode') { on = !!e.data.on; try { sessionStorage.setItem(KEY + '-mode', on ? 'note' : 'browse'); } catch (x) {} if (!on) unhover(); }
   });
