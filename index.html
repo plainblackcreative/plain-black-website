@@ -226,6 +226,28 @@ text-shadow:0 2px 30px rgba(0,0,0,.6);
   mix-blend-mode:screen;filter:blur(1.5px) drop-shadow(0 0 18px rgba(150,255,190,.9));will-change:transform,opacity}
 .hero-dark__aura svg{display:block;width:100%;height:100%;overflow:visible}
 .hero-dark__white{position:absolute;inset:0;z-index:6;pointer-events:none;background:#fff;opacity:0}
+/* The orbit (14 Dec 2026, Jay): the spiral's frames leave it one after another and join a ring of every current client
+   turning round the PlainBlack moon, which grows out of the full stop (hero scroll script) */
+.hero-orbit{position:absolute;inset:0;pointer-events:none}
+.ho-card{position:absolute;left:0;top:0;width:100px;height:62.5px;margin:-31.25px 0 0 -50px;border-radius:5px;overflow:hidden;background:#0b0b0b;
+  outline:1px solid rgba(6,204,93,.28);box-shadow:0 4px 14px rgba(0,0,0,.55);visibility:hidden;will-change:transform;cursor:grab;pointer-events:auto;touch-action:pan-y}
+.ho-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.ho-card .ho-dim{position:absolute;inset:0;background:#000;opacity:var(--d,0)}
+.hero-dark__pin.is-drag,.hero-dark__pin.is-drag .ho-card{cursor:grabbing}
+.hero-moon{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;z-index:50;pointer-events:none;opacity:0;will-change:transform}
+.hero-moon::before{content:"";position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,rgba(6,204,93,.34) 0%,rgba(6,204,93,.1) 38%,rgba(6,204,93,0) 66%);animation:moon-glow 4.8s ease-in-out infinite}
+.hero-moon img{position:relative;display:block;width:100%;height:100%;animation:moon-pulse 4.8s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(6,204,93,.45))}
+@keyframes moon-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes moon-glow{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+.ho-head{position:absolute;left:max(24px,5vw);top:calc(var(--header-height) + 16px);z-index:95;max-width:52ch;opacity:0;pointer-events:none}
+.ho-head .section-eyebrow{color:var(--mint);margin:0 0 4px}
+.ho-head h2{font-family:var(--font-display);font-size:var(--t-h1,28px);line-height:1.15;margin:0;color:var(--paper-base)}
+.ho-head p{margin:8px 0 0;color:rgba(245,243,239,.68);font-size:var(--t-body,17px)}
+.ho-cap{position:absolute;left:0;right:0;bottom:max(28px,6vh);z-index:95;text-align:center;opacity:0;pointer-events:none;padding:0 16px}
+.ho-cap h3{font-family:var(--font-display);font-size:var(--t-h2,22px);line-height:1.2;margin:0;color:var(--paper-base)}
+.ho-cap p{margin:6px 0 0;color:rgba(245,243,239,.68);font-size:var(--t-small,15px)}
+@media(max-width:600px){.ho-cap{bottom:64px}}
+.hero-dark:not(.is-pinned) .hero-orbit,.hero-dark:not(.is-pinned) .hero-moon,.hero-dark:not(.is-pinned) .ho-head,.hero-dark:not(.is-pinned) .ho-cap{display:none}
 /* The end of the hero: plain white, the PlainBlack dot pops up, then the question. Tapping the dot (or the
    question) opens a short picker; the answer filters the magazine below and flicks it to the suggested article. */
 .hero-end{position:absolute;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;pointer-events:none}
@@ -880,6 +902,10 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 </div>
 </div>
 <div class="hero-dark__strip" aria-hidden="true"></div>
+<div class="hero-moon" aria-hidden="true"><img src="/assets/pb-moon.webp" alt="" decoding="async"></div>
+<div class="hero-orbit" aria-hidden="true"></div>
+<div class="ho-head"><p class="section-eyebrow">Our Work</p><h2>Stuff we do.</h2><p>A selection of brands, websites, and marketing we've built. Strategy, purpose, and a whole lotta heart.</p></div>
+<div class="ho-cap" aria-live="polite"></div>
 
 <div class="container hero-dark__container">
 <div class="hero-dark__left">
@@ -1267,7 +1293,10 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
                the last and a step further out, so the frames fall into many interlocking spiral arms (8, 13, 21...)
                like a sunflower head. The spiral spreads out from the mark, then keeps zooming towards you, turning,
                new frames rising out of the mark as the outer ones pass by
-   .9 to 1     the spiral fades back to black around the mark; "What people say" follows, then the What's up section
+   .72 to .88  the orbit (14 Dec 2026, Jay): frames leave the spiral one after another and join a ring of every current
+               client, turning round the PlainBlack moon, which grows out of the mark and moves to the middle; the rest
+               of the spiral fades
+   .88 to 1    the orbit keeps turning (on its own, with the scroll, or dragged); "What people say" slides up over it
    Reduced motion: one still screen. */
 (function(){
   const hero=document.getElementById('hero');if(!hero)return;
@@ -1331,7 +1360,7 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
   }
   /* the rain keeps falling on its own while the scene is up */
   (function flicker(){requestAnimationFrame(flicker);const now=performance.now();if(now-tick<45||lastO<=0||lastT>=.99)return;tick=now;flick++;drawTangle(lastT,lastO,lastR)})();
-  hero.classList.add('is-pinned');hero.style.setProperty('--hero-h',innerWidth<760?'980vh':'760vh');
+  hero.classList.add('is-pinned');hero.style.setProperty('--hero-h',innerWidth<760?'1080vh':'840vh');
   const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
   /* Logarithmic phyllotaxis: frame n sits at angle n·GA and radius r0·G^n. Frame size grows with radius,
      so the pattern is the same at every scale: zooming in shows the same spiral again. */
@@ -1342,6 +1371,22 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
   const PORTFOLIO=['adore-flowers','black-knives-catering','chitten-and-co','chuffed-gifts','coastline-pools','damian-mccoy','forth-motors','held',
     'keep-the-change','kewpie-cruises','lauries-traditional-scottish-shortbread','little-big-markets','moonstruck-noosa-direction','tapd-out-plumbing',
     'thai-thani-papamoa','troy-hall','wealthhealth','yellow-umbrella','arcade','lumin','pride'];
+  /* every current client (Jay's client list, 14 Dec 2026), one picture each, for the orbit */
+  const WK='/assets/work/',W8='/site-desktop-800w.webp',PF='/assets/portfolio/';
+  const CLIENTS=[
+    ['First Glass Solutions',WK+'first-glass'+W8],['Bradley Roofing',WK+'bradley-roofing'+W8],['Vantage Drones',WK+'vantage-drones'+W8],
+    ['KayCo',PF+'kayco.webp'],['BLST',WK+'blst'+W8],['Mane',WK+'mane'+W8],['MEBO',PF+'mebo-videos.webp'],
+    ['The Lakes Accountants',WK+'taca'+W8],['Spreyton Cricket Club',WK+'spreyton-cricket-club'+W8],['Enchanted Entertainment',WK+'enchanted-entertainment'+W8],
+    ['Hammond Floorings',WK+'hammond-floorings'+W8],['Nana Dunn & Co',WK+'nana-dunn'+W8],['McIndoe Media',WK+'mcindoe-media'+W8],
+    ['Fitnesse',PF+'fitnesse.webp'],['Gigi',WK+'gigi'+W8],['The Marshall Method',WK+'the-marshall-method'+W8],
+    ['Dalka Farmstay','/assets/branding/optimized/dalka-farm-stay-800w.webp'],['Held',PF+'held.webp'],
+    ['Coastline Pools',WK+'coastline-pools'+W8],['Black Knives Catering',WK+'black-knives-catering'+W8],['BMB Barbers',WK+'bmb-barbers'+W8],
+    ['HEX Hybrid Racing',WK+'hex-hybrid-racing'+W8],["Nicki's Eggs",WK+'nickis-eggs'+W8],['Troy Hall Safety',WK+'troy-hall'+W8],
+    ['Volcanic Dive Squad',WK+'volcanic-dive-squad'+W8],['Damian McCoy',PF+'damian-mccoy.webp'],
+    ["Ana's Swirl & Frost",WK+'anas-swirl-frost'+W8],['KC Printing',PF+'kc-printing.webp'],['Taco The Town',PF+'taco-the-town.webp']];
+  const P_M0=.72,P_M1=.88,NO=CLIENTS.length,STEP=360/NO,TILT=-6,SPIN=9;
+  const moon=hero.querySelector('.hero-moon'),orbit=hero.querySelector('.hero-orbit'),oHead=hero.querySelector('.ho-head'),oCap=hero.querySelector('.ho-cap');
+  const LINE={};let oc=null,sel=null,front=-1,drag=0,vel=0,dragging=false,spinT=0;
   let pool=null,pics=null,preloaded=false;
   function build(){
     const W=window.PBWorkCases;if(!W||!W.list.length)return;
@@ -1350,6 +1395,10 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
     const groups=W.list.map(c=>{const b=(c.shots||[]).filter(x=>/\/(site-desktop|game-play)$/.test(x.src||'')).map(x=>x.src+'-800w.webp');
       if(c.img&&c.slug!=='volcanic-dive-squad')b.push(String(c.img).replace('-1600w.','-800w.'));return b}).filter(g=>g.length);
     PORTFOLIO.forEach(n=>groups.push(['/assets/portfolio/'+n+'.webp']));
+    W.list.forEach(c=>{const l={name:c.name,line:c.line};(c.shots||[]).forEach(x=>{LINE[x.src+'-800w.webp']=l});if(c.img)LINE[String(c.img).replace('-1600w.','-800w.')]=l});
+    const inRun=new Set(groups.flat());CLIENTS.forEach(c=>{if(!inRun.has(c[1]))groups.push([c[1]])});
+    oc=CLIENTS.map(c=>{const f=document.createElement('div');f.className='ho-card';const im=document.createElement('img');im.alt='';im.decoding='async';
+      const d=document.createElement('span');d.className='ho-dim';f.append(im,d);orbit.appendChild(f);return{f,im,u:c[1],name:c[0],n:0,v:0}});
     /* spread each client's screens evenly through the run, so the same client never sits side by side */
     pics=[...new Set(groups.flatMap((g,gi)=>g.map((u,i)=>({u,k:(i+.5+gi*.618%1*.5)/g.length}))).sort((a,b)=>a.k-b.k).map(x=>x.u))];
     pool=[];for(let i=0;i<POOL;i++){const f=document.createElement('div');f.className='hs-frame';const im=document.createElement('img');im.alt='';im.decoding='async';f.appendChild(im);strip.appendChild(f);pool.push({f,im,n:null})}
@@ -1382,28 +1431,81 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
     const e=clamp((p-.47)/.49),edge=rm*Math.pow(far*1.25/rm,sm(clamp(e/.26))),u=(e*84+fl)*K,S=Math.exp(LG*u),rot=e*1.85+fl*.022;
     if(pool){
       const r0=rm*.9;
+      orbitFrame(p,pr,mx,my,rm,cx,cy,far,r0,S,rot);
+      const selSet=new Set(sel||[]),stripO=1-sm(clamp((clamp((p-P_M0)/(P_M1-P_M0))-.1)/.6));
       const nLo=Math.ceil(Math.log(rm*.55/(r0*S))/LG),nHi=Math.floor(Math.log(Math.min(edge,far*1.25)/(r0*S))/LG);
       /* each frame keeps its own element as it flows outwards, so pictures never swap mid-flight */
       let k=0;const on=new Set();
-      if(e>0)for(let n=nLo;n<=nHi&&k<POOL;n++,k++){
+      if(e>0&&stripO>0)for(let n=nLo;n<=nHi&&k<POOL;n++,k++){
         const j=((n%POOL)+POOL)%POOL;on.add(j);
         const o=pool[j],rr=r0*S*Math.exp(LG*n),th=n*GA+rot,x=cx+rr*Math.cos(th),y=cy+rr*Math.sin(th),sc=rr*TILE/100;
         if(o.n!==n){o.n=n;o.im.src=pics[((n%pics.length)+pics.length)%pics.length]}
         const born=clamp((rr/rm-.55)/1.1)*clamp((rr*TILE-Math.max(12,pr.width*.008))/4),edgeFade=clamp((edge-rr)/(edge*.15+1));
         o.f.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(th+Math.PI/2).toFixed(4)}rad) scale(${sc.toFixed(4)})`;
-        o.f.style.opacity=(born*edgeFade).toFixed(3);if(!o.v){o.f.style.visibility='visible';o.v=1}
+        o.f.style.opacity=selSet.has(n)?'0':(born*edgeFade*stripO).toFixed(3);if(!o.v){o.f.style.visibility='visible';o.v=1}
       }
       for(let j=0;j<POOL;j++){if(on.has(j))continue;const o=pool[j];if(o.v){o.f.style.visibility='hidden';o.v=0}}
     }
-    strip.style.opacity=(1-sm(clamp((p-.92)/.08))).toFixed(3);
     if(ps!==pt)kick();
   }
+  const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eout=t=>1-Math.pow(1-t,3),wrapDeg=a=>((a%360)+540)%360-180;
+  /* the orbit's size: the ring runs off both sides of the screen, so the front stretch crosses in front of the moon
+     and the far side passes behind it */
+  function geo(pr){const W=pr.width,H=pr.height,narrow=W<700;
+    const cw=Math.round(Math.min(240,Math.max(W*(narrow?.36:.16),H*.14),H*.19)),R=Math.round(Math.max(W*(narrow?1.15:.72),cw*NO/5.6));
+    return{W,H,cw,R,persp:Math.round(R*4),mz:Math.round(Math.min(cw*1.35,H*.3)),cx:W/2,cy:H*(H>W*1.05?.5:.45)}}
+  function orbitFrame(p,pr,mx,my,rm,scx,scy,far,r0,S,rot){
+    if(!oc)return;
+    const g=geo(pr),mu=clamp((p-P_M0)/(P_M1-P_M0));
+    const pose=n=>{const rr=r0*S*Math.exp(LG*n),th=n*GA+rot;return{rr,x:scx+rr*Math.cos(th),y:scy+rr*Math.sin(th),a:(th+Math.PI/2)*180/Math.PI,sc:rr*TILE/100}};
+    if(mu<=0){sel=null;front=-1;moon.style.opacity='0';mark.style.opacity='';oHead.style.opacity=oCap.style.opacity='0';
+      oc.forEach(c=>{if(c.v){c.f.style.visibility='hidden';c.v=0}});return}
+    if(!sel){
+      /* each client's card starts from the spiral frame showing that client right now; a client not on screen
+         rises out of the moon, the way new frames do in the spiral */
+      const lo=Math.ceil(Math.log(rm*.55/(r0*S))/LG),hi=Math.floor(Math.log(far*1.1/(r0*S))/LG),at={};
+      for(let n=lo;n<=hi;n++)at[pics[((n%pics.length)+pics.length)%pics.length]]=n;
+      sel=[];let deep=lo-2;
+      oc.forEach(c=>{const n=at[c.u]!=null?at[c.u]:deep--;sel.push(n);c.n=n;if(!c.im.getAttribute('src'))c.im.src=c.u});
+    }
+    /* the moon grows out of the full stop and moves to the middle */
+    const mm=eio(clamp((mu-.05)/.7)),cx=lerp(mx,g.cx,mm),cy=lerp(my,g.cy,mm),mz=lerp(rm*2,g.mz,eout(clamp((mu-.05)/.75)));
+    moon.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) scale(${(mz/100).toFixed(4)})`;moon.style.opacity='1';mark.style.opacity='0';
+    /* the ring turns while the cards arrive, each meeting its place as it comes round to the front, then keeps turning */
+    const o2=clamp((p-P_M1)/(1-P_M1)),ringRot=-clamp((mu-.3)/.7)*STEP*(NO-1)-o2*STEP*(NO-1)+drag-spinT*SPIN,tau=-TILT*Math.PI/180;
+    let best=0,bz=-1e9;
+    oc.forEach((c,j)=>{
+      if(!c.v){c.f.style.visibility='visible';c.v=1}
+      const q=pose(c.n),t=sm(clamp((mu-.7*j/(NO-1))/.3));
+      const al=(j*STEP+ringRot)*Math.PI/180,X=g.R*Math.sin(al),Z=g.R*Math.cos(al),zz=Z*Math.cos(tau),f=g.persp/(g.persp-zz),ox=X*f,oy=Z*Math.sin(tau)*f;
+      /* travel round a centre that moves from the spiral's to the ring's, so cards sweep into the ring */
+      const ccx=lerp(scx,cx,t),ccy=lerp(scy,cy,t),rs=Math.hypot(q.x-scx,q.y-scy),ts=Math.atan2(q.y-scy,q.x-scx),ro=Math.hypot(ox,oy),to=Math.atan2(oy,ox);
+      let dT=to-ts;dT=((dT%(2*Math.PI))+3*Math.PI)%(2*Math.PI)-Math.PI;
+      const rr=lerp(rs,ro,t),th=ts+dT*t,x=ccx+rr*Math.cos(th),y=ccy+rr*Math.sin(th),sc=lerp(q.sc,g.cw/100*f,t),ga=lerp(wrapDeg(q.a),0,t);
+      c.f.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${ga.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+      c.f.style.setProperty('--d',(clamp((1-Math.cos(al))*.5)*.65*t).toFixed(3));
+      c.f.style.zIndex=String(Math.round(lerp(45,50+zz/g.R*40,t)));
+      if(t>.98&&zz>bz){bz=zz;best=j}
+    });
+    const show=clamp((mu-.8)/.2);oHead.style.opacity=oCap.style.opacity=String(show);
+    if(show>0&&best!==front){front=best;const c=oc[best],l=LINE[c.u];
+      oCap.innerHTML='';const h=document.createElement('h3');h.textContent=c.name;oCap.appendChild(h);
+      if(l&&l.line){const s=document.createElement('p');s.textContent=l.line;oCap.appendChild(s)}}
+  }
+  /* drag the orbit */
+  let dX=0,dT0=0;
+  pin.addEventListener('pointerdown',e=>{if(!e.target.closest('.ho-card'))return;dragging=true;dX=e.clientX;dT0=performance.now();vel=0;pin.classList.add('is-drag');pin.setPointerCapture(e.pointerId)});
+  pin.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-dX,now=performance.now();drag+=dx*.22;vel=dx*.22/Math.max(1,now-dT0)*16;dX=e.clientX;dT0=now;kick()});
+  const endDrag=()=>{if(!dragging)return;dragging=false;pin.classList.remove('is-drag');coast()};
+  pin.addEventListener('pointerup',endDrag);pin.addEventListener('pointercancel',endDrag);
+  function coast(){if(dragging||Math.abs(vel)<.02){vel=0;return}drag+=vel;vel*=.93;kick();requestAnimationFrame(coast)}
   let ps=null,lastU=0;
   window.PBHero={p:0};
-  /* the spiral's own clock: runs only while the spiral is on screen */
+  /* the spiral's own clock, then the orbit's spin: runs only while the hero is on screen. The spiral's drift eases off as
+     the orbit takes over and the orbit's spin eases in, so it never stops moving */
   let flowT=0,flowLast=0;
   (function flow(now){requestAnimationFrame(flow);const p=window.PBHero.p;
-    if(p>.5&&p<.98&&!document.hidden){if(flowLast)flowT+=Math.min(.1,(now-flowLast)/1000);flowLast=now;update()}else flowLast=0})(0);
+    if(p>.5&&!document.hidden&&hero.getBoundingClientRect().bottom>0){if(flowLast){const dt=Math.min(.1,(now-flowLast)/1000),m=sm(clamp((p-P_M0)/(P_M1-P_M0)));flowT+=dt*(1-m);spinT+=dt*m}flowLast=now;update()}else flowLast=0})(0);
   let raf=0;const kick=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update()})};
   addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
   document.addEventListener('DOMContentLoaded',kick);
