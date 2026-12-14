@@ -94,8 +94,18 @@ What is actually true:
   `plainblackcreative.github.io`, **proxied** through Cloudflare (orange cloud → resolves
   to Cloudflare IPs). The apex `plainblackcreative.com` is **DNS-only**, pointing straight
   at GitHub Pages' anycast IPs (`185.199.108–111.153`).
-- **Cloudflare's only jobs here:** DNS, the CDN/cache proxy on `www`, and edge SSL. It
-  does **not** deploy the site.
+- **Cloudflare's only jobs here:** DNS, the CDN/cache proxy on `www`, edge SSL and old-address
+  redirects. It does **not** deploy the site.
+- **Old addresses are forwarded by Cloudflare Redirect Rules on the plainblackcreative.com zone
+  (14 Dec 2026)**, because GitHub Pages has no server-side redirects. Search Console reported 139
+  "Not found (404)" pages. Rules › Redirect Rules, 301s on `www`: Old pages to home (/home,
+  /paraphrase, /save, /faqs); Retired playbooks and Brand Spark to Tools (/playbooks*,
+  /brand-spark); Old tool addresses to Tools (/contact-bouncer and four other root tool
+  addresses, /briefs, to /tools/<name>); Work picture addresses to Work (/assets/work/* without
+  a picture extension); Removed blog posts to Blog; Packages to Services (/packages, /briefs/).
+  7 of 10 rules on the free plan are used. Removing a page here? Add its old address to one of
+  these rules. The admin.plainblackcreative.com addresses in that report sit behind Cloudflare
+  Access and are left as they are.
 - **Check deploy status via GitHub, not Cloudflare:**
   `gh run list --workflow pages.yml --limit 3`.
 - **Cloudflare Workers are a separate thing and ARE real** — the forms/bot/leaderboard/etc.
