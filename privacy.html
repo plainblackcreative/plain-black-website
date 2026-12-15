@@ -300,7 +300,8 @@
 <script>
 (function () {
   var DASH = 'https://client.plainblackcreative.com', KEY = 'pb-notes';
-  if (window.parent === window) return;
+  /* Off in the Edit your website frame (pb-cms-edit), where pb-edit.js answers clicks (15 Dec 2026). */
+  if (window.parent === window || window.name === 'pb-cms-edit') return;
   /* Asked for by ?pb-notes=1, or by the dashboard having opened the frame (a page that rewrites its address drops the ?). */
   var asked = /[?&]pb-notes=1\b/.test(location.search) || document.referrer.indexOf(DASH + '/') === 0;
   try { if (asked) sessionStorage.setItem(KEY, '1'); if (sessionStorage.getItem(KEY) !== '1') return; } catch (e) { if (!asked) return; }
