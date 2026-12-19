@@ -9,7 +9,7 @@
 .cw-dialog{margin:auto;width:min(1180px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:1px solid rgba(245,243,239,0.14);border-radius:var(--radius);background:#0d0d0d;color:var(--paper-base)}
 .cw-dialog::backdrop{background:rgba(0,0,0,0.75)}
 .cw-dialog__inner{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px;padding:32px}
-.cw-dialog__close{position:absolute;top:14px;right:14px;background:rgba(245,243,239,0.08);color:var(--paper-base);border:1px solid rgba(245,243,239,0.18);border-radius:999px;padding:8px 16px;font:inherit;font-size:var(--t-small,15px);cursor:pointer}
+.cw-dialog__close{position:sticky;top:14px;z-index:2;display:block;width:max-content;height:42px;margin:14px 14px -56px auto;background:#1c1c1c;color:var(--paper-base);border:1px solid rgba(245,243,239,0.18);border-radius:999px;padding:8px 16px;font:inherit;font-size:var(--t-small,15px);cursor:pointer}
 .cw-dialog__close:hover{border-color:var(--mint)}
 .cw-dialog__close:focus-visible,.cw-gallery__thumbs button:focus-visible,.cw-dialog a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .cw-dialog h2{font-family:'Figtree',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;font-size:var(--t-h2,22px);line-height:1.2;margin:0 64px 6px 0;color:var(--paper-base)}
@@ -22,6 +22,7 @@
 .cw-built button:hover{border-color:var(--mint)}
 .cw-built button[aria-pressed="true"]{border-color:var(--mint);color:var(--mint)}
 .cw-built button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.cw-dialog__ctx{margin-top:16px}
 .cw-dialog__ctx p+p{margin-top:12px}
 .cw-dialog__ctx strong{display:block;color:var(--paper-base);font-size:var(--t-small,15px);letter-spacing:0.04em;text-transform:uppercase}
 .cw-review{margin:10px 0 0;padding-left:18px;border-left:2px solid var(--mint)}
@@ -49,4 +50,32 @@
 .cw-dialog__inner{grid-template-columns:1fr;padding:64px 18px 24px}
 .cw-gallery{order:-1}
 .cw-gallery__frame{padding:14px}
+}
+.cw-gallery__frame .f-paper{width:100%;border-radius:10px;overflow:hidden;background:#eeebe5;padding:7%}
+.cw-gallery__frame .f-tall{border-radius:10px;overflow:hidden}
+.cw-gallery__frame .f-tall img{width:auto;height:auto;max-width:100%;max-height:min(64vh,620px)}
+.cw-dialog__more{display:inline-block;margin-top:20px;padding:11px 20px;border-radius:999px;background:var(--mint);color:var(--ink-deep,#050505);font-weight:700;text-decoration:none}
+.cw-dialog__more:hover{background:var(--paper-base)}
+/* A brand board in the pop-up: every piece in one grid (BLST, 19 Dec 2026) */
+.cw-board{padding:0 32px 32px}
+.cw-dialog .cw-board h3{margin:0 0 16px;font-size:var(--t-h3,20px)}
+.cw-board__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;grid-template-areas:"logo logo ute ute ute ute" "uni uni cards cards fly fly" "uni uni mag mag fly fly" "share share dash dash inv inv"}
+.cw-board button{display:flex;flex-direction:column;min-width:0;padding:0;font:inherit;text-align:left;color:inherit;border:1px solid rgba(245,243,239,0.12);border-radius:12px;overflow:hidden;background:rgba(20,20,20,0.78);cursor:pointer}
+.cw-board button:hover,.cw-board button[aria-pressed="true"]{border-color:var(--mint)}
+.cw-board button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.bb-pic{flex:1;width:100%;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#161616}
+.bb-pic img{display:block;width:100%;height:auto}
+.bb-cap{display:block;padding:10px 14px 12px;font-size:var(--t-small,15px);line-height:1.4;color:var(--paper-mid)}
+.bb-logo{grid-area:logo}.bb-ute{grid-area:ute}.bb-uni{grid-area:uni}.bb-cards{grid-area:cards}.bb-mag{grid-area:mag}.bb-fly{grid-area:fly}.bb-share{grid-area:share}.bb-dash{grid-area:dash}.bb-inv{grid-area:inv}
+.bb-logo .bb-pic,.bb-ute .bb-pic{background:#eeebe5;padding:24px}
+.bb-uni .bb-pic img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:18% center}
+.bb-cards .bb-pic{background:#34322f}
+.bb-mag .bb-pic,.bb-fly .bb-pic{padding:20px}
+.bb-mag img{border-radius:8px}
+.bb-share .bb-pic,.bb-dash .bb-pic,.bb-inv .bb-pic{flex:none;aspect-ratio:16/10}
+.bb-share img,.bb-dash img,.bb-inv img{height:100%;object-fit:cover;object-position:top}
+@media(max-width:860px){
+.cw-board{padding:0 18px 24px}
+.cw-board__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-template-areas:"logo logo" "ute ute" "uni fly" "cards cards" "mag mag" "share share" "dash dash" "inv inv"}
+.bb-uni .bb-pic{min-height:320px}.bb-fly .bb-pic{padding:12px}
 }
