@@ -22,6 +22,7 @@ they survived the deletion and sat on one machine looking like source. Removed 2
   and `README.md` with one-time setup (KV + secrets).
 - **`~/Studio/platform/pb-forms/`** — the forms Worker, in its own repo.
 - **`~/Studio/platform/pb-api-proxy/`** — the LLM API proxy, in its own repo.
+- **`~/Studio/projects/games-widgets/`** — the arcade Worker, in its own repo with the games it serves.
 - **`~/Studio/plainblack/admin/worker/braindump/`** — internal, called by `pb-cms` (not by the public site).
 
 ## The Workers
@@ -40,7 +41,7 @@ they survived the deletion and sat on one machine looking like source. Removed 2
 | `pb-braindump` | Internal store for `pb-cms` (not called by public site) | `pb-braindump.jkbrownnz.workers.dev` | `plainblack-admin/worker/braindump/` | — | — |
 | `pb-site-edits` | Edit your website: saved words from PlainBlack's dashboard written into the marked pages (11 Oct 2026). Fails open | routes: `www.plainblackcreative.com/` and the marked pages only, listed in its `wrangler.toml` | `plainblack-admin/worker-public/site-edits/` | `PLAINBLACK_EDITS` | none |
 | `pb-geo-block` | **Nothing. Parked, unrouted 2026-07-15.** See "Parked" below | no route | `plainblack-admin/worker-public/geo-block/` | none | none |
-| `pb-arcade` | Unknown. Routed but undocumented, source not recovered yet | route: `admin.plainblackcreative.com/arcade*` | **not on disk** | ? | ? |
+| `pb-arcade` | The Plain Black Arcade: its games, leaderboards and two-phone rooms | route: `admin.plainblackcreative.com/arcade*` | `~/Studio/projects/games-widgets/` (own repo) | `LEADS_KV` (shared with the client portal) | none |
 
 `pb-site-edits` is the one Worker in front of `www` itself. The public marketing site calls: `pb-forms`, `pb-leaderboard`, `pb-briefs`,
 `pb-filler-score`, `pb-microsuite`, `pb-triage`, `plainblack-api-proxy`. `pb-analytics`
@@ -74,14 +75,6 @@ silently re-block the site. Read that README before ever re-routing it.
 **Lesson worth keeping:** a Worker route is invisible to every test you can run from
 home if the rule allowlists home. Check routes, not responses:
 `curl -H "Authorization: Bearer $TOKEN" .../zones/<zone_id>/workers/routes`.
-
-## Undocumented: `pb-arcade`
-
-Routed to `admin.plainblackcreative.com/arcade*` and live, but its source is **not on
-disk anywhere** and it is not otherwise documented. Admin-facing, so lower stakes than
-`pb-geo-block` was. Recover the source (`workers_get_worker_code` or the
-`/accounts/<id>/workers/scripts/pb-arcade` API), commit it next to the others, and fill
-in its row above.
 
 ## Deploy / logs / rollback
 
