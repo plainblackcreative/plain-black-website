@@ -1,13 +1,14 @@
-/* The Work page filter (19 Dec 2026). One wall: All, Websites, Design, Systems.
-   A card is in a filter when it has that attribute (data-websites, data-design, data-systems). The value says what the card
-   shows under that filter, "picture|line|pop-up slide"; an empty part keeps the card's own. So Bradley Roofing is its website
-   under Websites and its roof quote under Systems, and its pop-up opens on the same thing.
+/* The Work page filter (19 Dec 2026). One wall: All, Websites, Design.
+   A card is in a filter when it has that attribute (data-websites, data-design). The value says what the card
+   shows under that filter, "picture|line|pop-up slide"; an empty part keeps the card's own. So The Lakes Accountants is its
+   website under Websites and its brand under Design, and its pop-up opens on the same thing.
+   A Systems filter was built and left out: Jay turned down all nine examples (19 Dec 2026).
    Adding a client: one card in work.html, placed where it should sit in All, plus its case in work-cases.js.
-   /work#websites, #design and #systems open that filter. */
+   /work#websites and /work#design open that filter. */
 (function () {
   var grid = document.getElementById('cw-grid'), bar = document.getElementById('cw-filter'), more = document.getElementById('cw-more');
   if (!grid || !bar || !more) return;
-  var FIRST = 12, NAMES = ['websites', 'design', 'systems'], now = 'all', open = false;
+  var FIRST = 12, NAMES = ['websites', 'design'], now = 'all', open = false;
   var cards = [].map.call(grid.querySelectorAll('.cw-card'), function (el) {
     var t = el.querySelector('.cw-thumb'), l = el.querySelector('.cw-card__line');
     return { el: el, thumb: t, line: l, html: t.innerHTML, words: l.textContent, pic: '' };
