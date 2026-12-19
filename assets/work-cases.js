@@ -1,6 +1,6 @@
 /* Work case studies (15 Oct 2026). Shared by the Work page grid and the home page work ring (moved here 17 Nov 2026).
    Any element with data-case="<slug>" opens that case's pop-up; on the Work page each card is also a link to the client's site.
-   thumb(c) builds a card's full-bleed thumb. work.html's static cards were built from it, in two groups (Websites, Branding): keep them in step when adding a client.
+   thumb(c) builds a card's full-bleed thumb. work.html's static cards were built from it, on one wall with a filter (work-filter.js): keep them in step when adding a client.
    Mockup images and how they were made: scripts/capture-work-mockups.mjs.
    A case's review is quoted word for word from its source (16 Oct 2026); a client with none on file shows none. */
 (function () {
@@ -38,26 +38,27 @@
       : '<img src="' + esc(s.src + '-' + s.w[s.w.length - 1] + 'w.webp') + '" srcset="' + esc(srcset(s)) + '" sizes="(max-width: 860px) 92vw, 680px" width="' + s.w[s.w.length - 1] + '" height="' + Math.round(s.w[s.w.length - 1] * s.h) + '" alt="' + esc(s.alt) + '" decoding="async">';
     return '<div class="cw-gallery__frame"><div class="f-' + s.frame + '">' + img + '</div></div>' + (s.cap ? '<figcaption class="cw-gallery__cap">' + esc(s.cap) + '</figcaption>' : '');
   }
-  function open(c) {
+  /* at: the slide to open on (the Work page's filter asks for the one its card shows); none opens the first. */
+  function open(c, at) {
     var shots = shotsOf(c), host = (c.url || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
     var info = '<h2 id="cw-title">' + esc(c.name) + '</h2><p class="cw-dialog__line">' + esc(c.line) + '</p>';
     if (c.about) info += '<p>' + esc(c.about) + '</p>';
     if (c.ctx && c.ctx.length) info += '<div class="cw-dialog__ctx">' + c.ctx.map(function (x) { return '<p><strong>' + esc(x[0]) + '</strong>' + esc(x[1]) + '</p>'; }).join('') + '</div>';
-    if (c.built) info += '<h3>What we built</h3><ul class="cw-built">' + c.built.map(function (b) { return '<li><button type="button" data-i="' + b[1] + '" aria-pressed="' + (b[1] || c.board ? 'false' : 'true') + '">' + esc(b[0]) + '</button></li>'; }).join('') + '</ul>';
+    if (c.built) info += '<h3>What we built</h3><ul class="cw-built">' + c.built.map(function (b) { return '<li><button type="button" data-i="' + b[1] + '" aria-pressed="' + (b[1] === first ? 'true' : 'false') + '">' + esc(b[0]) + '</button></li>'; }).join('') + '</ul>';
     if (c.review) info += '<h3>What they said</h3><figure class="cw-review"><blockquote>' + c.review.text.map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</blockquote><figcaption><strong>' + esc(c.review.who) + '</strong>' + esc(c.review.where) + '</figcaption></figure>';
     if (c.more) info += '<p><a class="cw-dialog__more" href="' + esc(c.more[0]) + '" target="_blank" rel="noopener">' + esc(c.more[1]) + '</a></p>';
     if (c.note) info += '<p class="cw-dialog__note">' + esc(c.note) + '</p>';
     if (c.url) info += '<a class="cw-dialog__visit" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.visit || ('Visit ' + (host.indexOf('facebook.com') === 0 ? 'their Facebook page' : host))) + '</a>';
     /* A brand board: the first view is every piece in one grid, then each piece, all inside the screen with no long scroll
        (Jay, 20 Dec 2026: "the modal stays in the page/viewport is a good design"). A showcase only: no logo files or downloads. */
-    var bd = c.board, order = bd ? bd.order : shots.map(function (s, i) { return i; }), first = order[0];
+    var bd = c.board, order = bd ? bd.order : shots.map(function (s, i) { return i; }), first = shots[at] ? +at : order[0];
     if (c.font && !document.querySelector('link[data-cw-font="' + c.slug + '"]')) { var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = c.font; lk.setAttribute('data-cw-font', c.slug); document.head.appendChild(lk); }
     dlg._grid = bd ? '<div class="cw-gallery__frame"><div class="cw-board cw-board--' + esc(bd.layout) + '">' + bd.tiles.map(function (t) {
       var s = shots[t[1]];
       return '<button type="button" class="bb-' + t[0] + '" data-i="' + t[1] + '" aria-label="' + esc(s.cap) + '"><img src="' + esc(s.src + '-' + s.w[0] + 'w.webp') + '" srcset="' + esc(srcset(s)) + '" sizes="(max-width: 860px) 60vw, 440px" alt="' + esc(s.alt) + '"></button>';
     }).join('') + '</div></div><figcaption class="cw-gallery__cap">' + esc(bd.title) + '</figcaption>' : '';
     var thumbs = order.length > 1 ? '<div class="cw-gallery__thumbs">' + order.map(function (i, n) {
-      var on = ' data-i="' + i + '" aria-pressed="' + (n ? 'false' : 'true') + '"';
+      var on = ' data-i="' + i + '" aria-pressed="' + (i === first ? 'true' : 'false') + '"';
       if (i < 0) return '<button type="button" class="cw-all"' + on + ' aria-label="' + esc(bd.title) + '"><i></i><i></i><i></i><i></i><i></i><i></i></button>';
       var s = shots[i], t = s.img || (s.src + '-' + s.w[0] + 'w.webp');
       return '<button type="button"' + on + ' aria-label="Show image ' + (n + 1) + ' of ' + order.length + ': ' + esc(s.cap || s.alt) + '"><img src="' + esc(t) + '" alt="" loading="lazy"></button>';
@@ -73,7 +74,7 @@
   if (byId[hash] && document.querySelector('.cw-grid')) open(byId[hash]);
   document.addEventListener('click', function (e) {
     var card = e.target.closest && e.target.closest('[data-case]');
-    if (card && byId[card.getAttribute('data-case')]) { e.preventDefault(); open(byId[card.getAttribute('data-case')]); }
+    if (card && byId[card.getAttribute('data-case')]) { e.preventDefault(); open(byId[card.getAttribute('data-case')], card.getAttribute('data-slide')); }
   });
   dlg.addEventListener('click', function (e) {
     if (e.target === dlg || e.target.closest('[data-close]')) { dlg.close(); return; }
