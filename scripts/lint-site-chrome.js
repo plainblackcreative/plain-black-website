@@ -46,6 +46,7 @@ const CUSTOM_LIST = [
   'tools/should-we-talk-yet.html',     // bespoke interstitial (Anita Pitu fit-screener demo, Day 12)
   'tools/the-ultimate-one-stop-shop-portal-for-everything-you-need-to-avoid-squirrels.html', // bespoke portal / easter egg
   'tools/bradley-roofing-quote-filter.html', // client tool (Bradley Roofing), self-contained
+  'tools/business-abundance-cards.html', // 3D business card page opened from the Work page, full-screen, no PB chrome
   'tools/thai-thani-papamoa/index.html', // client demo (Thai Thani Papamoa QR menu), bespoke, no PB chrome
   'tools/thai-thani-papamoa/qr.html',    // staff QR generator for the Thai Thani demo, bespoke
   // Self-contained landers: Google-Fonts only, no /assets/style.css, inline
