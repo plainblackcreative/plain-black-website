@@ -278,27 +278,44 @@ color:var(--mint);
 .tier .btn{margin-top:auto;justify-content:center}
 .tiers__note{margin-top:28px;font-size:var(--t-small,15px);line-height:1.6;color:var(--paper-mid);max-width:760px}
 @media(max-width:1024px){.tiers{grid-template-columns:1fr}}
-/* Website and dashboard: a sample pair, 15 Oct 2026 (scripts/capture-work-mockups.mjs) */
+/* Website and dashboard, 19 Dec 2026: live client websites, then the sample dashboard (scripts/capture-work-mockups.mjs) */
 .work-pair{background:var(--ink-deep);color:var(--paper-base);border-bottom:1px solid rgba(245,243,239,0.10)}
-.work-pair__head{max-width:760px;margin-bottom:48px}
+.work-pair__head{max-width:760px;margin-bottom:40px}
 .work-pair__head .section-eyebrow{color:var(--mint)}
-.work-pair__head h2{font-family:'Figtree',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--paper-base);font-size:var(--t-h2,22px);line-height:1.15;margin:8px 0 16px}
-.work-pair__head p{color:var(--paper-mid);font-size:var(--t-body,17px);line-height:var(--lh-body)}
-.work-pair__status{display:inline-block;margin-top:18px;padding:6px 12px;border:1px solid rgba(62,207,142,0.45);border-radius:999px;font-size:var(--t-caption,13px);font-weight:600;letter-spacing:0.04em;color:var(--paper-base)}
-.work-pair__row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:center}
-.work-pair__row + .work-pair__row{margin-top:72px}
+.work-pair__head h2{font-family:'Figtree',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--paper-base);font-size:var(--t-h2,22px);line-height:1.15;margin:8px 0 0}
+.work-pair__text{max-width:680px;margin-bottom:28px}
+.work-pair__text--dash{margin-top:80px}
 .work-pair__text h3{font-family:'Figtree',sans-serif;font-weight:700;font-size:var(--t-h3,20px);text-transform:uppercase;letter-spacing:0.04em;color:var(--paper-base);margin-bottom:10px}
 .work-pair__text p{color:var(--paper-mid);font-size:var(--t-body,17px);line-height:var(--lh-body)}
-.work-pair__shots{position:relative;padding:0 8% 40px 0;margin:0}
-.work-pair__browser{border:1px solid rgba(245,243,239,0.14);border-radius:12px;overflow:hidden;background:#141414;box-shadow:0 18px 48px rgba(0,0,0,0.45)}
-.work-pair__browser::before{content:"";display:block;height:14px;border-bottom:1px solid rgba(245,243,239,0.10);background:#1b1b1b}
-.work-pair__phone{position:absolute;right:0;bottom:0;width:24%;border:4px solid #1b1b1b;outline:1px solid rgba(245,243,239,0.18);border-radius:22px;overflow:hidden;background:#1b1b1b;box-shadow:0 18px 40px rgba(0,0,0,0.55)}
+.work-sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.work-sites__one{display:block;min-width:0;color:var(--paper-mid);text-decoration:none;font-size:var(--t-small,15px)}
+.work-sites__one--big{grid-column:span 2;grid-row:span 2}
+.work-sites__one img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;outline:1px solid rgba(245,243,239,0.14);outline-offset:-1px;transition:opacity .2s}
+.work-sites__one--big img{aspect-ratio:auto;height:calc(100% - 34px);object-position:left top}
+.work-sites__one span{display:block;padding-top:10px;line-height:24px}
+.work-sites__one:hover{color:var(--mint)}
+.work-sites__one:hover img{opacity:.88}
+.work-pair .work-sites__more{margin-top:28px;color:var(--paper-base);border-color:rgba(245,243,239,0.28)}
+.work-pair .work-sites__more:hover{color:var(--mint);border-color:var(--mint)}
+.work-pair__shots{position:relative;margin:0;padding:0 7% 0 0}
+.work-pair__browser{border:1px solid rgba(245,243,239,0.16);border-radius:14px;overflow:hidden;background:#f2f2f6}
+.work-pair__phone{position:absolute;right:0;bottom:8px;width:19%;border:5px solid #1b1b1b;outline:1px solid rgba(245,243,239,0.22);border-radius:26px;overflow:hidden;background:#1b1b1b;box-shadow:0 18px 44px rgba(0,0,0,0.45)}
 .work-pair__shots img{display:block;width:100%;height:auto}
+.work-pair__shots figcaption{padding-top:14px;font-size:var(--t-caption,13px);color:var(--paper-mid)}
 @media(max-width:900px){
-.work-pair__row{grid-template-columns:1fr;gap:24px}
-.work-pair__row + .work-pair__row{margin-top:56px}
+.work-sites{grid-template-columns:1fr 1fr;gap:16px}
+.work-sites__one--big{grid-row:auto}
+.work-sites__one--big img{height:auto;aspect-ratio:16/10}
+.work-pair__text--dash{margin-top:64px}
 .work-pair__shots{padding:0}
-.work-pair__phone{position:static;width:62%;max-width:300px;margin:24px auto 0}
+}
+@media(max-width:600px){
+.work-sites{grid-template-columns:1fr;gap:20px}
+.work-sites__one--big{grid-column:auto}
+/* on a phone, the phone picture is the one that can be read */
+.work-pair__browser{display:none}
+.work-pair__phone{position:static;width:100%;max-width:300px;margin:0 auto}
+.work-pair__shots figcaption{text-align:center}
 }
 </style>
 <!-- Cloudflare Web Analytics -->
@@ -548,35 +565,38 @@ color:var(--mint);
 </div>
 </section>
 
-<!-- ─── WEBSITE AND DASHBOARD (sample) ─── -->
+<!-- ─── WEBSITE AND DASHBOARD ─── websites are live client sites; the dashboard is the sample one (Sample Co) -->
 <section class="work-pair" id="websites" aria-labelledby="work-pair-title">
 <div class="container">
 <div class="work-pair__head">
 <div class="section-eyebrow">Website and dashboard</div>
 <h2 id="work-pair-title">The website your customers see. The dashboard you run it from.</h2>
-<p>Alongside a website, we can set you up with your own dashboard. Here's the one we demo with, set up for a made-up business.</p>
-<p class="work-pair__status">Sample: Sample Co is made up, and so is every figure shown</p>
 </div>
-<div class="work-pair__row">
 <div class="work-pair__text">
 <h3>The website</h3>
-<p>What customers see first: what the business does, why people choose them, and a clear way to ask for a quote. Built to read just as well on a phone.</p>
+<p>What your business does, why people choose you, and a clear way to get in touch. Built around your brand, for phones first.</p>
 </div>
-<figure class="work-pair__shots">
-<div class="work-pair__browser"><picture><source srcset="/assets/work/sample-co-site-desktop-800w.webp 800w, /assets/work/sample-co-site-desktop-1600w.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw"><img src="/assets/work/sample-co-site-desktop-1600w.webp" width="1600" height="1000" alt="Sample Co's sample website on a desktop: the headline Good work, done properly, buttons to get a free quote or see their work, and figures for Google rating, years in business and time to a quote." loading="lazy" decoding="async"></picture></div>
-<div class="work-pair__phone"><picture><source srcset="/assets/work/sample-co-site-phone-390w.webp 390w, /assets/work/sample-co-site-phone-780w.webp 780w" sizes="(max-width: 900px) 62vw, 15vw"><img src="/assets/work/sample-co-site-phone-780w.webp" width="780" height="1688" alt="The same sample website on a phone, with the headline, intro and quote button stacked for a small screen." loading="lazy" decoding="async"></picture></div>
-</figure>
+<div class="work-sites">
+<a class="work-sites__one work-sites__one--big" href="https://volcanicdivesquad.co.nz" target="_blank" rel="noopener">
+<img src="/assets/work/volcanic-dive-squad/site-desktop-800w.webp" srcset="/assets/work/volcanic-dive-squad/site-desktop-800w.webp 800w, /assets/work/volcanic-dive-squad/site-desktop-1600w.webp 1600w" sizes="(max-width:900px) 100vw, 66vw" width="1600" height="1000" alt="Volcanic Dive Squad website: the headline For the lake over an underwater photo of a diver." loading="lazy" decoding="async">
+<span>Volcanic Dive Squad</span></a>
+<a class="work-sites__one" href="https://nanadunnandco.co.nz" target="_blank" rel="noopener">
+<img src="/assets/work/nana-dunn/site-desktop-800w.webp" srcset="/assets/work/nana-dunn/site-desktop-800w.webp 800w, /assets/work/nana-dunn/site-desktop-1600w.webp 1600w" sizes="(max-width:900px) 100vw, 33vw" width="1600" height="1000" alt="Nana Dunn + Co website: the headline Every jar we make has a job, beside jars of pickled onions and red onion jam." loading="lazy" decoding="async">
+<span>Nana Dunn + Co</span></a>
+<a class="work-sites__one" href="https://blackknivescatering.co.nz" target="_blank" rel="noopener">
+<img src="/assets/work/black-knives-catering/site-desktop-800w.webp" srcset="/assets/work/black-knives-catering/site-desktop-800w.webp 800w, /assets/work/black-knives-catering/site-desktop-1600w.webp 1600w" sizes="(max-width:900px) 100vw, 33vw" width="1600" height="1000" alt="Black Knives Catering website: the headline Everyone deserves epic food over a photo of barbecued meat." loading="lazy" decoding="async">
+<span>Black Knives Catering</span></a>
 </div>
-<div class="work-pair__row">
-<div class="work-pair__text">
+<a href="/work" class="btn btn--outline work-sites__more">See more of our work <span>&rarr;</span></a>
+<div class="work-pair__text work-pair__text--dash">
 <h3>The dashboard</h3>
-<p>The owner's side. It opens on what is waiting: new enquiries, messages from us and reviews to reply to. From there you can change the words on your website, reply to a review, and see where each enquiry came from.</p>
+<p>Your side of it. Enquiries, messages and reviews in one place. Change the words on your website, reply to a review, and see where each enquiry came from.</p>
 </div>
 <figure class="work-pair__shots">
-<div class="work-pair__browser"><picture><source srcset="/assets/work/sample-co-dash-desktop-800w.webp 800w, /assets/work/sample-co-dash-desktop-1600w.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw"><img src="/assets/work/sample-co-dash-desktop-1600w.webp" width="1600" height="1000" alt="Sample Co's dashboard on a desktop: a greeting with enquiries, messages and reviews waiting, buttons to ask a question, edit the website and reply to a review, and a leads panel listing sample enquiries by where they came from." loading="lazy" decoding="async"></picture></div>
-<div class="work-pair__phone"><picture><source srcset="/assets/work/sample-co-dash-phone-390w.webp 390w, /assets/work/sample-co-dash-phone-780w.webp 780w" sizes="(max-width: 900px) 62vw, 15vw"><img src="/assets/work/sample-co-dash-phone-780w.webp" width="780" height="1688" alt="The same dashboard on a phone: the greeting, the three main buttons and this month's figures, stacked for a small screen." loading="lazy" decoding="async"></picture></div>
+<div class="work-pair__browser"><picture><source srcset="/assets/work/sample-co-dash-desktop-800w.webp 800w, /assets/work/sample-co-dash-desktop-1600w.webp 1600w" sizes="(max-width: 900px) 100vw, 80vw"><img src="/assets/work/sample-co-dash-desktop-1600w.webp" width="1600" height="1000" alt="A sample dashboard on a desktop: a greeting with what is waiting, this month's figures, the latest enquiries by where they came from, and what's new." loading="lazy" decoding="async"></picture></div>
+<div class="work-pair__phone"><picture><source srcset="/assets/work/sample-co-dash-phone-390w.webp 390w, /assets/work/sample-co-dash-phone-780w.webp 780w" sizes="(max-width: 900px) 62vw, 18vw"><img src="/assets/work/sample-co-dash-phone-780w.webp" width="780" height="1688" alt="The same sample dashboard on a phone, with the greeting, main buttons and this month's figures stacked." loading="lazy" decoding="async"></picture></div>
+<figcaption>Sample Co is made up, and so are its figures.</figcaption>
 </figure>
-</div>
 </div>
 </section>
 <!-- ─── FAQ ─── -->

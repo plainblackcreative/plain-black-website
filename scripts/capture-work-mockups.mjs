@@ -147,7 +147,7 @@ const CLIENTS = {
   'nickis-eggs': { views: [] }
 };
 
-const browser = await pw.chromium.launch();
+const browser = await pw.chromium.launch().catch(() => pw.chromium.launch({ channel: 'chrome' }));
 const encoder = await (await browser.newContext()).newPage();
 
 async function save(png, sizes, name) {
@@ -165,7 +165,7 @@ async function save(png, sizes, name) {
   }
 }
 
-async function shoot(url, size, { client = false, demo = null, waitText = '', press = '', on = [], swaps = [], scroll = '' } = {}) {
+async function shoot(url, size, { client = false, demo = null, waitText = '', press = '', on = [], swaps = [], scroll = '', brand = null } = {}) {
   const ctx = await browser.newContext({ viewport: { width: size.w, height: size.h }, deviceScaleFactor: size.dpr, isMobile: !!size.mobile, hasTouch: !!size.mobile, reducedMotion: 'reduce' });
   if (client) await ctx.addCookies([{ name: 'pb_view', value: 'client', url: base }]);
   if (demo) {
@@ -187,6 +187,13 @@ async function shoot(url, size, { client = false, demo = null, waitText = '', pr
       r.fulfill({ response: res, body: (await res.text()) + '\n' + data });
     });
   }
+  if (brand) {
+    /* Sample Co's dashboard in black, 19 Dec 2026: the sample's own blue looked dated beside the page. */
+    await ctx.route(/\/demo\/assets\/img\/icon\.svg/, async r => {
+      const res = await r.fetch();
+      r.fulfill({ response: res, body: (await res.text()).replace(/#2f5d8a/gi, brand.icon) });
+    });
+  }
   const page = await ctx.newPage();
   /* Some views draw once their data lands, and not always first time: wait for sample data on screen, reload if not. */
   for (let attempt = 0; ; attempt++) {
@@ -199,6 +206,11 @@ async function shoot(url, size, { client = false, demo = null, waitText = '', pr
   }
   if (scroll) { await page.getByText(scroll, { exact: false }).first().scrollIntoViewIfNeeded(); await page.waitForTimeout(400); }
   await page.addStyleTag({ content: HIDE });
+  if (brand) {
+    await page.addStyleTag({ content: '.sidebar { height: 100vh !important; max-height: none !important; }' });
+    await page.evaluate(vars => { for (const k in vars) document.documentElement.style.setProperty(k, vars[k]); }, brand.vars);
+    await page.waitForTimeout(600);
+  }
   await page.evaluate(() => document.activeElement && document.activeElement.blur());
   const rules = await page.evaluate(() => [...document.styleSheets].reduce((n, x) => { try { return n + x.cssRules.length; } catch { return n; } }, 0));
   if (!rules) throw new Error(url + ': no stylesheet applied');
@@ -210,10 +222,11 @@ async function shoot(url, size, { client = false, demo = null, waitText = '', pr
 const want = s => !only.length || only.includes(s);
 
 if (want('sample-co')) {
+  const BLACK = { icon: '#04A64A', vars: { '--brand': '#111413', '--brand-ink': '#ffffff', '--brand-deep': '#0a0c0b', '--brand-soft': '#e6efe9' } };
   await save(await shoot(base + '/demo/site/', DESK), DESK.sizes, 'sample-co-site-desktop');
   await save(await shoot(base + '/demo/site/', PHONE), PHONE.sizes, 'sample-co-site-phone');
-  await save(await shoot(base + '/demo/', DESK, { client: true }), DESK.sizes, 'sample-co-dash-desktop');
-  await save(await shoot(base + '/demo/', PHONE, { client: true }), PHONE.sizes, 'sample-co-dash-phone');
+  await save(await shoot(base + '/demo/', DESK, { client: true, brand: BLACK }), DESK.sizes, 'sample-co-dash-desktop');
+  await save(await shoot(base + '/demo/', PHONE, { client: true, brand: BLACK }), PHONE.sizes, 'sample-co-dash-phone');
 }
 
 const SITES = Object.keys(CLIENTS);
