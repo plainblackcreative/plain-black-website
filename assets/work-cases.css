@@ -56,35 +56,72 @@
 .cw-gallery__frame .f-tall img{width:auto;height:auto;max-width:100%;max-height:min(64vh,620px)}
 .cw-dialog__more{display:inline-block;margin-top:20px;padding:11px 20px;border-radius:999px;background:var(--mint);color:var(--ink-deep,#050505);font-weight:700;text-decoration:none}
 .cw-dialog__more:hover{background:var(--paper-base)}
-/* A brand board in the pop-up: every piece in one grid (BLST, 19 Dec 2026) */
-.cw-board{padding:0 32px 32px}
-.cw-dialog .cw-board h3{margin:0 0 16px;font-size:var(--t-h3,20px)}
-.cw-board__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;grid-template-areas:"logo logo ute ute ute ute" "uni uni cards cards fly fly" "uni uni mag mag fly fly" "share share dash dash inv inv"}
-.cw-board button{display:flex;flex-direction:column;min-width:0;padding:0;font:inherit;text-align:left;color:inherit;border:1px solid rgba(245,243,239,0.12);border-radius:12px;overflow:hidden;background:rgba(20,20,20,0.78);cursor:pointer}
-.cw-board button:hover,.cw-board button[aria-pressed="true"]{border-color:var(--mint)}
-.cw-board button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.bb-pic{flex:1;width:100%;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#161616}
-.bb-pic img{display:block;width:100%;height:auto}
-.bb-cap{display:block;padding:10px 14px 12px;font-size:var(--t-small,15px);line-height:1.4;color:var(--paper-mid)}
+/* A brand in the pop-up: fits the screen, every piece in one grid first, then each piece large (BLST and Dalka, 20 Dec 2026) */
+.cw-dialog--brand[open]{height:min(760px,calc(100vh - 32px));height:min(760px,calc(100dvh - 32px));overflow:hidden}
+.cw-dialog--brand .cw-dialog__close{position:absolute;top:14px;right:14px;margin:0}
+.cw-dialog--brand .cw-dialog__inner{height:100%;box-sizing:border-box;grid-template-rows:minmax(0,1fr)}
+.cw-dialog--brand .cw-dialog__info{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-width:thin;scrollbar-color:#333 transparent;padding-bottom:28px;-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
+.cw-dialog--brand .cw-gallery{display:flex;flex-direction:column;min-width:0;min-height:0;padding-top:36px}
+.cw-dialog--brand .cw-gallery__stage{flex:1;min-height:0;display:flex;flex-direction:column}
+.cw-dialog--brand .cw-gallery__frame{flex:1;min-height:0;padding:0;overflow:hidden;background:#141414}
+.cw-dialog--brand .cw-gallery__frame>div{box-sizing:border-box;max-height:100%}
+.cw-dialog--brand .f-photo,.cw-dialog--brand .f-plain,.cw-dialog--brand .f-browser,.cw-dialog--brand .f-tall,.cw-dialog--brand .f-paper{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+.cw-dialog--brand .f-browser::before{display:none}
+.cw-dialog--brand .cw-gallery__frame .f-photo img,.cw-dialog--brand .cw-gallery__frame .f-plain img,.cw-dialog--brand .cw-gallery__frame .f-browser img,.cw-dialog--brand .cw-gallery__frame .f-tall img,.cw-dialog--brand .cw-gallery__frame .f-paper img{width:100%;height:100%;max-height:none;object-fit:contain}
+.cw-dialog--brand .cw-gallery__frame .f-phone{width:auto;height:94%;aspect-ratio:9/19;max-height:94%}
+.cw-dialog--brand .cw-gallery__thumbs{flex-wrap:nowrap;gap:8px;margin-top:12px}
+.cw-dialog--brand .cw-gallery__thumbs button{flex:1 1 0;min-width:0;width:auto;max-width:84px;height:44px}
+.cw-dialog--brand .cw-gallery__thumbs img{object-position:center}
+.cw-dialog--brand .cw-gallery__thumbs .cw-all{display:grid;grid-template-columns:repeat(3,7px);grid-auto-rows:7px;gap:4px;place-content:center}
+.cw-all i{background:var(--paper-mid);border-radius:1px}
+.cw-all[aria-pressed="true"] i{background:var(--mint)}
+.cw-board{display:grid;width:100%;height:100%;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;background:#0d0d0d}
+.cw-board button{min-width:0;min-height:0;padding:0;border:0;border-radius:8px;overflow:hidden;background:#161616;cursor:pointer}
+.cw-board button:hover,.cw-board button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.cw-gallery__frame .cw-board img{width:100%;height:100%;object-fit:cover}
+.cw-board--blst{grid-template-rows:5fr 4fr 4fr 4fr;grid-template-areas:"logo logo ute ute ute ute" "uni uni cards cards fly fly" "uni uni mag mag fly fly" "share share dash dash inv inv"}
 .bb-logo{grid-area:logo}.bb-ute{grid-area:ute}.bb-uni{grid-area:uni}.bb-cards{grid-area:cards}.bb-mag{grid-area:mag}.bb-fly{grid-area:fly}.bb-share{grid-area:share}.bb-dash{grid-area:dash}.bb-inv{grid-area:inv}
-.bb-logo .bb-pic,.bb-ute .bb-pic{background:#eeebe5;padding:24px}
-.bb-uni .bb-pic img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:18% center}
-.bb-cards .bb-pic{background:#34322f}
-.bb-mag .bb-pic,.bb-fly .bb-pic{padding:20px}
-.bb-mag img{border-radius:8px}
-.bb-share .bb-pic,.bb-dash .bb-pic,.bb-inv .bb-pic{flex:none;aspect-ratio:16/10}
-.bb-share img,.bb-dash img,.bb-inv img{height:100%;object-fit:cover;object-position:top}
-/* Dalka's board */
-.cw-board--dalka .cw-board__grid{grid-template-areas:"sign sign sign sign mark mark" "tea tea stat stat stat stat" "tea tea rev rev mono mono" "col col type type soc soc"}
-.bb-sign{grid-area:sign}.bb-mark{grid-area:mark}.bb-tea{grid-area:tea}.bb-stat{grid-area:stat}.bb-rev{grid-area:rev}.bb-mono{grid-area:mono}.bb-col{grid-area:col}.bb-type{grid-area:type}.bb-soc{grid-area:soc}
-.cw-board--dalka .bb-pic{aspect-ratio:16/10}
-.cw-board--dalka .bb-sign .bb-pic,.cw-board--dalka .bb-stat .bb-pic{aspect-ratio:16/9}
-.cw-board--dalka .bb-mark .bb-pic,.cw-board--dalka .bb-tea .bb-pic{aspect-ratio:auto}
-.cw-board--dalka .bb-pic img{position:absolute;inset:0;height:100%;object-fit:cover}
+.cw-board .bb-logo,.cw-board .bb-ute,.cw-dialog--brand .cw-gallery__frame .f-paper{background:#eeebe5}
+.cw-gallery__frame .cw-board .bb-logo img,.cw-gallery__frame .cw-board .bb-ute img{box-sizing:border-box;object-fit:contain}
+.cw-gallery__frame .cw-board .bb-ute img{padding:10px}
+.cw-gallery__frame .cw-board .bb-uni img{object-position:18% 20%}
+.cw-board .bb-cards{background:#34322f}
+.cw-gallery__frame .cw-board .bb-cards img{object-position:50% 80%}
+.cw-gallery__frame .cw-board .bb-mag img{object-fit:contain}
+.cw-gallery__frame .cw-board .bb-fly img,.cw-gallery__frame .cw-board .bb-share img,.cw-gallery__frame .cw-board .bb-dash img,.cw-gallery__frame .cw-board .bb-inv img{object-position:top}
+.cw-board--dalka{grid-template-rows:6fr 5fr 5fr;grid-template-areas:"sign sign sign stat stat stat" "tea tea mark mark rev rev" "tea tea mono mono col col"}
+.cw-gallery__frame .cw-board .bb-col img{object-fit:fill;height:140%}
+.cw-board .bb-mark,.cw-board .bb-mono{background:#f4f3ef}.cw-board .bb-rev{background:#485b2b}
+.cw-gallery__frame .cw-board .bb-mark img,.cw-gallery__frame .cw-board .bb-mono img,.cw-gallery__frame .cw-board .bb-rev img{object-fit:contain}
+.bb-sign{grid-area:sign}.bb-mark{grid-area:mark}.bb-tea{grid-area:tea}.bb-stat{grid-area:stat}.bb-rev{grid-area:rev}.bb-mono{grid-area:mono}.bb-col{grid-area:col}
+/* Word slides: Dalka's brand */
+.cw-slide{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 28px;background:#f4f3ef}
+.cw-dialog .cw-slide h3,.cw-dialog .cw-slide h4,.cw-dialog .cw-slide li{font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;text-transform:none;letter-spacing:0;color:#1a1a1a}
+.cw-dialog .cw-slide h3{margin:0;font-weight:400;line-height:1.1;font-size:var(--t-h1,28px)}
+.cw-dialog .cw-slide p{max-width:46ch;margin:14px 0 0;color:#45463f}
+.cw-slide--name{background:#485b2b}
+.cw-dialog .cw-slide--name h3{color:#f4f3ef;font-size:var(--t-display,34px)}
+.cw-dialog .cw-slide--name p{color:#eceadf}
+.cw-slide__parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:12px}
+.cw-slide__parts img{width:100%;height:auto}
+.cw-dialog .cw-slide h4{margin:2px 0 0;font-weight:500;font-size:var(--t-card,17px);line-height:1.2}
+.cw-dialog .cw-slide__parts p{margin-top:6px;font-size:var(--t-small,15px);line-height:1.4}
+.cw-dialog .cw-slide ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin:26px 0 0;padding:0;list-style:none}
+.cw-dialog .cw-slide li{color:#485b2b;font-size:var(--t-h3,20px);line-height:1.3}
 @media(max-width:860px){
-.cw-board{padding:0 18px 24px}
-.cw-board__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-template-areas:"logo logo" "ute ute" "uni fly" "cards cards" "mag mag" "share share" "dash dash" "inv inv"}
-.bb-uni .bb-pic{min-height:320px}.bb-fly .bb-pic{padding:12px}
-.cw-board--dalka .cw-board__grid{grid-template-areas:"sign sign" "mark mark" "stat stat" "tea rev" "tea mono" "col col" "type type" "soc soc"}
-.cw-board--dalka .bb-mark .bb-pic{aspect-ratio:16/10}
+.cw-dialog--brand[open]{height:fit-content;max-height:calc(100dvh - 24px);overflow-y:auto}
+.cw-dialog--brand .cw-dialog__close{position:sticky;margin:14px 14px -56px auto}
+.cw-dialog--brand .cw-dialog__inner{height:auto;grid-template-rows:auto;gap:20px}
+.cw-dialog--brand .cw-dialog__info{overflow:visible;padding:0;-webkit-mask-image:none;mask-image:none}
+.cw-dialog--brand .cw-gallery{padding:0}
+.cw-dialog--brand .cw-gallery__stage{flex:none;height:min(440px,58dvh)}
+.cw-dialog--brand .cw-gallery__thumbs{overflow-x:auto;padding-bottom:6px}
+.cw-dialog--brand .cw-gallery__thumbs button{flex:0 0 60px}
+.cw-board{gap:6px}
+.cw-slide{padding:16px}
+.cw-slide__parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:8px}
+.cw-slide__parts img{width:72px;margin:0 auto}
+.cw-slide--mark{padding:10px 14px}
+.cw-dialog .cw-slide--mark h3{font-size:var(--t-h2,22px)}
+.cw-dialog .cw-slide__parts p{margin-top:2px;font-size:var(--t-caption,13px);line-height:1.3}
 }
