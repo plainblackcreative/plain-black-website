@@ -30,99 +30,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/type-scale.css?v=20261029ts">
 <link rel="stylesheet" href="/assets/style.css">
-<style>
-/* AudioBlog player, ab- prefix */
-.ab-player{
-  display:flex;
-  align-items:center;
-  gap:16px;
-  background:var(--ink-deep);
-  border-radius:10px;
-  padding:14px 18px;
-  margin:0 0 28px;
-}
-.ab-player__play{
-  flex-shrink:0;
-  width:42px;height:42px;
-  border-radius:50%;
-  background:var(--mint);
-  border:none;
-  cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:background 160ms ease, transform 120ms ease;
-}
-.ab-player__play:hover{background:var(--mint-dark);transform:scale(1.06)}
-.ab-player__play svg{fill:var(--ink-deep);width:16px;height:16px;margin-left:2px}
-.ab-player__play.is-playing svg.icon-play{display:none}
-.ab-player__play.is-playing svg.icon-pause{display:block}
-.ab-player__play svg.icon-pause{display:none;margin-left:0}
-.ab-player__body{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
-.ab-player__meta{
-  display:flex;align-items:center;gap:8px;
-}
-.ab-player__label{
-  font-size:var(--t-caption,13px);
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:0.12em;
-  color:var(--paper-base);
-}
-.ab-player__voice{
-  font-size:var(--t-caption,13px);
-  color:rgba(245,243,239,0.45);
-}
-.ab-player__voice::before{content:'·';margin-right:8px}
-.ab-player__track{
-  display:flex;align-items:center;gap:10px;
-}
-.ab-player__bar{
-  flex:1;
-  height:3px;
-  background:rgba(245,243,239,0.15);
-  border-radius:2px;
-  cursor:pointer;
-  position:relative;
-}
-.ab-player__fill{
-  position:absolute;
-  left:0;top:0;bottom:0;
-  background:var(--mint);
-  border-radius:2px;
-  width:0%;
-  transition:width 0.3s linear;
-  pointer-events:none;
-}
-.ab-player__time{
-  font-size:var(--t-caption,13px);
-  color:rgba(245,243,239,0.45);
-  font-variant-numeric:tabular-nums;
-  white-space:nowrap;
-  flex-shrink:0;
-}
-.ab-player__speeds{
-  display:flex;gap:4px;flex-shrink:0;
-}
-.ab-player__spd{
-  background:transparent;
-  border:1px solid rgba(245,243,239,0.2);
-  border-radius:4px;
-  color:rgba(245,243,239,0.45);
-  font-family:'Figtree',sans-serif;
-  font-size:var(--t-caption,13px);
-  font-weight:600;
-  padding:3px 7px;
-  cursor:pointer;
-  transition:border-color 140ms ease,color 140ms ease;
-  line-height:1;
-}
-.ab-player__spd:hover{border-color:var(--mint);color:var(--mint)}
-.ab-player__spd.is-active{border-color:var(--mint);color:var(--mint)}
-@media(max-width:560px){
-  .ab-player{flex-wrap:wrap;gap:12px}
-  .ab-player__voice{display:none}
-  .ab-player__speeds{display:none}
-}
-</style>
 <!-- Google Analytics -->
 <!-- Clarity tracking code for https://plainblackcreative.com/ -->
 <script>
@@ -143,6 +50,7 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"64eabe41287e4eb2aaa70c82e21597c3"}'></script>
 <!-- End Cloudflare Web Analytics -->
 <script defer src="/assets/pb-source.js"></script>
+<link rel="stylesheet" href="/assets/css/blog-post.css?v=20261220">
 </head>
 <body>
 
@@ -181,47 +89,38 @@
 <div class="container">
 <div class="post-hero__inner">
 <span class="post-category">Marketing</span>
-<h1>That $27 Workshop Probably Isn't The Business Model</h1>
+<h1>That <span class="hl">$27 Workshop</span> Probably Isn't The Business Model</h1>
 <div class="post-meta">
 <span class="post-meta__item">5 min read</span>
 <span class="post-meta__item">By PlainBlack</span>
 <span class="post-meta__item">27 May 2026</span>
 </div>
 </div>
+<figure class="article-hero-image">
+<picture><source type="image/webp" srcset="/assets/blog/hero/that-27-dollar-workshop-probably-isnt-the-business-model-800.webp 800w, /assets/blog/hero/that-27-dollar-workshop-probably-isnt-the-business-model.webp 1500w" sizes="(max-width:1200px) calc(100vw - 48px), 1152px"><img src="/assets/blog/that-27-dollar-workshop-probably-isnt-the-business-model-1.png" alt="Tripwire marketing" width="1500" height="1200" fetchpriority="high" style="object-position:center 35%"></picture>
+</figure>
 </div>
 </section>
 
 <div class="container">
 <div class="post-layout">
 <article class="post-content">
-<a href="/blog" class="back-link">← Back to Blog</a>
+<a href="/blog" class="back-link">&larr; Back to Blog</a>
 
-<div class="ab-player" id="ab-player">
-  <button class="ab-player__play" id="ab-play" aria-label="Play audio">
-    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-    <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-  </button>
-  <div class="ab-player__body">
-    <div class="ab-player__meta">
-      <span class="ab-player__label">Listen to this post</span>
-      <span class="ab-player__voice">Read by Ian &middot; PlainBlack</span>
-    </div>
-    <div class="ab-player__track">
-      <div class="ab-player__bar" id="ab-bar">
-        <div class="ab-player__fill" id="ab-fill"></div>
-      </div>
-      <span class="ab-player__time" id="ab-time">0:00 / --:--</span>
-      <div class="ab-player__speeds">
-        <button class="ab-player__spd is-active" data-speed="1">1&times;</button>
-        <button class="ab-player__spd" data-speed="1.5">1.5&times;</button>
-        <button class="ab-player__spd" data-speed="2">2&times;</button>
-      </div>
-    </div>
-  </div>
-  <audio id="ab-audio" src="/assets/audio/that-27-dollar-workshop-probably-isnt-the-business-model.mp3" preload="auto"></audio>
+<div class="ab-player" id="ab-player" data-post="that-27-dollar-workshop-probably-isnt-the-business-model">
+<button type="button" class="ab-player__play" id="ab-play" aria-label="Play audio"><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
+<div class="ab-player__body">
+<div class="ab-player__meta"><span class="ab-player__label">Listen to this post</span><span class="ab-player__voice">Read by Ian &middot; PlainBlack</span></div>
+<div class="ab-player__track">
+<div class="ab-player__bar" id="ab-bar"><div class="ab-player__fill" id="ab-fill"></div></div>
+<span class="ab-player__time" id="ab-time">0:00 / --:--</span>
+<div class="ab-player__speeds"><button type="button" class="ab-player__spd is-active" data-speed="1">1&times;</button><button type="button" class="ab-player__spd" data-speed="1.5">1.5&times;</button><button type="button" class="ab-player__spd" data-speed="2">2&times;</button></div>
 </div>
+</div>
+<audio id="ab-audio" src="/assets/audio/that-27-dollar-workshop-probably-isnt-the-business-model.mp3" preload="metadata"></audio>
+</div><!-- /ab-player -->
 
-<p>You have seen them.</p><p>The $27 workshop. The $19 mini-course. The $7 template pack. The 'steal my entire system for less than the price of two sad servo sandwiches' offer.</p><p>They are everywhere. Branding. AI. Content. Funnels. Canva. Passive income. Social media. Business growth. Usually with a headline that sounds like someone has just uncovered a conspiracy involving your logo, your childhood wounds, and a free workbook.</p><p>And to be fair, some of them are good. Some are genuinely useful. Some give you a quick win, a clearer way to think, or a simple tool you can actually use.</p><p>But the important thing to understand is this: the cheap thing is often not the business model. It is the doorway.</p>
+<p class="article-lead">You have seen them.</p><p>The $27 workshop. The $19 mini-course. The $7 template pack. The 'steal my entire system for less than the price of two sad servo sandwiches' offer.</p><p>They are everywhere. Branding. AI. Content. Funnels. Canva. Passive income. Social media. Business growth. Usually with a headline that sounds like someone has just uncovered a conspiracy involving your logo, your childhood wounds, and a free workbook.</p><p>And to be fair, some of them are good. Some are genuinely useful. Some give you a quick win, a clearer way to think, or a simple tool you can actually use.</p><p>But the important thing to understand is this: the cheap thing is often not the business model. It is the doorway.</p>
 <aside class="post-tldr-v2">
 <span class="post-tldr-v2__label">The short version</span>
 <h2>The cheap offer is not the product. It is the doorway.</h2>
@@ -229,13 +128,13 @@
 <p>After the $27 workshop, you should know what to do next. Not feel smaller. Not need the $997 course to close the loop. The offer should stand alone, even if you never buy again.</p>
 <a class="post-tldr-v2__cta" href="/services">See how we build websites</a>
 </aside>
-<h2>The tripwire</h2><p>In marketing, this is often called a tripwire. A low-cost offer designed to turn a stranger into a buyer. Not a follower. Not a lead. A buyer.</p><p>That distinction matters. Because once someone buys something, even something cheap, the relationship changes. They have crossed a small psychological line. They have said: 'I have this problem. I trust you enough to help. I am willing to spend money on solving it.'</p><p>That is valuable. Not evil. Valuable.</p><p>Marketing people can get very weird about this, like they have discovered forbidden magic in a cave behind Russell Brunson's house. But the mechanism itself is simple. A low-risk offer lowers friction. It gives the buyer a taste. It builds trust. It creates momentum. And if it is done well, everyone wins.</p><div class="callout"><p>A good tripwire should stand on its own. A low-cost offer should be useful even if the buyer never purchases anything else.</p></div><h2>When it becomes a problem</h2><p>The problem is not the tripwire. The problem is when the tripwire is not designed to help. It is designed to unsettle.</p><p>You buy the $27 thing thinking you are going to get clarity. Instead, you get a partial answer, three new problems, a long story about why your current approach is broken, and a workbook that somehow creates more homework than a Year 9 maths teacher with a grudge.</p><p>And then, conveniently, the real answer is available in the next offer. For $997. Or $2,997. Or twelve monthly payments of 'this seemed reasonable during the webinar.'</p><p>That is when the tripwire becomes a trapdoor.</p><div class="post-image"><img src="/assets/blog/that-27-dollar-workshop-probably-isnt-the-business-model-1.png" alt="Tripwire marketing"></div><h2>The real test</h2><p>Here is the simple test. After the cheap offer, the buyer should be able to say: 'I know what to do next.'</p><p>Not: 'I think I need to buy the bigger thing because now I feel worse.'</p><p>That is the difference between a useful doorway and a trapdoor. The doorway gives you a way in. The trapdoor drops you into a sales sequence wearing a name badge that says 'limited time bonus.'</p><p>Good marketing makes the problem easier to understand. Bad marketing makes the problem feel bigger, scarier, and more urgent than it was before. Good marketing gives you a next move. Bad marketing opens a loop and sells you the privilege of closing it later.</p><p>Ask this before buying the next tiny workshop or mini-course: what will I actually be able to do after this? Not 'what will I learn?' Doing matters more. Will I have a clearer offer? Will I know what to fix first? Will I understand my customer better? Will this save me time? Will this make my next decision easier?</p><p>If the answer is vague, the offer probably is too. And if the page spends more time telling you how broken you are than showing you what you will walk away with, maybe keep your card in your pocket for a second.</p>
+<h2 id="the-tripwire">The tripwire</h2><p>In marketing, this is often called a tripwire. A low-cost offer designed to turn a stranger into a buyer. Not a follower. Not a lead. A buyer.</p><p>That distinction matters. Because once someone buys something, even something cheap, the relationship changes. They have crossed a small psychological line. They have said: 'I have this problem. I trust you enough to help. I am willing to spend money on solving it.'</p><p>That is valuable. Not evil. Valuable.</p><p>Marketing people can get very weird about this, like they have discovered forbidden magic in a cave behind Russell Brunson's house. But the mechanism itself is simple. A low-risk offer lowers friction. It gives the buyer a taste. It builds trust. It creates momentum. And if it is done well, everyone wins.</p><div class="callout"><p>A good tripwire should stand on its own. A low-cost offer should be useful even if the buyer never purchases anything else.</p></div><h2 id="when-it-becomes-a-problem">When it becomes a problem</h2><p>The problem is not the tripwire. The problem is when the tripwire is not designed to help. It is designed to unsettle.</p><p>You buy the $27 thing thinking you are going to get clarity. Instead, you get a partial answer, three new problems, a long story about why your current approach is broken, and a workbook that somehow creates more homework than a Year 9 maths teacher with a grudge.</p><p>And then, conveniently, the real answer is available in the next offer. For $997. Or $2,997. Or twelve monthly payments of 'this seemed reasonable during the webinar.'</p><p>That is when the tripwire becomes a trapdoor.</p><h2 id="the-real-test">The real test</h2><p>Here is the simple test. After the cheap offer, the buyer should be able to say: 'I know what to do next.'</p><p>Not: 'I think I need to buy the bigger thing because now I feel worse.'</p><p>That is the difference between a useful doorway and a trapdoor. The doorway gives you a way in. The trapdoor drops you into a sales sequence wearing a name badge that says 'limited time bonus.'</p><p>Good marketing makes the problem easier to understand. Bad marketing makes the problem feel bigger, scarier, and more urgent than it was before. Good marketing gives you a next move. Bad marketing opens a loop and sells you the privilege of closing it later.</p><p>Ask this before buying the next tiny workshop or mini-course: what will I actually be able to do after this? Not 'what will I learn?' Doing matters more. Will I have a clearer offer? Will I know what to fix first? Will I understand my customer better? Will this save me time? Will this make my next decision easier?</p><p>If the answer is vague, the offer probably is too. And if the page spends more time telling you how broken you are than showing you what you will walk away with, maybe keep your card in your pocket for a second.</p>
 <aside class="post-mod" style="margin:40px 0;padding:18px 22px;border-left:3px solid #06CC5D;border-radius:4px;background:rgba(6,204,93,.08)"><p style="margin:0;font-size:var(--t-body,17px);line-height:1.6">In a PlainBlack dashboard, the <strong>Marketing check</strong> tool (Results stack) names the part of your marketing that is broken, what to do next and what not to buy yet. <a href="/tools#dashboard" style="color:inherit;text-decoration:underline">See the dashboards</a></p></aside>
 <aside class="post-cta-form">
 <h2>Want one for your business?</h2>
 <p class="lead">If you are tired of vague offers that create more questions than answers, write in. We build clarity, not dependency.</p>
 
-<form id="postCtaForm" action="https://pb-forms.jkbrownnz.workers.dev/submit?client=pb" method="POST" data-pb-source>
+<form id="postCtaForm" data-post="that-27-dollar-workshop-probably-isnt-the-business-model" action="https://pb-forms.jkbrownnz.workers.dev/submit?client=pb" method="POST" data-pb-source>
 <input type="hidden" name="post_slug" value="that-27-dollar-workshop-probably-isnt-the-business-model">
 
 <fieldset>
@@ -270,39 +169,17 @@
 </div>
 </aside>
 
-<script>
-(function(){
-  var f = document.getElementById('postCtaForm');
-  var thanks = document.getElementById('postCtaThanks');
-  if(!f || !thanks) return;
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var btn = f.querySelector('.submit');
-    var origText = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Sending...';
-    var data = new FormData(f);
-    fetch(f.action, {method:'POST', body:data, headers:{Accept:'application/json'}})
-      .then(function(r){
-        if(r.ok){
-          f.style.display = 'none';
-          thanks.classList.add('is-visible');
-          if(typeof gtag === 'function') gtag('event', 'blog_cta_submit', {post:'that-27-dollar-workshop-probably-isnt-the-business-model'});
-        } else {
-          throw new Error('http ' + r.status);
-        }
-      })
-      .catch(function(){
-        btn.disabled = false;
-        btn.textContent = origText;
-        alert('Hmm, that did not go through. Try again, or email info@plainblackcreative.com directly.');
-      });
-  });
-})();
-</script>
 
 <div class="post-tags"><span class="post-tags__label">Tagged</span><a href="/blog?tag=marketing" class="post-tag">marketing</a><a href="/blog?tag=marketing-strategy" class="post-tag">marketing-strategy</a><a href="/blog?tag=small-business" class="post-tag">small-business</a><a href="/blog?tag=content" class="post-tag">content</a><a href="/blog?tag=skeptical" class="post-tag">skeptical</a></div>
 </article>
+<aside class="article-side" aria-label="In this article">
+<span class="article-side__label">In this article</span>
+<nav aria-label="Sections">
+<a href="#the-tripwire"><span>01</span>The tripwire</a>
+<a href="#when-it-becomes-a-problem"><span>02</span>When it becomes a problem</a>
+<a href="#the-real-test"><span>03</span>The real test</a>
+</nav>
+</aside>
 </div>
 </div>
 
@@ -351,61 +228,6 @@
 <script defer src="/assets/reveal-phone.js"></script>
 <script defer src="/assets/challenge-pill.js"></script>
 
-<script>
-(function(){
-  var audio  = document.getElementById('ab-audio');
-  var playBtn= document.getElementById('ab-play');
-  var fill   = document.getElementById('ab-fill');
-  var bar    = document.getElementById('ab-bar');
-  var timeEl = document.getElementById('ab-time');
-  if(!audio || !playBtn) return;
-
-  function fmt(s){
-    s = Math.floor(s||0);
-    return Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60);
-  }
-  function updateTime(){
-    timeEl.textContent = fmt(audio.currentTime)+' / '+(isNaN(audio.duration)?'--:--':fmt(audio.duration));
-    fill.style.width = audio.duration ? (audio.currentTime/audio.duration*100)+'%' : '0%';
-  }
-
-  audio.addEventListener('loadedmetadata', updateTime);
-  audio.addEventListener('timeupdate', updateTime);
-  audio.addEventListener('ended', function(){
-    playBtn.classList.remove('is-playing');
-    playBtn.setAttribute('aria-label','Play audio');
-  });
-
-  playBtn.addEventListener('click', function(){
-    if(audio.paused){
-      audio.play();
-      playBtn.classList.add('is-playing');
-      playBtn.setAttribute('aria-label','Pause audio');
-      if(typeof gtag==='function') gtag('event','audioblog_play',{post:'that-27-dollar-workshop-probably-isnt-the-business-model'});
-    } else {
-      audio.pause();
-      playBtn.classList.remove('is-playing');
-      playBtn.setAttribute('aria-label','Play audio');
-    }
-  });
-
-  // Scrubber
-  bar.addEventListener('click', function(e){
-    if(!audio.duration) return;
-    var rect = bar.getBoundingClientRect();
-    audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
-  });
-
-  // Speed
-  document.querySelectorAll('.ab-player__spd').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('.ab-player__spd').forEach(function(b){ b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
-      audio.playbackRate = parseFloat(btn.dataset.speed);
-    });
-  });
-})();
-</script>
 
 <!-- NOTE MODE (PlainBlack, 24 Nov 2026): inside the client's dashboard (Edit site), any part of this page can be clicked
      and the dashboard opens a note about it. On only in a frame opened with ?pb-notes=1 (kept for the frame's session, so
@@ -551,5 +373,6 @@
   say({ type: 'pb-note-page', page: here(), title: document.title, on: on });
 })();
 </script>
+<script defer src="/assets/js/blog-post.js?v=20261220"></script>
 </body>
 </html>
