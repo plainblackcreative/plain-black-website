@@ -665,7 +665,7 @@ const FF_CONFIG = {
   apiProxy: 'https://plainblack-api-proxy.jkbrownnz.workers.dev',
   model: 'claude-sonnet-4-6',
   formEndpoint: 'https://pb-forms.jkbrownnz.workers.dev/submit?client=pbcreative',
-  callBookingHref: 'https://calendly.com/plainblack/30min',
+  callBookingHref: '/contact',
   aiTimeoutMs: 6000,
   emailTimeoutMs: 20000,
   totalSteps: 6
@@ -798,7 +798,7 @@ const VERDICT_B = {
   title: "This one's better talked through.",
   recommendation: "Your situation has enough moving parts that we'd rather talk it through than guess from a form. A 30-minute call is the next move.",
   reason: "Some problems are upstream of the symptoms, and forms can't catch that. The call costs you half an hour and gives you our honest read.",
-  ctaLabel: "Book a 30-minute call",
+  ctaLabel: "Ask for a 30-minute call",
   ctaHref: FF_CONFIG.callBookingHref,
   secondaryCtaLabel: "Run the Build Map first",
   secondaryCtaHref: "/tools/build-map",
@@ -986,14 +986,14 @@ const VERDICT_C_PLAYBOOK = {
     };
 
     // Real-lead override: paying customers + URL provided + substantive notes
-    // → flip primary CTA to Calendly. The recommendation still shows.
+    // → flip primary CTA to the contact form. The recommendation still shows.
     const realLead = has('customers') && state.answers.q3 && state.answers.q5.length > 40;
     if(realLead){
       return {
         ...baseA,
         kind: 'A-call',
         title: "Your first fix. Worth a chat too.",
-        ctaLabel: "Book a 30-minute call",
+        ctaLabel: "Ask for a 30-minute call",
         ctaHref: FF_CONFIG.callBookingHref,
         secondaryCtaLabel: fix.ctaLabel,
         secondaryCtaHref: fix.ctaHref,
@@ -1111,7 +1111,7 @@ const VERDICT_C_PLAYBOOK = {
         emit('first_fix_secondary_cta', { verdict: verdict.kind, href: verdict.secondaryCtaHref });
       };
     } else if(!verdict.hideCall){
-      secondary.textContent = 'Or book a 30-minute call';
+      secondary.textContent = 'Or ask for a 30-minute call';
       secondary.setAttribute('href', FF_CONFIG.callBookingHref);
       secondary.hidden = false;
       secondary.onclick = function(){

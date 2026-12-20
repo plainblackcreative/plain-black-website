@@ -228,6 +228,7 @@
   color:var(--ink-mid);
   line-height:var(--lh-body);
 }
+.contact-form .success__shortcut[hidden]{display:none}
 .contact-form .success__shortcut{
   background:var(--ink);
   color:var(--paper-base);
@@ -510,14 +511,11 @@ border-left-color:var(--mint);
 <p>You don&rsquo;t need to re-submit; we received it.</p>
 </div>
 
-<div class="success__shortcut" id="successShortcut">
-<p><strong>Want to skip the wait?</strong> Book a 30-minute call instead.</p>
-<a href="https://calendly.com/plainblack/30min" target="_blank" rel="noopener" class="btn">Book the call <span aria-hidden="true">&rarr;</span></a>
-</div>
+<div class="success__shortcut" id="successShortcut" hidden></div>
 
 <div class="success__section">
 <h4>What happens next</h4>
-<p>Jay or Ian reads every enquiry personally. The one whose work it touches replies with the next move: a quick question, a Calendly link, or a short proposal.</p>
+<p>Jay or Ian reads every enquiry personally. The one whose work it touches replies with the next move: a quick question, a time to talk, or a short proposal.</p>
 </div>
 
 <div class="success__section">
@@ -682,12 +680,9 @@ fetch('https://pb-forms.jkbrownnz.workers.dev/submit?client=pbcreative',{method:
         shortcutHTML=
           '<p><strong>While you wait:</strong> have a poke at the quote filter we built, annotated with what each question is really checking for.</p>'+
           '<a href="/tools/bradley-roofing-quote-filter" class="btn">See the walkthrough <span aria-hidden="true">&rarr;</span></a>';
-      } else {
-        shortcutHTML=
-          '<p><strong>Want to skip the wait?</strong> Book a 30-minute call instead.</p>'+
-          '<a href="https://calendly.com/plainblack/30min" target="_blank" rel="noopener" class="btn">Book the call <span aria-hidden="true">&rarr;</span></a>';
       }
       shortcutEl.innerHTML=shortcutHTML;
+      shortcutEl.hidden=!shortcutHTML;
     }
     form.style.display='none';
     successEl.style.display='block';
