@@ -604,9 +604,10 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 
 /* ─── PRICING: "How long is a piece of string?" (Jay's idea, 19 Nov 2026; built 28 Nov 2026) ───
    A ball of string rolls across the screen as you scroll, unravelling behind it. Paper price tags, word for word from
-   the package pages, are tied on along the string as it gets longer, cheapest first. The ball runs out at Build Map.
+   the package pages, are tied on along the string as it gets longer, cheapest first. Past Build Map
+   the ball rolls on off the screen, so the string never ends in view.
    Each tag is a link to its page. Reduced motion: the tags hang in a row from one straight string. */
-.str{position:relative;background:var(--ink-deep);color:var(--paper-base);height:var(--str-h,420vh)}
+.str{position:relative;padding:0;background:var(--ink-deep);color:var(--paper-base);height:var(--str-h,420vh)}
 .str__pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;display:flex;flex-direction:column;padding-top:calc(var(--header-height) + 40px)}
 .str .section-eyebrow{color:var(--mint)}
 .str .section-title{color:var(--paper-base)}
@@ -631,7 +632,7 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 .str__tag a:hover{background:#fff}
 .str__tag a:focus-visible{outline:none;background:#fff;box-shadow:inset 0 0 0 3px #04A64A}
 .str__name{font-size:var(--t-caption,13px);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#04A64A}
-.str__price{white-space:nowrap;font-family:'Playfair Display',serif;font-weight:700;font-size:var(--t-h1,30px);line-height:1;letter-spacing:-.01em}
+.str__price{white-space:nowrap;font-family:'Playfair Display',serif;font-weight:700;font-size:var(--t-h2,26px);line-height:1.1;letter-spacing:-.01em}
 .str__price small{font-family:'Figtree',sans-serif;font-weight:600;font-size:var(--t-small,15px);letter-spacing:0}
 .str__what{font-size:var(--t-small,15px);line-height:1.45;color:#333}
 .str__tag--end a{background:#06CC5D}
@@ -645,7 +646,7 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 .str.is-still .str__pin,.str:not(.is-live) .str__pin{position:static;height:auto;overflow:visible;padding-bottom:24px}
 .str.is-still .str__svg,.str.is-still .str__ball,.str:not(.is-live) .str__svg,.str:not(.is-live) .str__ball{display:none}
 .str.is-still .str__track,.str:not(.is-live) .str__track{position:relative;width:auto;height:auto;transform:none!important}
-.str.is-still .str__tags,.str:not(.is-live) .str__tags{display:flex;gap:24px;width:max-content;margin:32px 0 0;padding:0 24px;border-top:2.4px solid #e7e1d3}
+.str.is-still .str__tags,.str:not(.is-live) .str__tags{display:flex;gap:24px;width:max-content;min-width:100%;margin:32px 0 0;padding:0 24px;border-top:2.4px solid #e7e1d3}
 .str.is-still .str__stage,.str:not(.is-live) .str__stage{overflow-x:auto;padding-bottom:8px}
 .str.is-still .str__tag,.str:not(.is-live) .str__tag{position:relative;left:auto!important;top:auto!important;margin:0 0 24px;opacity:1;animation:none}
 /* ─── REVIEWS CAROUSEL (18 Nov 2026) ─── word for word from the home and Work pages */
@@ -2092,7 +2093,8 @@ const pbStill=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* "How long is a piece of string?" (28 Nov 2026). The section holds still while the scroll runs through it. The ball
    rolls to the right, getting smaller as the string unwinds behind it along a gentle wave; the view follows the ball.
-   As the string passes each tag's spot the tag is tied on and swings in. Past the last tag the ball has run out.
+   As the string passes each tag's spot the tag is tied on and swings in. The view stops with the last tags in
+   the middle and the ball rolls on off the right edge, so the string always runs the full width of the screen.
    Tabbing to a tag scrolls the string out to it. Reduced motion: .is-still, a row of tags on a straight string. */
 (function(){
   const sec=document.getElementById('pricing');if(!sec)return;
@@ -2100,15 +2102,17 @@ const pbStill=matchMedia('(prefers-reduced-motion: reduce)').matches;
   sec.classList.add('is-live');
   const stage=sec.querySelector('.str__stage'),track=sec.querySelector('.str__track'),svg=sec.querySelector('.str__svg'),line=sec.querySelector('.str__line'),
         ball=sec.querySelector('.str__ball'),tags=[...sec.querySelectorAll('.str__tag')],n=tags.length;
-  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
-  let W=0,H=0,gap=0,x0=0,xEnd=0,trackW=0,base=0,amp=0,R0=0,pts=[],acc=[],total=0,tagX=[];
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
+  let W=0,H=0,gap=0,x0=0,xEnd=0,camEnd=0,trackW=0,base=0,amp=0,R0=0,pts=[],acc=[],total=0,tagX=[];
   /* the string's wave: two slow sines, so it never looks ruled */
   const yAt=x=>base+amp*Math.sin(x/(gap*.5)*Math.PI*.5+.6)+amp*.35*Math.sin(x/(gap*.37)+1.9);
   function layout(){
     W=stage.clientWidth;H=stage.clientHeight;const phone=W<760;
     gap=phone?Math.max(230,W*.7):Math.max(280,Math.min(420,W*.3));
     x0=phone?W*.5:W*.3;base=H*(phone?.2:.28);amp=Math.min(26,H*.04);R0=phone?40:54;
-    tagX=tags.map((t,i)=>x0+i*gap);xEnd=tagX[n-1]+gap*.35;trackW=xEnd+W;
+    tagX=tags.map((t,i)=>x0+i*gap);
+    /* where the view stops: the last three tags centred on a wide screen, the last one centred on a phone */
+    camEnd=tagX[n-1]-(phone?W*.5:Math.min(W*.5+gap,W-160));xEnd=camEnd+W+R0*2;trackW=xEnd+W;
     track.style.width=trackW+'px';svg.setAttribute('width',trackW);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${trackW} ${H}`);
     /* the loose end starts just off the left edge */
     pts=[];acc=[];total=0;let px=-20,py=yAt(-20);
@@ -2126,13 +2130,12 @@ const pbStill=matchMedia('(prefers-reduced-motion: reduce)').matches;
     ps=ps==null||Math.abs(pt-ps)>.35?pt:ps+(pt-ps)*(1-Math.exp(-dt/.2));if(Math.abs(pt-ps)<.0002)ps=pt;
     const e=clamp((ps-.04)/.88),hx=lerp(-20+R0,xEnd,e),hy=yAt(hx),L=lenAt(hx);
     line.style.strokeDashoffset=(total-L).toFixed(1);
-    /* the ball shrinks as it unwinds and runs out over the last stretch */
-    const out=sm(clamp((e-.9)/.1)),rad=lerp(R0,R0*.42,e)*(1-out),rot=L/Math.max(8,rad)*57.3;
-    ball.style.opacity=(1-out).toFixed(3);
+    /* the ball shrinks as it unwinds */
+    const rad=lerp(R0,R0*.42,e),rot=L/Math.max(8,rad)*57.3;
     ball.style.transform=`translate(${(hx+rad*.55).toFixed(1)}px,${(hy-rad*.82).toFixed(1)}px) scale(${(rad/50).toFixed(4)}) rotate(${rot.toFixed(1)}deg)`;
     tags.forEach((t,i)=>t.classList.toggle('is-in',hx>tagX[i]+8));
     /* the view follows the ball, keeping it a little right of centre; on a phone it trails so the newest tag sits in the middle */
-    const cam=clamp(W<760?hx-W*.5-gap*.4:hx-W*.62,0,Math.max(0,trackW-W));
+    const cam=clamp(W<760?hx-W*.5-gap*.4:hx-W*.62,0,camEnd);
     track.style.transform=`translateX(${(-cam).toFixed(1)}px)`;
     if(ps!==pt)kick();
   }
