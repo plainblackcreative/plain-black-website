@@ -140,6 +140,7 @@ const REQUIRED = [
   { sig: 'linkedin-icon.svg',                                           label: 'LinkedIn social icon' },
   { sig: 'facebook-icon.svg',                                           label: 'Facebook social icon' },
   { sig: '<a href="/privacy">Privacy Policy</a>',                       label: 'Privacy Policy link' },
+  { sig: '<a href="/ai-security">AI and Security Policy</a>',           label: 'AI and Security Policy link' },
 
   // Footer Quick Links (clean URLs only)
   { sig: '<a href="/services">Services</a>',                            label: 'footer Quick Link: Services' },
