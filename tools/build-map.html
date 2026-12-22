@@ -15,10 +15,10 @@
 <meta name="theme-color" content="#050505">
 <!-- pb:favicon:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Next Move: PlainBlack</title>
-<meta name="description" content="Not sure whether you need a better website, clearer messaging, local SEO, a brand fix, or a practical AI tool? The Next Move asks the right questions and points you toward the most useful next step.">
-<meta property="og:title" content="The Next Move: PlainBlack">
-<meta property="og:description" content="Not sure what to fix first? The Next Move asks the right questions, cuts through the fog, and points you toward the most useful next step before anyone starts inventing expensive answers.">
+<title>Build Map: Plan Your Project to Your Budget | PlainBlack</title>
+<meta name="description" content="Pick what's not working and what you can spend. See what to do first, starting prices, and what can wait.">
+<meta property="og:title" content="Build Map: Plan Your Project to Your Budget | PlainBlack">
+<meta property="og:description" content="Pick what's not working and what you can spend. See what to do first, starting prices, and what can wait.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.plainblackcreative.com/tools/build-map">
 <meta property="og:image" content="https://www.plainblackcreative.com/assets/plainblack_asset_pack/website/og-1200x630/pb-build-map-og-1200x630.jpg">
@@ -50,862 +50,138 @@
 </script>
 
 <style>
-/* ============================================================
-   PlainBlack Build Map: Scope Studio rebuild
-   All page-specific classes prefixed `bm-`.
-   Pricing: every dollar figure is a PLACEHOLDER, halved-ish
-   from the v1 shape ranges. Real numbers come after Jay's
-   industry research pass. Marked `// PLACEHOLDER ROUGH`.
-   ============================================================ */
-
-/* HERO: matches services.html / tools.html dark cinematic look,
-   with parallax bg via global rules in style.css. */
+/* Build Map, rebuilt 22 Dec 2026. Page classes are prefixed bm-. */
+body{background:var(--ink-deep)}
 .page-hero{
-  position:relative;
-  padding:64px 0 48px;
-  background:#050505 url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-build-map-hero-1600x900.jpg') center/cover no-repeat;
-  background-image: image-set(
-    url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-build-map-hero-1600x900.webp') type('image/webp') 1x,
-    url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-build-map-hero-1600x900.jpg') type('image/jpeg') 1x
-  );
-  color:var(--paper-base);
-  overflow:hidden;
+  padding:calc(72px + var(--header-height)) 0 56px;
+  background:var(--ink-deep) url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-build-map-hero-1600x900.webp') center 40%/cover no-repeat;
+  background-attachment:scroll!important;color:var(--paper-base);overflow:hidden
 }
-.page-hero::before{
-  content:'';
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg, rgba(5,5,5,0.88) 0%, rgba(5,5,5,0.62) 55%, rgba(5,5,5,0.22) 100%);
-  pointer-events:none;
-  z-index:0;
-}
-.page-hero .container{position:relative; z-index:1}
-.page-hero .section-eyebrow{color:var(--mint)}
-.page-hero h1{
-  font-size:var(--t-display,34px);
-  margin-bottom:14px;color:var(--paper-base);
-  max-width:920px;letter-spacing:-0.01em;line-height:1.08;
-}
-.page-hero h1 .serif{
-  font-size:var(--t-h2,22px);
-  color:var(--mint);display:block;
-  line-height:1.18;margin-top:0.1em;
-}
-.page-hero p{
-  font-size:var(--t-body,17px);color:rgba(245,243,239,0.78);
-  max-width:680px;line-height:1.7;margin-top:18px;
-}
-.bm-hero-cta-row{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
-.bm-hero-cta-row .btn--primary{background:var(--mint);color:var(--ink)}
-.bm-hero-cta-row .btn--primary:hover{background:var(--mint-dark);color:var(--white)}
-.bm-hero-cta-row .btn--ghost{
-  background:transparent;color:var(--paper-base);
-  border:1.5px solid rgba(245,243,239,0.28);
-}
-.bm-hero-cta-row .btn--ghost:hover{border-color:var(--mint);color:var(--mint)}
+.page-hero::after{display:none}
+.page-hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,5,5,0) 55%,#050505 100%),linear-gradient(90deg,rgba(5,5,5,.88) 0%,rgba(5,5,5,.55) 45%,rgba(5,5,5,0) 80%)}
+.page-hero h1{font-size:var(--t-display,34px);line-height:1.05;color:var(--paper-base);margin-bottom:16px}
+.page-hero p{font-size:var(--t-h3,20px);line-height:1.5;color:var(--paper-mid);max-width:560px}
 
-/* TOOL SHELL */
-.bm-tool{
-  background:var(--paper);
-  padding:64px 0 96px;
-  position:relative;
-}
-.bm-tool .container{max-width:1080px}
+.bm{background:var(--ink-deep);color:var(--paper-base);padding:24px 0 96px}
+.bm-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.bm h2,.bm h3{font-family:var(--font-body);font-weight:700;color:var(--paper-base);letter-spacing:0}
+.bm h2{font-size:var(--t-h2,22px);line-height:1.2}
+.bm a{color:var(--mint)}
+.bm :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 
-/* RESTAURANT WHISPER: small italic line directly above picker */
-.bm-whisper{
-  font-family:'Playfair Display',serif;
-  font-style:italic;
-  font-size:var(--t-small,15px);
-  color:var(--ink-mid);
-  margin-bottom:8px;
-  line-height:1.5;
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-}
-.bm-whisper::before{
-  content:"";display:inline-block;
-  width:24px;height:1px;background:var(--mint);
-}
-.bm-whisper .mint{color:var(--mint-dark);font-style:italic}
+/* Questions */
+.bm-q{border:0;padding:0;margin:0 0 44px;min-width:0}
+.bm-q legend,.bm-q__label{display:block;font-size:var(--t-h3,20px);line-height:1.25;font-weight:700;margin-bottom:16px;padding:0}
+.bm-opts{display:grid;gap:8px}
+.bm-opts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bm-opt{position:relative;display:flex}
+.bm-opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.bm-opt span{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;border:1.5px solid rgba(245,243,239,.2);border-radius:8px;
+  font-size:var(--t-body,17px);line-height:1.3;transition:background .18s,border-color .18s,color .18s}
+.bm-opts--three span{justify-content:center;text-align:center;font-weight:600;padding:12px 8px}
+.bm-opt:hover span{border-color:var(--mint)}
+.bm-opt input:checked + span{background:var(--mint);border-color:var(--mint);color:var(--ink-deep);font-weight:600}
+.bm-opt input:focus-visible + span{outline:2px solid var(--mint);outline-offset:3px}
+.bm-tick{flex:none;width:20px;height:20px;border:1.5px solid rgba(245,243,239,.4);border-radius:5px}
+.bm-opt input:checked + span .bm-tick{border-color:var(--ink-deep);background:var(--ink-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%233ecf8e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7'/%3E%3C/svg%3E") center/18px no-repeat}
+.bm-spend{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid rgba(245,243,239,.16)}
+.bm-budget{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:8px}
+.bm-budget label{font-size:var(--t-body,17px);line-height:1.25;font-weight:700}
+.bm-budget output{font-size:var(--t-h3,20px);font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bm-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+.bm-range::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--mint) var(--fill,20%),rgba(245,243,239,.2) var(--fill,20%))}
+.bm-range::-moz-range-track{height:6px;border-radius:3px;background:rgba(245,243,239,.2)}
+.bm-range::-moz-range-progress{height:6px;border-radius:3px;background:var(--mint)}
+.bm-range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--paper-base);border:6px solid var(--mint)}
+.bm-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--paper-base);border:6px solid var(--mint)}
+.bm-ends{display:flex;justify-content:space-between;font-size:var(--t-small,15px);color:var(--paper-mid)}
 
-.bm-step{margin-bottom:64px}
-#bm-problem-title, .bm-studio{scroll-margin-top:96px}
-.bm-step:last-child{margin-bottom:0}
+/* The map */
+.bm-map{position:relative;border:1px solid rgba(245,243,239,.16);border-radius:16px;background:#0b100d;overflow:hidden;scroll-margin-top:88px}
+.bm-contours{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bm-map__in{position:relative;padding:28px}
+.bm-map__top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin-bottom:20px}
+.bm-sums{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;font-size:var(--t-small,15px)}
+.bm-sums div{display:flex;gap:8px}
+.bm-sums dt{white-space:nowrap;color:var(--paper-mid)}
+.bm-sums dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.bm-route{position:relative}
+.bm-road{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.bm-road path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bm-road .bed{stroke:#0b100d;stroke-width:14}
+.bm-road .go{stroke:var(--mint);stroke-width:5}
+.bm-road .later{stroke:rgba(245,243,239,.5);stroke-width:3;stroke-dasharray:1 11}
+.bm-stops{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.bm-stop{--x:0px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding-left:var(--x);margin-right:calc(56px - var(--x))}
+.bm-stop:nth-child(4n+2){--x:28px}.bm-stop:nth-child(4n+3){--x:56px}.bm-stop:nth-child(4n){--x:28px}
+.bm-pin{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--mint);color:var(--ink-deep);font-weight:700;font-size:var(--t-body,17px);box-shadow:0 0 0 6px #0b100d}
+.bm-stop.is-later .bm-pin{background:#0b100d;color:var(--paper-base);border:2px solid rgba(245,243,239,.6)}
+.bm-stop--start .bm-pin{background:var(--paper-base)}
+.bm-stop--start .bm-pin::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--ink-deep)}
+.bm-stop--start p{align-self:center;font-weight:600;margin:0}
+.bm-card{padding:16px 18px;border-radius:10px;background:#18211c;border:1px solid rgba(62,207,142,.4)}
+.is-later .bm-card{background:#101512;border-color:rgba(245,243,239,.16)}
+.bm-card__top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
+.bm-card h3{font-size:var(--t-h4,17px);line-height:1.35;margin:0}
+.bm-price{font-weight:700;line-height:1.35;color:var(--mint);white-space:nowrap}
+.is-later .bm-price{color:var(--paper-base)}
+.bm-card p{font-size:var(--t-small,15px);line-height:1.5;color:var(--paper-mid);margin:6px 0 0}
+.bm-card p.bm-for{color:var(--paper-base)}
+.bm-acts{display:flex;flex-wrap:wrap;gap:0 20px;margin:2px 0 -10px}
+.bm-acts a,.bm-link{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;font:600 var(--t-small,15px)/1.3 var(--font-body);color:var(--paper-base);text-decoration:underline;text-decoration-color:rgba(245,243,239,.35);text-underline-offset:4px;cursor:pointer}
+.bm-acts a:hover,.bm-link:hover{color:var(--mint);text-decoration-color:var(--mint)}
+.bm-stop--edge{align-items:center}
+.bm-stop--edge .bm-pin{background:#0b100d;border:2px solid var(--mint)}
+.bm-stop--edge svg{width:20px;height:20px;stroke:var(--mint);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bm-stop--edge p{margin:0;font-weight:700;color:var(--mint);line-height:1.35}
+.bm-stop--edge small{display:block;font-weight:400;color:var(--paper-mid)}
+.bm-stop.is-new{animation:bm-in .45s ease both}
+@keyframes bm-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bm-out{margin-top:20px;font-size:var(--t-small,15px);color:var(--paper-mid)}
+.bm-out:empty{display:none}
+.bm-out div{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}
+.bm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-top:20px;padding-top:12px;border-top:1px solid rgba(245,243,239,.16)}
+.bm-foot p{flex:1 1 300px;margin:0;font-size:var(--t-caption,13px);line-height:1.5;color:var(--paper-mid)}
 
-.bm-step__head{margin-bottom:24px}
-.bm-step__num{
-  display:inline-block;
-  font-family:'Figtree',sans-serif;
-  font-size:var(--t-caption,13px);font-weight:700;
-  color:var(--mint-dark);
-  letter-spacing:0.15em;text-transform:uppercase;
-  margin-bottom:8px;
-}
-.bm-step__title{font-size:var(--t-h1,28px);line-height:1.15;color:var(--ink);margin-bottom:8px}
-.bm-step__sub{font-size:var(--t-body,17px);color:var(--ink-mid);max-width:680px}
+/* Email it */
+.bm-send{margin-top:24px;padding:28px;border-radius:16px;background:var(--paper-base);color:var(--ink-deep)}
+.bm-send h2{color:var(--ink-deep);margin-bottom:20px}
+.bm-form{display:grid;gap:16px}
+.bm-form__row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bm-form label.bm-l{display:block;font-size:var(--t-small,15px);font-weight:600;margin-bottom:6px}
+.bm-form input[type=text],.bm-form input[type=email],.bm-form textarea{display:block;width:100%;min-height:48px;padding:11px 14px;border:1.5px solid #8b8f8b;border-radius:8px;background:#fff;color:var(--ink-deep);font:400 var(--t-body,17px)/1.4 var(--font-body)}
+.bm-form textarea{min-height:96px;resize:vertical}
+.bm-send :focus-visible{outline-color:#10734a}
+.bm-check{display:flex;gap:12px;align-items:center;min-height:44px;font-size:var(--t-body,17px);line-height:1.4;cursor:pointer}
+.bm-check input{flex:none;width:22px;height:22px;accent-color:#10734a;margin:0}
+.bm-form .btn{justify-content:center;min-height:52px;font-size:var(--t-body,17px);background:var(--ink-deep);color:var(--paper-base)}
+.bm-form .btn:hover{background:#10734a;color:#fff}
+.bm-form .btn[disabled]{opacity:.6;cursor:wait}
+.bm-err{color:#a32018;font-weight:600;margin:0}
+.bm-send a{color:#10734a}
+.bm-done p{margin:0 0 8px}
+.bm [hidden]{display:none!important}
 
-/* PROBLEM CARDS: multi-tap with mint ripple */
-.bm-problems{
-  display:grid;
-  grid-template-columns:repeat(2, 1fr);
-  gap:14px;
-}
-.bm-problem{
-  display:flex;align-items:flex-start;gap:14px;
-  padding:20px 22px;
-  background:var(--white);
-  border:1.5px solid var(--border);
-  border-radius:var(--radius);
-  cursor:pointer;
-  transition:border-color 0.2s, background 0.2s, transform 0.18s, box-shadow 0.2s;
-  text-align:left;
-  font-family:'Figtree',sans-serif;
-  width:100%;
-  min-height:80px;
-  position:relative;overflow:hidden;
-}
-.bm-problem:hover{border-color:var(--mint);transform:translateY(-2px);box-shadow:0 6px 20px rgba(62,207,142,0.10)}
-.bm-problem.is-on{
-  border-color:var(--mint);
-  background:var(--mint-pale);
-  box-shadow:0 6px 18px rgba(62,207,142,0.22);
-}
-/* Mint ripple on tap */
-.bm-problem::after{
-  content:"";position:absolute;
-  left:var(--rx, 50%);top:var(--ry, 50%);
-  width:8px;height:8px;border-radius:50%;
-  background:var(--mint);opacity:0;
-  transform:translate(-50%,-50%) scale(1);
-  pointer-events:none;
-}
-.bm-problem.is-rippling::after{
-  animation:bm-ripple 0.55s ease-out;
-}
-@keyframes bm-ripple{
-  0%  {opacity:0.45;transform:translate(-50%,-50%) scale(1)}
-  100%{opacity:0;   transform:translate(-50%,-50%) scale(36)}
-}
-.bm-problem__check{
-  flex-shrink:0;
-  width:22px;height:22px;border-radius:6px;
-  border:1.5px solid var(--border);
-  background:var(--white);
-  display:inline-flex;align-items:center;justify-content:center;
-  margin-top:2px;
-  transition:all 0.2s;
-}
-.bm-problem.is-on .bm-problem__check{
-  background:var(--mint);border-color:var(--mint);color:var(--ink);
-}
-.bm-problem.is-on .bm-problem__check::after{
-  content:"\2713";font-weight:800;font-size:var(--t-small,15px);line-height:1;
-}
-.bm-problem__label{
-  font-size:var(--t-small,15px);font-weight:600;color:var(--ink);
-  line-height:1.35;
-}
-.bm-problem__hint{
-  display:block;margin-top:4px;
-  font-size:var(--t-small,15px);color:var(--ink-soft);font-weight:400;
-  line-height:1.4;
-}
+.bm-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:900;display:none;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:10px;background:var(--paper-base);color:var(--ink-deep);font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.bm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-.bm-action-row{
-  margin-top:24px;
-  display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;align-items:center;
-}
-.bm-counter{
-  margin-right:auto;
-  font-size:var(--t-caption,13px);color:var(--ink-soft);
-}
-.bm-counter strong{color:var(--ink);font-weight:700}
-.bm-action-row .btn--primary{background:var(--mint);color:var(--ink)}
-.bm-action-row .btn--primary:hover{background:var(--mint-dark);color:var(--white)}
-.bm-action-row .btn--primary[disabled]{
-  opacity:0.5;cursor:not-allowed;background:var(--ink-soft);color:var(--paper-base);
-}
-
-/* ─── SCOPE STUDIO ─── */
-.bm-studio{display:none;margin-top:8px}
-.bm-studio.is-shown{display:block;animation:bm-fade-in 0.55s ease both}
-@keyframes bm-fade-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
-/* PICKER CHIP ROW (compressed picker once studio is up) */
-.bm-chips{
-  display:flex;flex-wrap:wrap;gap:8px;
-  align-items:center;margin-bottom:18px;
-  padding:14px 16px;background:var(--white);
-  border:1px solid var(--border);border-radius:12px;
-}
-.bm-chips__lead{
-  font-size:var(--t-caption,13px);font-weight:700;
-  text-transform:uppercase;letter-spacing:0.12em;
-  color:var(--ink-soft);
-  margin-right:4px;
-}
-.bm-chip{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:6px 12px;background:var(--mint-pale);
-  border:1px solid var(--mint);
-  border-radius:999px;
-  font-size:var(--t-caption,13px);color:var(--ink);font-weight:600;
-}
-.bm-chips__edit{
-  margin-left:auto;
-  background:transparent;border:none;
-  font-family:'Figtree',sans-serif;
-  font-size:var(--t-caption,13px);font-weight:600;
-  color:var(--mint-dark);cursor:pointer;
-  padding:6px 10px;border-radius:8px;
-  transition:background 0.2s;
-}
-.bm-chips__edit:hover{background:var(--mint-pale)}
-
-/* SHAPE BANNER (small now, not the hero) */
-.bm-shape-banner{
-  background:linear-gradient(110deg, var(--ink) 0%, #14241c 100%);
-  color:var(--paper-base);
-  border-radius:14px;
-  padding:18px 22px;
-  margin-bottom:16px;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:18px;flex-wrap:wrap;
-  position:relative;overflow:hidden;
-}
-.bm-shape-banner::after{
-  content:"";position:absolute;
-  top:-20px;right:-30px;width:140px;height:140px;
-  background:radial-gradient(circle, rgba(62,207,142,0.22) 0%, transparent 70%);
-  pointer-events:none;
-}
-.bm-shape-banner__col{position:relative;z-index:1}
-.bm-shape-banner__eyebrow{
-  font-size:var(--t-caption,13px);font-weight:700;color:var(--mint);
-  letter-spacing:0.18em;text-transform:uppercase;
-  margin-bottom:2px;display:block;
-}
-.bm-shape-banner h3{
-  font-family:'Playfair Display',serif;
-  font-size:var(--t-h3,20px);color:var(--paper-base);margin:0;line-height:1.15;
-}
-.bm-shape-banner__sub{
-  font-style:italic;font-family:'Playfair Display',serif;
-  font-size:var(--t-body,17px);color:var(--mint);
-  margin-top:2px;display:block;
-}
-.bm-shape-banner__lede{
-  font-size:var(--t-caption,13px);color:var(--paper-mid);
-  max-width:560px;margin-top:6px;line-height:1.5;
-}
-.bm-shape-banner__range{
-  font-family:'Figtree',sans-serif;
-  font-size:var(--t-caption,13px);
-  color:var(--mint);
-  margin-top:10px;
-  font-weight:600;
-  letter-spacing:0.01em;
-}
-
-/* CHALLENGE SPECIAL banner: only renders when live */
-.bm-challenge[hidden]{display:none}
-.bm-challenge{
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:12px 18px;
-  background:rgba(62,207,142,0.10);
-  border:1px solid rgba(62,207,142,0.45);
-  border-radius:10px;
-  margin-bottom:16px;
-  font-family:'Figtree',sans-serif;
-  font-size:var(--t-caption,13px);
-  color:var(--ink);
-}
-.bm-challenge__dot{
-  width:10px;height:10px;border-radius:50%;
-  background:var(--mint);
-  animation:logo-dot-pulse 2.4s ease-in-out infinite;
-  flex-shrink:0;
-}
-.bm-challenge__label{
-  font-weight:700;color:var(--ink);
-  letter-spacing:0.04em;
-  text-transform:uppercase;
-  font-size:var(--t-caption,13px);
-}
-.bm-challenge__note{
-  color:var(--ink-mid);
-  font-size:var(--t-caption,13px);
-  flex:1;min-width:200px;
-}
-
-/* HUD additions: was-line, monthly readout, date-stamp */
-.bm-hud__was{
-  display:none;
-  font-family:'Figtree',sans-serif;
-  font-size:var(--t-small,15px);
-  color:var(--ink-soft);
-  margin-top:4px;
-  line-height:1.4;
-}
-.bm-hud__was s{color:var(--ink-soft)}
-.bm-hud__monthly{
-  display:none;
-  font-family:'Figtree',sans-serif;
-  font-size:var(--t-caption,13px);
-  color:var(--mint-dark);
-  margin-top:6px;
-}
-.bm-hud__monthly strong{color:var(--ink);font-weight:700}
-.bm-hud__stamp{
-  display:block;
-  font-size:var(--t-caption,13px);
-  color:var(--ink-soft);
-  margin-top:10px;
-  font-style:italic;
-  letter-spacing:0.01em;
-  opacity:0.75;
-}
-
-/* BUDGET HUD: sticky on desktop, the live meter */
-.bm-hud{
-  position:sticky;top:calc(var(--header-height) + 8px);
-  z-index:20;
-  background:var(--white);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:18px 20px;
-  margin-bottom:22px;
-  box-shadow:0 6px 24px rgba(14,26,20,0.05);
-}
-.bm-hud__top{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:16px;align-items:center;
-  margin-bottom:14px;
-}
-.bm-hud__label{
-  font-size:var(--t-caption,13px);font-weight:700;
-  text-transform:uppercase;letter-spacing:0.14em;
-  color:var(--ink-soft);
-  margin-bottom:8px;display:block;
-}
-.bm-hud__bands{
-  display:flex;flex-wrap:wrap;gap:6px;
-}
-.bm-hud__band{
-  background:var(--paper-2);
-  border:1px solid var(--border);
-  border-radius:999px;
-  padding:7px 14px;
-  font-family:'Figtree',sans-serif;
-  font-size:var(--t-caption,13px);font-weight:600;color:var(--ink-mid);
-  cursor:pointer;
-  transition:all 0.18s;
-}
-.bm-hud__band:hover{border-color:var(--mint);color:var(--ink)}
-.bm-hud__band.is-on{
-  background:var(--ink);color:var(--paper-base);
-  border-color:var(--ink);
-}
-.bm-hud__totals{
-  text-align:right;line-height:1.1;
-}
-.bm-hud__total{
-  font-family:'Playfair Display',serif;
-  font-size:var(--t-h1,28px);font-weight:700;color:var(--ink);
-  letter-spacing:-0.01em;
-  display:inline-block;
-}
-.bm-hud__of{
-  font-family:'Figtree',sans-serif;
-  font-size:var(--t-small,15px);color:var(--ink-soft);
-  margin-top:2px;display:block;
-}
-/* Bar */
-.bm-hud__bar-wrap{position:relative}
-.bm-hud__bar{
-  height:14px;border-radius:999px;
-  background:var(--paper-2);
-  overflow:hidden;position:relative;
-  box-shadow:inset 0 1px 2px rgba(14,26,20,0.05);
-}
-.bm-hud__fill{
-  display:block;height:100%;width:0%;
-  background:linear-gradient(90deg, var(--mint) 0%, var(--mint) 100%);
-  border-radius:999px;
-  transition:width 0.5s cubic-bezier(0.2,0.7,0.2,1), background 0.4s ease;
-}
-.bm-hud--amber .bm-hud__fill{
-  background:linear-gradient(90deg, var(--mint) 0%, #ffb547 95%);
-}
-.bm-hud--over .bm-hud__fill{
-  background:linear-gradient(90deg, var(--mint) 0%, #ffb547 70%, #d94a3f 100%);
-}
-.bm-hud__hint{
-  display:block;margin-top:8px;
-  font-size:var(--t-caption,13px);color:var(--ink-mid);line-height:1.45;
-}
-.bm-hud__hint strong{color:var(--ink);font-weight:700}
-.bm-hud--over .bm-hud__hint strong{color:#a83a30}
-.bm-hud--amber .bm-hud__hint strong{color:#a06614}
-
-/* COMPONENT SECTIONS */
-.bm-section{
-  margin-bottom:24px;
-  background:var(--white);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:24px;
-}
-.bm-section__head{
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;margin-bottom:14px;
-}
-.bm-section__name{
-  font-size:var(--t-caption,13px);font-weight:700;
-  letter-spacing:0.16em;text-transform:uppercase;
-  color:var(--mint-dark);
-}
-.bm-section h4{
-  font-family:'Playfair Display',serif;
-  font-size:var(--t-h3,20px);color:var(--ink);margin:0;
-}
-.bm-section__count{
-  font-size:var(--t-caption,13px);color:var(--ink-soft);
-}
-.bm-section__count strong{color:var(--ink);font-weight:700}
-
-.bm-comps{display:grid;gap:12px}
-
-/* COMPONENT CARD */
-.bm-comp{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:6px 16px;
-  padding:16px 18px;
-  background:var(--paper);
-  border:1.5px solid var(--border);
-  border-radius:12px;
-  transition:border-color 0.2s, background 0.2s, opacity 0.2s;
-}
-.bm-comp.is-off{opacity:0.5}
-.bm-comp.is-on{border-color:rgba(62,207,142,0.5);background:rgba(214,245,232,0.4)}
-.bm-comp.is-diy{border-color:#f0c97a;background:#fffaef}
-.bm-comp__head{
-  grid-column:1;
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-}
-.bm-comp__name{
-  font-family:'Figtree',sans-serif;font-weight:700;
-  font-size:var(--t-small,15px);color:var(--ink);line-height:1.3;margin:0;
-}
-.bm-comp__info{
-  width:20px;height:20px;border-radius:50%;
-  background:var(--paper-2);border:1px solid var(--border);
-  font-family:'Figtree',sans-serif;font-weight:700;font-size:var(--t-caption,13px);
-  color:var(--ink-soft);cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;
-  transition:all 0.2s;
-}
-.bm-comp__info:hover{background:var(--mint-pale);color:var(--mint-dark);border-color:var(--mint)}
-.bm-comp__price{
-  grid-column:2;grid-row:1;
-  font-family:'Playfair Display',serif;
-  font-size:var(--t-body,17px);font-weight:700;color:var(--ink);
-  text-align:right;white-space:nowrap;
-  align-self:start;
-}
-.bm-comp__price-was{
-  display:block;font-size:var(--t-small,15px);color:var(--ink-soft);
-  font-family:'Figtree',sans-serif;font-weight:400;
-  text-decoration:line-through;
-  margin-top:2px;
-}
-.bm-comp__desc{
-  grid-column:1 / -1;
-  font-size:var(--t-caption,13px);color:var(--ink-mid);line-height:1.5;margin:0;
-}
-.bm-comp__states{
-  grid-column:1 / -1;
-  display:inline-flex;background:var(--paper-2);
-  border-radius:8px;padding:3px;
-  border:1px solid var(--border);
-  margin-top:4px;align-self:flex-start;
-}
-.bm-comp__states button{
-  background:transparent;border:none;
-  font-family:'Figtree',sans-serif;
-  font-size:var(--t-small,15px);font-weight:600;
-  color:var(--ink-mid);
-  padding:7px 14px;border-radius:6px;
-  cursor:pointer;transition:all 0.18s;
-}
-.bm-comp__states button:hover{color:var(--ink)}
-.bm-comp__states button.is-on{
-  background:var(--ink);color:var(--paper-base);
-  box-shadow:0 1px 2px rgba(14,26,20,0.18);
-}
-.bm-comp__states button.is-on[data-state="diy"]{background:#9a6712}
-.bm-comp__states button.is-on[data-state="off"]{background:var(--ink-soft)}
-
-/* TOOLTIP / SMALL PRINT */
-.bm-comp__tip{
-  grid-column:1 / -1;
-  background:#0e1a14;color:var(--paper-base);
-  border-radius:10px;padding:12px 14px;
-  font-size:var(--t-caption,13px);line-height:1.5;
-  margin-top:6px;
-  display:none;
-}
-.bm-comp__tip.is-shown{display:block;animation:bm-fade-in 0.3s ease both}
-.bm-comp__tip strong{color:var(--mint);font-weight:700}
-
-/* WEAK-POINT QUESTION */
-.bm-comp__weak{
-  grid-column:1 / -1;
-  background:rgba(62,207,142,0.06);
-  border:1px dashed var(--mint);
-  border-radius:10px;padding:12px 14px;
-  margin-top:8px;
-  display:none;
-}
-.bm-comp.is-on .bm-comp__weak.bm-comp__weak--present{display:block}
-.bm-comp__weak-q{
-  font-size:var(--t-caption,13px);font-weight:600;color:var(--ink);
-  margin:0 0 8px;line-height:1.4;
-}
-.bm-comp__weak-yn{display:flex;gap:8px;flex-wrap:wrap}
-.bm-comp__weak-yn button{
-  background:var(--white);
-  border:1.5px solid var(--border);
-  border-radius:8px;
-  padding:7px 14px;
-  font-family:'Figtree',sans-serif;
-  font-size:var(--t-caption,13px);font-weight:600;
-  color:var(--ink);cursor:pointer;
-  transition:all 0.18s;
-}
-.bm-comp__weak-yn button:hover{border-color:var(--mint)}
-.bm-comp__weak-yn button.is-on{
-  background:var(--ink);color:var(--paper-base);
-  border-color:var(--ink);
-}
-.bm-comp__weak-note{
-  display:block;margin-top:8px;
-  font-size:var(--t-small,15px);color:var(--ink-soft);font-style:italic;
-}
-
-/* DIY hint chip beside states when DIY is available */
-.bm-comp__diy-hint{
-  font-size:var(--t-small,15px);color:var(--mint-dark);font-weight:600;
-  margin-left:8px;align-self:center;
-}
-
-/* EXTRAS strip: done-for-you-no-DIY items grouped neatly */
-.bm-extras{
-  font-size:var(--t-caption,13px);color:var(--ink-soft);
-  margin-top:8px;line-height:1.5;
-}
-
-/* CONTACT FORM (trimmed) */
-.bm-form-section{
-  margin-top:36px;
-  background:var(--ink);
-  color:var(--paper-base);
-  border-radius:14px;
-  padding:32px 28px;
-  position:relative;overflow:hidden;
-}
-.bm-form-section::before{
-  content:"";position:absolute;
-  top:-40px;right:-40px;width:200px;height:200px;
-  background:radial-gradient(circle, rgba(62,207,142,0.18) 0%, transparent 70%);
-  pointer-events:none;
-}
-.bm-form-section h3{
-  font-family:'Playfair Display',serif;
-  font-size:var(--t-h3,20px);color:var(--paper-base);margin-bottom:6px;
-  position:relative;z-index:1;
-}
-.bm-form-section .bm-form-sub{
-  font-size:var(--t-body,17px);color:var(--paper-mid);
-  margin-bottom:22px;line-height:1.55;
-  position:relative;z-index:1;max-width:560px;
-}
-.bm-form{display:grid;gap:12px;position:relative;z-index:1}
-.bm-form__row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bm-form label{
-  display:block;font-size:var(--t-caption,13px);font-weight:600;
-  color:var(--paper-mid);margin-bottom:5px;
-  text-transform:uppercase;letter-spacing:0.05em;
-}
-.bm-form input,
-.bm-form textarea{
-  width:100%;padding:11px 14px;
-  border:1.5px solid var(--line-dark);
-  border-radius:10px;
-  font-family:'Figtree',sans-serif;font-size:var(--t-body,17px);
-  color:var(--paper-base);
-  background:rgba(245,243,239,0.06);
-  transition:border-color 0.2s, background 0.2s;
-}
-.bm-form input::placeholder,
-.bm-form textarea::placeholder{color:rgba(245,243,239,0.36)}
-.bm-form input:focus,
-.bm-form textarea:focus{
-  outline:none;border-color:var(--mint);
-  background:rgba(245,243,239,0.10);
-}
-.bm-form textarea{height:80px;resize:vertical}
-.bm-form__check{
-  display:flex;gap:10px;align-items:flex-start;
-  font-size:var(--t-caption,13px);color:var(--paper-mid);line-height:1.5;
-  padding:6px 0;
-  text-transform:none;letter-spacing:0;
-}
-.bm-form__check input{width:auto;margin-top:3px}
-.bm-form__check span{
-  text-transform:none;letter-spacing:0;
-  font-weight:500;color:var(--paper-mid);
-}
-.bm-form__btn{
-  background:var(--mint);color:var(--ink);
-  padding:14px 26px;border:none;border-radius:10px;
-  font-family:'Figtree',sans-serif;font-weight:700;font-size:var(--t-small,15px);
-  cursor:pointer;transition:all 0.2s;width:100%;
-  letter-spacing:0.01em;
-  margin-top:6px;
-}
-.bm-form__btn:hover{background:var(--mint-dark);color:var(--white)}
-.bm-form__btn[disabled]{opacity:0.7;cursor:wait}
-.bm-form__btn--lock{
-  background:transparent;color:var(--paper-base);
-  border:1.5px solid var(--mint);
-  font-size:var(--t-small,15px);
-  position:relative;
-}
-.bm-form__btn--lock:hover{
-  background:var(--mint);color:var(--ink);
-  transform:translateY(-1px);
-  box-shadow:0 8px 24px rgba(62,207,142,0.28);
-}
-.bm-form__divider{
-  display:flex;align-items:center;gap:14px;
-  margin:14px 0 4px;
-  color:var(--paper-soft);
-  font-size:var(--t-caption,13px);
-  text-transform:uppercase;letter-spacing:0.16em;font-weight:700;
-}
-.bm-form__divider::before,
-.bm-form__divider::after{
-  content:"";flex:1;height:1px;background:var(--line-dark);
-}
-.bm-form__note{
-  font-size:var(--t-small,15px);color:var(--paper-soft);
-  text-align:center;margin-top:6px;line-height:1.5;
-}
-.bm-form__note--lock{color:var(--mint);opacity:0.85;margin-top:8px;margin-bottom:6px}
-
-/* "Other" textarea reveal */
-.bm-other{
-  margin-top:24px;
-  background:rgba(62,207,142,0.06);
-  border:1.5px dashed var(--mint);
-  border-radius:14px;
-  padding:20px 22px;
-}
-.bm-other label{
-  display:block;
-  font-size:var(--t-small,15px);color:var(--ink);line-height:1.5;
-  margin-bottom:12px;
-  text-transform:none;letter-spacing:0;font-weight:400;
-}
-.bm-other label strong{color:var(--ink);font-weight:700;display:inline}
-.bm-other textarea{
-  width:100%;min-height:96px;
-  padding:12px 14px;
-  border:1.5px solid var(--border);
-  border-radius:10px;
-  font-family:'Figtree',sans-serif;font-size:var(--t-body,17px);
-  color:var(--ink);background:var(--white);
-  resize:vertical;
-  transition:border-color 0.2s;
-}
-.bm-other textarea:focus{outline:none;border-color:var(--mint)}
-.bm-form__success,
-.bm-form__error{display:none;padding:12px 14px;border-radius:10px;font-size:var(--t-caption,13px);line-height:1.5;margin-top:8px}
-.bm-form__success{background:rgba(62,207,142,0.18);border:1px solid var(--mint);color:var(--paper-base)}
-.bm-form__error  {background:rgba(220,80,70,0.18);border:1px solid rgba(220,80,70,0.55);color:#ffb1a8}
-.bm-form__success.is-shown,
-.bm-form__error.is-shown{display:block}
-
-/* "Not ready" MODAL: shown when either submit CTA fires.
-   Light-dim backdrop, dark cinematic card, mint CTA. */
-.bm-modal{
-  position:fixed;inset:0;
-  z-index:9000;
-  display:flex;align-items:center;justify-content:center;
-  padding:24px;
-}
-.bm-modal[hidden]{display:none}
-.bm-modal__backdrop{
-  position:absolute;inset:0;
-  background:rgba(5,5,5,0.62);
-  backdrop-filter:blur(4px);
-  -webkit-backdrop-filter:blur(4px);
-  animation:bm-modal-fade 0.22s ease both;
-}
-.bm-modal__card{
-  position:relative;z-index:1;
-  max-width:520px;width:100%;
-  background:var(--ink);
-  color:var(--paper-base);
-  border:1px solid var(--line-dark);
-  border-radius:16px;
-  padding:34px 32px 30px;
-  box-shadow:0 30px 80px rgba(0,0,0,0.5);
-  animation:bm-modal-rise 0.28s cubic-bezier(0.2,0.7,0.2,1) both;
-  overflow:hidden;
-}
-.bm-modal__card::after{
-  content:"";position:absolute;
-  top:-40px;right:-40px;width:200px;height:200px;
-  background:radial-gradient(circle, rgba(62,207,142,0.22) 0%, transparent 70%);
-  pointer-events:none;
-}
-.bm-modal__x{
-  position:absolute;top:14px;right:16px;
-  width:30px;height:30px;
-  background:transparent;border:none;
-  color:var(--paper-mid);
-  font-size:var(--t-h2,22px);line-height:1;
-  cursor:pointer;
-  border-radius:50%;
-  transition:background 0.18s, color 0.18s;
-  z-index:2;
-}
-.bm-modal__x:hover{background:rgba(245,243,239,0.08);color:var(--paper-base)}
-.bm-modal__card h3{
-  font-family:'Playfair Display',serif;
-  font-size:var(--t-h3,20px);
-  color:var(--paper-base);
-  margin:0 0 14px;line-height:1.15;
-  position:relative;z-index:1;
-}
-.bm-modal__lede{
-  font-size:var(--t-body,17px);
-  color:var(--paper-base);
-  line-height:1.55;
-  margin:0 0 14px;
-  position:relative;z-index:1;
-}
-.bm-modal__lede em{color:var(--mint);font-style:italic}
-.bm-modal__body{
-  font-size:var(--t-body,17px);
-  color:var(--paper-mid);
-  line-height:1.6;
-  margin:0 0 22px;
-  position:relative;z-index:1;
-}
-.bm-modal__cta{
-  display:inline-block;
-  background:var(--mint);
-  color:var(--ink);
-  padding:14px 26px;
-  border-radius:10px;
-  font-family:'Figtree',sans-serif;
-  font-weight:700;font-size:var(--t-small,15px);
-  text-decoration:none;
-  letter-spacing:0.01em;
-  transition:all 0.2s;
-  position:relative;z-index:1;
-}
-.bm-modal__cta:hover{background:var(--mint-dark);color:var(--white);transform:translateY(-1px)}
-@keyframes bm-modal-fade{from{opacity:0}to{opacity:1}}
-@keyframes bm-modal-rise{from{opacity:0;transform:translateY(20px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media (prefers-reduced-motion:reduce){
-  .bm-modal__backdrop,.bm-modal__card{animation:none}
-}
-@media (max-width:480px){
-  .bm-modal__card{padding:28px 22px 24px}
-  .bm-modal__card h3{font-size:var(--t-h3,20px)}
-  .bm-modal__cta{display:block;text-align:center}
-}
-body.bm-modal-open{overflow:hidden}
-
-/* PARALLAX BAND between hero and tool: matches the site's parallax pattern */
-.bm-band{
-  position:relative;
-  padding:96px 0;
-  background:#050505 url('/assets/plainblack_asset_pack/website/section-1920x1080/pb-founder-desk-section-1920x1080.jpg') center/cover no-repeat;
-  background-image: image-set(
-    url('/assets/plainblack_asset_pack/website/section-1920x1080/pb-founder-desk-section-1920x1080.webp') type('image/webp') 1x,
-    url('/assets/plainblack_asset_pack/website/section-1920x1080/pb-founder-desk-section-1920x1080.jpg') type('image/jpeg') 1x
-  );
-  color:var(--paper-base);
-  overflow:hidden;
-}
-.bm-band::before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg, rgba(5,5,5,0.78) 0%, rgba(5,5,5,0.65) 100%);
-  pointer-events:none;
-}
-.bm-band .container{position:relative;z-index:1;text-align:center}
-.bm-band__quote{
-  font-family:'Playfair Display',serif;font-style:italic;
-  font-size:var(--t-h2,22px);
-  line-height:1.4;max-width:780px;margin:0 auto 14px;
-  color:var(--paper-base);
-}
-.bm-band__quote .mint{color:var(--mint);font-style:italic}
-.bm-band__sub{
-  font-size:var(--t-body,17px);color:var(--paper-mid);
-  max-width:600px;margin:0 auto;line-height:1.65;
-}
-@media (min-width:1024px){
-  /* Match site-wide parallax pattern (style.css already covers many sections;
-     this declaration is harmless if duplicated; kept here for explicit intent). */
-  .bm-band{background-attachment:fixed}
-}
-@media (prefers-reduced-motion:reduce){
-  .bm-band{background-attachment:scroll}
-}
-
-/* RESPONSIVE */
-@media (max-width:900px){
-  .page-hero{padding:40px 0 32px}
-  .bm-tool{padding:48px 0 72px}
-  .bm-step{margin-bottom:48px}
-  .bm-step__title{font-size:var(--t-h2,22px)}
-  .bm-problems{grid-template-columns:1fr;gap:10px}
-  .bm-section{padding:18px 16px}
-  .bm-shape-banner{padding:16px 18px}
-  .bm-shape-banner h3{font-size:var(--t-h3,20px)}
-  .bm-hud{
-    position:relative;top:auto;
-    padding:14px 14px;
-  }
-  .bm-hud__top{
-    grid-template-columns:1fr;gap:10px;
-  }
-  .bm-hud__totals{text-align:left}
-  .bm-hud__total{font-size:var(--t-h2,22px)}
-  .bm-hud__bands{gap:6px}
-  .bm-hud__band{padding:6px 10px;font-size:var(--t-caption,13px)}
-  .bm-comp{grid-template-columns:1fr}
-  .bm-comp__price{grid-column:1;text-align:left;align-self:start;font-size:var(--t-small,15px)}
-  .bm-comp__head{flex-wrap:wrap}
+@media(min-width:961px){.bm-ask{position:sticky;top:88px}}
+@media(max-width:960px){
+  .bm-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .bm-bar.is-on{display:flex}
+}
+@media(max-width:560px){
+  .page-hero{padding:calc(48px + var(--header-height)) 0 40px}
+  .bm{padding-top:16px}
+  .bm-map__in,.bm-send{padding:20px 16px}
+  .bm-stop{gap:12px;margin-right:0;grid-template-columns:36px minmax(0,1fr)}
+  .bm-stop:nth-child(4n+2),.bm-stop:nth-child(4n){--x:8px}.bm-stop:nth-child(4n+3){--x:16px}
+  .bm-pin{width:36px;height:36px}
+  .bm-card{padding:14px}
   .bm-form__row{grid-template-columns:1fr}
-  .bm-form-section{padding:24px 20px}
-  .bm-form-section h3{font-size:var(--t-h3,20px)}
-  .bm-band{padding:64px 0}
 }
-@media (max-width:480px){
-  .bm-shape-banner{flex-direction:column;align-items:flex-start}
-  .bm-shape-banner h3{font-size:var(--t-h4,17px)}
-  .bm-hud__total{font-size:var(--t-h2,22px)}
-  .bm-comp__states button{padding:7px 10px;font-size:var(--t-small,15px)}
-}
+@media(prefers-reduced-motion:reduce){.bm-stop.is-new{animation:none}.bm-opt span{transition:none}}
 </style>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"64eabe41287e4eb2aaa70c82e21597c3"}'></script>
@@ -946,220 +222,88 @@ body.bm-modal-open{overflow:hidden}
 <a href="/contact">Contact</a>
 </nav>
 
-<!-- ─── HERO ─── -->
+<main>
 <section class="page-hero">
 <div class="container">
-<div class="section-eyebrow">PlainBlack</div>
-<h1>The Next Move.<span class="serif">Find the smartest thing to fix first.</span></h1>
-<p>Pick the problems below. Get a suggested build, adjust its components and see a planning price before you enquire.</p>
-<div class="bm-hero-cta-row">
-  <a href="#bm-start" class="btn btn--primary">Find your next move</a>
-  <a href="/services" class="btn btn--ghost">See full services</a>
-</div>
+<h1>Build Map</h1>
+<p>Tell us what's not working and what you can spend. See what to do first, what it costs and what can wait.</p>
 </div>
 </section>
 
-<!-- ─── TOOL ─── -->
-<section class="bm-tool" id="bm-start">
-<div class="container">
+<section class="bm" id="bm-start" aria-label="Build Map">
+<div class="container bm-grid">
 
-  <!-- STEP 1: PROBLEMS -->
-  <div class="bm-step" id="bm-step-problems">
-    <div class="bm-step__head">
-      <div class="bm-step__num">Step 1 / Pick the pain</div>
-      <h2 class="bm-step__title" id="bm-problem-title" tabindex="-1">What are you trying to fix?</h2>
-      <p class="bm-step__sub bm-whisper">Tap anything that sounds like you. <span class="mint">The more honest, the better your next move.</span></p>
+<form class="bm-ask" id="bm-ask" onsubmit="return false">
+  <fieldset class="bm-q">
+    <legend>What website do you have?</legend>
+    <div class="bm-opts bm-opts--three">
+      <label class="bm-opt"><input type="radio" name="site" value="none"><span>None yet</span></label>
+      <label class="bm-opt"><input type="radio" name="site" value="replace"><span>One I'd replace</span></label>
+      <label class="bm-opt"><input type="radio" name="site" value="keep"><span>One I'd keep</span></label>
     </div>
+  </fieldset>
+  <fieldset class="bm-q">
+    <legend>What's not working?</legend>
+    <div class="bm-opts" id="bm-fixes"></div>
+  </fieldset>
+</form>
 
-    <div class="bm-problems" id="bm-problems" role="group" aria-label="Problems to solve">
-      <!-- Problem cards rendered by JS -->
-    </div>
-
-    <div class="bm-action-row">
-      <div class="bm-counter" id="bm-counter">No problems picked yet</div>
-      <button id="bm-build" class="btn btn--primary" disabled>Show my next move</button>
+<div>
+  <div class="bm-map" id="bm-map">
+    <canvas class="bm-contours" id="bm-contours" aria-hidden="true"></canvas>
+    <div class="bm-map__in">
+      <div class="bm-map__top">
+        <h2>Your map</h2>
+        <dl class="bm-sums" id="bm-sums"></dl>
+      </div>
+      <div class="bm-spend">
+        <div class="bm-budget"><label for="bm-budget">What can you spend to start?</label><output id="bm-budget-out" for="bm-budget">$2,500</output></div>
+        <input class="bm-range" type="range" id="bm-budget" min="500" max="10000" step="250" value="2500">
+        <div class="bm-ends" aria-hidden="true"><span>$500</span><span>$10,000</span></div>
+      </div>
+      <div class="bm-route" id="bm-route">
+        <svg class="bm-road" id="bm-road" aria-hidden="true"><path class="later"/><path class="bed"/><path class="go"/></svg>
+        <ol class="bm-stops" id="bm-stops"></ol>
+      </div>
+      <div class="bm-out" id="bm-out"></div>
+      <div class="bm-foot" id="bm-foot" hidden>
+        <p>Starting prices in NZD, plus GST. We agree the final price with you before any work starts. Google's ad spend, domains and other subscriptions are separate.</p>
+        <button type="button" class="bm-link" id="bm-copy">Copy link to this map</button>
+      </div>
     </div>
   </div>
 
-  <!-- STEP 2: SCOPE STUDIO -->
-  <div class="bm-studio" id="bm-studio" role="region" aria-labelledby="bm-shape-name" tabindex="-1">
-
-    <!-- Compressed picker (chips) -->
-    <div class="bm-chips" id="bm-chips">
-      <span class="bm-chips__lead">Fixing</span>
-      <!-- chips injected -->
-      <button type="button" class="bm-chips__edit" id="bm-edit-picker">Change problems</button>
-    </div>
-
-    <!-- Build shape banner -->
-    <div class="bm-shape-banner">
-      <div class="bm-shape-banner__col">
-        <span class="bm-shape-banner__eyebrow">Recommended build shape</span>
-        <h3 id="bm-shape-name"></h3>
-        <span class="bm-shape-banner__sub" id="bm-shape-sub"></span>
-        <p class="bm-shape-banner__lede" id="bm-shape-lede"></p>
-        <p class="bm-shape-banner__range" id="bm-shape-range"></p>
+  <div class="bm-send" id="bm-send" hidden>
+    <h2>Email me this map</h2>
+    <form class="bm-form" id="bm-form" action="https://pb-forms.jkbrownnz.workers.dev/submit?client=pbcreative" method="POST" data-pb-source>
+      <input type="hidden" name="subject" value="New Build Map from PlainBlack website">
+      <input type="hidden" name="from_name" value="PlainBlack: Build Map">
+      <input type="hidden" name="pb_source" value="build-map">
+      <input type="hidden" name="pb_intent" value="email">
+      <input type="hidden" name="pb_website">
+      <input type="hidden" name="pb_problems">
+      <input type="hidden" name="pb_budget">
+      <input type="hidden" name="pb_total">
+      <input type="hidden" name="pb_summary">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="bm-form__row">
+        <div><label class="bm-l" for="bm-name">Your name</label><input type="text" id="bm-name" name="name" required autocomplete="name"></div>
+        <div><label class="bm-l" for="bm-email">Email</label><input type="email" id="bm-email" name="email" required autocomplete="email"></div>
       </div>
-    </div>
-
-    <!-- Build Challenge Special banner: only shown while challenge is live -->
-    <div class="bm-challenge" id="bm-challenge" hidden>
-      <span class="bm-challenge__dot" aria-hidden="true"></span>
-      <span class="bm-challenge__label" id="bm-challenge__label"></span>
-      <span class="bm-challenge__note"  id="bm-challenge__note"></span>
-    </div>
-
-    <!-- BUDGET HUD -->
-    <div class="bm-hud" id="bm-hud">
-      <div class="bm-hud__top">
-        <div>
-          <span class="bm-hud__label">Set a budget to aim at</span>
-          <div class="bm-hud__bands" id="bm-hud__bands" role="group" aria-label="Budget to aim at">
-            <!-- Bands aligned to research planning ranges (NZD, May 2026) -->
-            <button class="bm-hud__band" data-budget="3000">$3k</button>
-            <button class="bm-hud__band" data-budget="6000">$6k</button>
-            <button class="bm-hud__band" data-budget="10000">$10k</button>
-            <button class="bm-hud__band" data-budget="15000">$15k</button>
-            <button class="bm-hud__band" data-budget="25000">$25k</button>
-            <button class="bm-hud__band" data-budget="50000">$50k+</button>
-          </div>
-        </div>
-        <div class="bm-hud__totals">
-          <span class="bm-hud__total" id="bm-hud__total">$0</span>
-          <span class="bm-hud__of"><span id="bm-hud__of-text">pick a budget</span></span>
-          <span class="bm-hud__was" id="bm-hud__was"></span>
-          <span class="bm-hud__monthly" id="bm-hud__monthly"></span>
-        </div>
-      </div>
-      <div class="bm-hud__bar-wrap">
-        <div class="bm-hud__bar"><span class="bm-hud__fill" id="bm-hud__fill"></span></div>
-      </div>
-      <span class="bm-hud__hint" id="bm-hud__hint">Add components below. Watch the bar breathe. Mint while you're under, amber as you close in, red if we go over.</span>
-      <span class="bm-hud__stamp">Indicative NZD planning ranges. Current as of May 2026.</span>
-    </div>
-
-    <!-- COMPONENT SECTIONS -->
-    <div class="bm-section" data-bucket="foundation">
-      <div class="bm-section__head">
-        <div>
-          <div class="bm-section__name">Must haves</div>
-          <h4>The non-negotiables</h4>
-        </div>
-        <div class="bm-section__count"><strong id="bm-count-foundation">0</strong> on</div>
-      </div>
-      <div class="bm-comps" id="bm-comps-foundation"></div>
-    </div>
-
-    <div class="bm-section" data-bucket="conversion">
-      <div class="bm-section__head">
-        <div>
-          <div class="bm-section__name">Should haves</div>
-          <h4>What earns the work</h4>
-        </div>
-        <div class="bm-section__count"><strong id="bm-count-conversion">0</strong> on</div>
-      </div>
-      <div class="bm-comps" id="bm-comps-conversion"></div>
-    </div>
-
-    <div class="bm-section" data-bucket="advantage">
-      <div class="bm-section__head">
-        <div>
-          <div class="bm-section__name">LFG!</div>
-          <h4>Bonus, advantage, beat-the-rest</h4>
-        </div>
-        <div class="bm-section__count"><strong id="bm-count-advantage">0</strong> on</div>
-      </div>
-      <div class="bm-comps" id="bm-comps-advantage"></div>
-    </div>
-
-    <!-- "OTHER" required textarea: only visible if visitor ticked the Something-else problem -->
-    <div class="bm-other" id="bm-other-box" style="display:none">
-      <label for="bm-other-text"><strong>Tell us what we're missing.</strong> You picked "Something else" up top. We can't send your next move until you describe what that is, that way we know to address it before we send anything back.</label>
-      <textarea id="bm-other-text" name="bm-other-text" placeholder="What's the actual problem? What have you tried? What does done look like to you?"></textarea>
-    </div>
-
-    <div class="bm-form-section" id="bm-form-section">
-      <h3>Email me my next move</h3>
-      <p class="bm-form-sub">We'll send you exactly what you've built here, in plain English. <em>Feel free to share it with your own developer if you'd rather not hire us. We've designed it to be useful either way.</em></p>
-
-      <form class="bm-form" id="bm-form" action="https://pb-forms.jkbrownnz.workers.dev/submit?client=pbcreative" method="POST" onsubmit="return bmHandleSubmit(event)" data-pb-source>
-        <input type="hidden" name="subject"   value="New Next Move from PlainBlack website">
-        <input type="hidden" name="from_name" value="PlainBlack: The Next Move">
-        <input type="hidden" name="pb_source" value="build-map">
-        <!-- Generated state -->
-        <input type="hidden" name="pb_problems"          id="hf_problems">
-        <input type="hidden" name="pb_build_shape"       id="hf_shape">
-        <input type="hidden" name="pb_mode"              id="hf_mode" value="Studio">
-        <input type="hidden" name="pb_inclusions"        id="hf_inclusions">
-        <input type="hidden" name="pb_diy_opportunities" id="hf_diy">
-        <input type="hidden" name="pb_phase_two"         id="hf_phase2">
-        <input type="hidden" name="pb_summary"           id="hf_summary">
-        <input type="hidden" name="pb_budget"            id="hf_budget">
-        <input type="hidden" name="pb_total"             id="hf_total">
-        <input type="hidden" name="pb_components_state"  id="hf_state">
-        <input type="hidden" name="pb_weak_points"       id="hf_weak">
-        <input type="hidden" name="pb_playbook_links"    id="hf_playbooks">
-        <input type="hidden" name="pb_intent"            id="hf_intent" value="email">
-        <input type="hidden" name="pb_other_request"     id="hf_other">
-        <!-- Honeypot -->
-        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-
-        <div class="bm-form__row">
-          <div><label for="bm-name">Your name</label><input type="text"  id="bm-name"  name="name"  required placeholder="Jane Smith"></div>
-          <div><label for="bm-email">Email</label>    <input type="email" id="bm-email" name="email" required placeholder="jane@example.com"></div>
-        </div>
-        <div>
-          <label for="bm-notes">Anything we should know?</label>
-          <textarea id="bm-notes" name="pb_notes" placeholder="Deadline, real budget reality, the thing you're unsure about. Optional."></textarea>
-        </div>
-
-        <label class="bm-form__check" for="bm-followup">
-          <input type="checkbox" id="bm-followup" name="pb_followup" value="yes">
-          <span>Yes, follow up with me about this. A real human reads every one. No pitch, no pressure.</span>
-        </label>
-
-        <button type="submit" class="bm-form__btn" id="bm-submit">Email me my next move</button>
-
-        <div class="bm-form__divider"><span>or, if you're ready</span></div>
-        <button type="button" class="bm-form__btn bm-form__btn--lock" id="bm-lock">Lock it in. Let's get started.</button>
-        <p class="bm-form__note bm-form__note--lock">Locking it in tells us you want to start. We'll email you a confirmation, the invoice, and the next step within one business day.</p>
-
-        <p class="bm-form__note">No spam. We use this to send your results and follow up if you ticked the box.</p>
-
-        <div class="bm-form__error"   id="bm-form-error"   role="alert"   aria-live="polite"></div>
-      </form>
-      <div class="bm-form__success" id="bm-form-success" role="status" tabindex="-1">
-        <strong id="bm-form-success-title">Sent.</strong> <span id="bm-form-success-body">Check your inbox in the next minute or two. If it's not there, peek in promotions.</span>
-      </div>
-    </div>
-
-    <!-- "Not ready" modal: shown when either CTA is clicked while the
-         submission pipeline is parked. Click outside, the X, or the CTA
-         all dismiss. The /contact link is the only way out that progresses. -->
-    <div class="bm-modal" id="bm-not-ready" role="dialog" aria-modal="true" aria-labelledby="bm-not-ready__title" hidden>
-      <div class="bm-modal__backdrop" data-modal-close></div>
-      <div class="bm-modal__card">
-        <button type="button" class="bm-modal__x" aria-label="Close" data-modal-close>&times;</button>
-        <h3 id="bm-not-ready__title">Didn't finish in time</h3>
-        <p class="bm-modal__lede">The Next Move studio above works. The "email me my next move" and "lock it in" submission step didn't ship in time for the challenge cutoff. <em>This'll have to wait a day or two.</em></p>
-        <p class="bm-modal__body">In the meantime, if you've built a Next Move here that fits what you need, shoot us a message. Mention you came from The Next Move and we'll pick it up from where you left off.</p>
-        <a href="/contact" class="bm-modal__cta">Send us a message &rarr;</a>
-      </div>
-    </div>
-
+      <div><label class="bm-l" for="bm-notes">Anything we should know? (optional)</label><textarea id="bm-notes" name="pb_notes" maxlength="4000"></textarea></div>
+      <label class="bm-check"><input type="checkbox" name="pb_followup" value="yes" id="bm-followup"><span>I'd like Jay or Ian to get in touch about it</span></label>
+      <button type="submit" class="btn" id="bm-submit">Email me this map</button>
+      <p class="bm-err" id="bm-err" role="alert" hidden></p>
+    </form>
+    <div class="bm-done" id="bm-done" role="status"></div>
   </div>
+</div>
 
 </div>
+<div class="bm-sr" id="bm-live" aria-live="polite"></div>
 </section>
-
-<!-- ─── FOOTER ─── -->
-<!-- ─── PARALLAX BAND ─── -->
-<section class="bm-band">
-<div class="container">
-<p class="bm-band__quote">Coming to us for a <span class="mint">"website"</span> is like going to a restaurant for <span class="mint">"food"</span>.</p>
-<p class="bm-band__sub">You don't need every dish on the menu. You need the right one for what you're hungry for. The Next Move is how we figure that out together.</p>
-</div>
-</section>
+<a class="bm-bar" id="bm-bar" href="#bm-map"><span>See your map</span><span id="bm-bar-sum"></span></a>
+</main>
 
 <footer class="site-footer">
 <div class="container">
@@ -1205,1070 +349,310 @@ body.bm-modal-open{overflow:hidden}
 <script defer src="/assets/site-header.js"></script>
 
 <script>
-/* ============================================================
-   Build Map / Scope Studio
-   PLACEHOLDER pricing throughout; flagged below. Plain English
-   copy for SMB owners, no jargon without a tooltip.
-   ============================================================ */
 (function(){
-
-  /* ─── DATA ─────────────────────────────────────────────── */
-
-  /* PROBLEMS: last entry "other" doesn't influence shape; pops a required textarea
-     before the form can be submitted. Lets visitors flag a need we haven't listed. */
-  var PROBLEMS = [
-    { id:"no_site",        label:"I don't have a website yet",            hint:"Brand new, or starting from a placeholder you've outgrown" },
-    { id:"unprofessional", label:"I need to look more professional",      hint:"You can already see the issue. So can your customers" },
-    { id:"no_convert",     label:"My website exists but doesn't convert", hint:"Traffic comes in. Enquiries don't." },
-    { id:"unclear_offer",  label:"People don't understand what I do",     hint:"You've explained it five different ways" },
-    { id:"more_enquiries", label:"I need more enquiries",                  hint:"Visibility, search, Google Business, content" },
-    { id:"bad_leads",      label:"I waste time on bad-fit leads",          hint:"Quoting jobs that were never going to land" },
-    { id:"want_tools",     label:"I want tools behind the website",        hint:"AI assistants, dashboards, automations, custom backend" },
-    { id:"other",          label:"Something else (we'll talk it through)", hint:"Doesn't fit a box. Tell us in your own words.", isOther:true }
+  'use strict';
+  /* PRICES: the public starting prices on /services and the home page (websites, apps and Google Ads approved by Jay
+     20 Dec 2026). Change them here whenever they change there. price null = quoted, monthly = never counted in the budget. */
+  var OFFERS = {
+    scan:    {name:'Digital Footprint Scan', price:0, does:'See what customers find when they look you up.', url:'/tools/footprint-scan', link:'Run it now'},
+    words:   {name:'Customer Translator', price:0, does:'Turn how you describe the business into words customers use.', url:'/tools/customer-translator', link:'Try it now'},
+    first:   {name:'First Fix', price:0, does:'Answer a few questions and get the one thing to fix first.', url:'/first-fix', link:'Start it now'},
+    name:    {name:'Name & Frame', price:950, does:'A name, a tagline and a starter brand kit, with domain and trademark checks.', url:'/name-frame'},
+    sprint:  {name:'Brand Sprint', price:2500, does:'Logo, style kit, messaging and a 90-day plan. A website is included.', url:'/brand-sprint'},
+    site:    {name:'Website', price:500, does:'Designed, built and launched, with an enquiry form and page titles set up for Google.', url:'/services#website-prices'},
+    dash:    {name:'Website + Dashboard', price:1000, does:'A new website, plus one place for enquiries, messages and reviews.', url:'/services#website-prices'},
+    adddash: {name:'Dashboard', price:null, does:'One place for enquiries, messages and reviews, added to your website.', url:'/services#website-prices', after:'sprint'},
+    improve: {name:'Website improvements', price:null, does:'Clearer words, better page structure and local search work on the site you have.', url:'/what-next'},
+    ads:     {name:'Google Ads Set-up', price:1500, does:'The campaign, the ads, a landing page and tracking. We run the first 30 days.', url:'/services#google-ads'},
+    app:     {name:'Custom App', price:2500, does:'Bookings, quotes, orders or automations, built around how you work.', url:'/services#website-prices'},
+    ideas:   {name:'Idea Engine', price:1500, does:'Campaign ideas, content hooks, social scripts and ad copy, ready to use.', url:'/idea-engine'},
+    manage:  {name:'Google Ads Management', price:500, monthly:true, does:'We run and improve the ads each month. Stop at the end of any paid month.', url:'/services#google-ads', after:'ads'}
+  };
+  var RANK = ['scan','words','first','name','sprint','site','dash','adddash','improve','ads','app','ideas','manage'];
+  var FIXES = [
+    ['leads','I need more enquiries'],
+    ['found',"People can't find me on Google"],
+    ['unclear',"People don't get what I do"],
+    ['missed','Enquiries get missed or go cold'],
+    ['admin','Too much repeat admin'],
+    ['brand','My brand looks dated or thrown together'],
+    ['name','I need a business name'],
+    ['ideas',"I've run out of things to post"],
+    ['unsure',"I'm not sure"]
   ];
+  var SITE = {none:'No website yet', replace:"A website I'd replace", keep:"A website I'd keep"};
+  var MIN = 500, MAX = 10000;
+  var state = {site:'', fix:[], budget:2500, set:false, out:[], order:[]};
+  var $ = function(id){ return document.getElementById(id); };
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var money = function(n){ return '$' + n.toLocaleString('en-NZ'); };
+  var has = function(a, v){ return a.indexOf(v) !== -1; };
+  var esc = function(s){ return s.replace(/&/g,'&amp;'); };
+  function fixName(id){ return FIXES.filter(function(f){ return f[0] === id; })[0][1]; }
+  function track(name, data){ if(window.gtag) gtag('event', name, data || {}); }
 
-  /* BUILD SHAPES: research-aligned NZD planning ranges (2026-05-05).
-     Bands match the "most projects land between" framing recommended in the
-     pricing report. The Studio still totals live; the range gives the visitor
-     a sense of where typical builds land before they start fiddling. */
-  var SHAPES = {
-    front_door: {
-      name:"Front Door",
-      sub:"Get online and credible",
-      lede:"A clean, trustworthy entry point. Loads fast, reads well on a phone, doesn't make people second-guess whether you're a real business.",
-      rangeLow:2500, rangeHigh:6000,
-      rangeLabel:"Most Front Doors land between $2,500 and $6,000."
-    },
-    clear_offer: {
-      name:"Clear Offer",
-      sub:"Make the offer obvious",
-      lede:"The site itself isn't the problem; the thinking behind it is. We restructure positioning, services, and copy so a stranger gets it in fifteen seconds.",
-      rangeLow:6000, rangeHigh:12000,
-      rangeLabel:"Most Clear Offers land between $6,000 and $12,000."
-    },
-    lead_engine: {
-      name:"Growth Engine",
-      sub:"Turn visitors into better enquiries",
-      lede:"Built to qualify, route, and convert. Real CTAs, lead-fit logic, copy that pre-sells, tracking that tells you what's working.",
-      rangeLow:12000, rangeHigh:25000,
-      rangeLabel:"Most Growth Engines land between $12,000 and $25,000."
-    },
-    business_system: {
-      name:"Business System",
-      sub:"Tools, automation, dashboards, AI",
-      lede:"A working asset, not a brochure. AI assistants that handle questions, custom tools that pre-qualify leads, dashboards you actually open.",
-      rangeLow:25000, rangeHigh:80000,
-      rangeLabel:"Most Business Systems land between $25,000 and $80,000+."
-    }
-  };
-
-  /* CHALLENGE pricing.
-     The 30-Day Build Challenge (2026-05-01 → 2026-05-30) has ended, so the
-     discount is cleared (`discount: 0`). With discount at 0 the banner and the
-     "was/saving" line never render and the project total shows at full price,
-     regardless of date. Component prices were never touched. To re-run a future
-     promo, set new start/end ISO dates and a non-zero discount. */
-  var CHALLENGE = {
-    startISO:  "2026-05-01",
-    endISO:    "2026-05-30",
-    discount:  0,             /* challenge ended; discount cleared */
-    label:     "Build Challenge Special",
-    note:      "While the 30-Day Build Challenge is live, project pricing is 25% off."
-  };
-  function isChallengeLive(){
-    var now = Date.now();
-    var s = Date.parse(CHALLENGE.startISO + "T00:00:00");
-    var e = Date.parse(CHALLENGE.endISO   + "T23:59:59");
-    return now >= s && now <= e;
-  }
-
-  var SUBMISSION_PARKED = false;
-
-  function openNotReadyModal(){
-    var m = document.getElementById("bm-not-ready");
-    if(!m) return;
-    m.hidden = false;
-    document.body.classList.add("bm-modal-open");
-    if(window.gtag) gtag("event","build_map_parked_modal_open");
-    /* Focus the CTA so keyboard / screen reader land cleanly */
-    var cta = m.querySelector(".bm-modal__cta");
-    if(cta) setTimeout(function(){ cta.focus(); }, 30);
-  }
-  function closeNotReadyModal(){
-    var m = document.getElementById("bm-not-ready");
-    if(!m) return;
-    m.hidden = true;
-    document.body.classList.remove("bm-modal-open");
-  }
-  document.addEventListener("DOMContentLoaded", function(){
-    var modal = document.getElementById("bm-not-ready");
-    if(modal){
-      Array.prototype.forEach.call(modal.querySelectorAll("[data-modal-close]"), function(el){
-        el.addEventListener("click", closeNotReadyModal);
-      });
-    }
-    document.addEventListener("keydown", function(e){
-      if(e.key === "Escape" && modal && !modal.hidden) closeNotReadyModal();
+  /* Answers in, stops out: [{id, why:[fix ids]}] in the order to do them. */
+  function stopsFor(){
+    var got = {}, f = state.fix, s = state.site;
+    function add(id, why){ got[id] = got[id] || []; if(why && !has(got[id], why)) got[id].push(why); }
+    var newSite = s === 'none' || s === 'replace';
+    if(has(f,'found') && s && s !== 'none') add('scan','found');
+    if(has(f,'unclear')) add('words','unclear');
+    if(has(f,'unsure')) add('first','unsure');
+    if(has(f,'name')) add('name','name');
+    if(has(f,'brand')) add('sprint','brand');
+    var home = '';
+    if(has(f,'brand')){ home = 'sprint'; if(has(f,'missed')) add('adddash','missed'); }
+    else if(has(f,'missed') && s === 'keep') add('adddash','missed');
+    else if(has(f,'missed')){ home = 'dash'; add('dash','missed'); }
+    else if(newSite){ home = 'site'; add('site'); }
+    if(!home && s === 'keep' && (has(f,'found') || has(f,'unclear'))) home = 'improve';
+    if(home) ['found','unclear'].forEach(function(x){ if(has(f,x)) add(home, x); });
+    if(has(f,'leads')){ add('ads','leads'); add('manage','leads'); }
+    if(has(f,'admin')) add('app','admin');
+    if(has(f,'ideas')) add('ideas','ideas');
+    var ids = RANK.filter(function(id){ return got[id]; });
+    if(state.order.length) ids.sort(function(a, b){
+      var i = state.order.indexOf(a), j = state.order.indexOf(b);
+      return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || RANK.indexOf(a) - RANK.indexOf(b);
     });
+    ids.slice().forEach(function(id){
+      var a = OFFERS[id].after;
+      if(a && has(ids, a) && ids.indexOf(id) < ids.indexOf(a)){ ids.splice(ids.indexOf(id), 1); ids.splice(ids.indexOf(a) + 1, 0, id); }
+    });
+    return ids.map(function(id){ return {id:id, why:got[id]}; });
+  }
+
+  /* The plan: which stops the budget reaches, in order, stopping at the first it can't. */
+  function plan(){
+    var all = stopsFor(), p = {on:[], out:[], spend:0, whole:0, monthly:0, quoted:0, next:null};
+    all.forEach(function(s){
+      if(has(state.out, s.id)){ p.out.push(s); return; }
+      var o = OFFERS[s.id];
+      if(o.monthly) p.monthly += o.price;
+      else if(o.price === null) p.quoted++;
+      else p.whole += o.price;
+      if(!p.next && !o.monthly && o.price && p.spend + o.price > state.budget) p.next = s;
+      s.later = !!p.next || !!o.monthly;
+      if(!s.later && o.price) p.spend += o.price;
+      p.on.push(s);
+    });
+    return p;
+  }
+  function priceText(o){
+    if(o.price === 0) return 'Free';
+    if(o.price === null) return 'Quoted';
+    return 'From ' + money(o.price) + (o.monthly ? ' a month' : '');
+  }
+  function wholeText(p){
+    var t = [];
+    if(p.whole) t.push('from ' + money(p.whole));
+    if(p.quoted) t.push(p.whole ? 'plus quoted work' : 'quoted');
+    if(p.monthly) t.push((t.length ? 'then ' : 'from ') + money(p.monthly) + ' a month');
+    return t.join(', ') || 'free';
+  }
+
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h12l-3 4 3 4H5"/></svg>';
+  var seen = {}, shape = '';
+  function render(animate){
+    var p = plan(), html = '', n = 0, edged = false;
+    $('bm-budget-out').textContent = money(state.budget);
+    $('bm-budget').style.setProperty('--fill', (state.budget - MIN) / (MAX - MIN) * 100 + '%');
+    html += '<li class="bm-stop bm-stop--start"><span class="bm-pin" aria-hidden="true"></span><p>' + (state.site ? 'You are here: ' + SITE[state.site].charAt(0).toLowerCase() + SITE[state.site].slice(1) : p.on.length ? 'You are here' : 'Pick what you have and what\'s not working.') + '</p></li>';
+    var paidIds = p.on.filter(function(s){ return !OFFERS[s.id].monthly; });
+    p.on.forEach(function(s, i){
+      var o = OFFERS[s.id];
+      if(s === p.next){
+        edged = true;
+        html += '<li class="bm-stop bm-stop--edge" data-edge><span class="bm-pin">' + ARROW + '</span><p>' + money(state.budget) + ' gets you to here<small>' +
+          money(p.spend + o.price - state.budget) + ' more reaches ' + esc(o.name) + '</small></p></li>';
+      }
+      n++;
+      var k = paidIds.indexOf(s);
+      html += '<li class="bm-stop' + (s.later ? ' is-later' : '') + (seen[s.id] ? '' : ' is-new') + '" data-id="' + s.id + '"><span class="bm-pin" aria-hidden="true">' + n + '</span><div class="bm-card">' +
+        '<div class="bm-card__top"><h3>' + esc(o.name) + '</h3><span class="bm-price">' + priceText(o) + '</span></div>' +
+        (s.why.length ? '<p class="bm-for">' + s.why.map(fixName).join('. ') + '.</p>' : '') +
+        '<p>' + o.does + '</p><div class="bm-acts"><a href="' + o.url + '" target="_blank" rel="noopener">' + (o.link || "What's included") + '<span class="bm-sr">, ' + esc(o.name) + ', opens in a new tab</span></a>' +
+        (k > 0 && OFFERS[p.on[i-1].id].price !== 0 && !(o.after && p.on[i-1].id === o.after) ? '<button type="button" class="bm-link" data-up="' + s.id + '">Do sooner<span class="bm-sr">, ' + esc(o.name) + '</span></button>' : '') +
+        '<button type="button" class="bm-link" data-out="' + s.id + '">Leave out<span class="bm-sr">, ' + esc(o.name) + '</span></button></div></div></li>';
+    });
+    seen = {}; p.on.forEach(function(s){ seen[s.id] = 1; });
+    $('bm-stops').innerHTML = html;
+    $('bm-sums').innerHTML = p.on.length ? '<div><dt>In budget</dt><dd>' + money(p.spend) + '</dd></div><div><dt>Whole map</dt><dd>' + wholeText(p) + '</dd></div>' : '';
+    $('bm-out').innerHTML = p.out.map(function(s){ return '<div><span>Left out: ' + esc(OFFERS[s.id].name) + '</span><button type="button" class="bm-link" data-back="' + s.id + '">Put back<span class="bm-sr">, ' + esc(OFFERS[s.id].name) + '</span></button></div>'; }).join('');
+    $('bm-foot').hidden = $('bm-send').hidden = !p.on.length;
+    $('bm-bar-sum').textContent = p.on.length + (p.on.length === 1 ? ' stop' : ' stops');
+    bar();
+    var key = p.on.map(function(s){ return s.id + (s.later ? '-' : '+'); }).join();
+    var changed = key !== shape; shape = key;
+    road(animate && changed);
+    if(animate && changed) $('bm-live').textContent = p.on.length ? p.on.length + (p.on.length === 1 ? ' stop' : ' stops') + ' on your map. ' + money(p.spend) + ' in budget.' : '';
+    if(animate) save();
+  }
+
+  /* The road runs through the middle of each pin: solid as far as the budget goes, dotted after it. */
+  function road(draw){
+    var box = $('bm-route').getBoundingClientRect(), pts = [], cut = -1;
+    [].forEach.call($('bm-stops').children, function(li, i){
+      var pin = li.querySelector('.bm-pin'), x = 0, y = 0;
+      for(var e = pin; e && e !== $('bm-route'); e = e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; }
+      pts.push([x + pin.offsetWidth / 2, y + pin.offsetHeight / 2]);
+      if(cut < 0 && li.classList.contains('is-later')) cut = i;
+    });
+    if(cut < 0) cut = pts.length;
+    function d(a){
+      if(a.length < 2) return '';
+      return a.reduce(function(s, q, i){
+        if(!i) return 'M' + q[0] + ' ' + q[1];
+        var o = a[i-1], h = (q[1] - o[1]) / 2, sway = Math.min(18, h / 3) * (i % 2 ? -1 : 1);
+        return s + 'C' + (o[0] + sway) + ' ' + (o[1] + h) + ' ' + (q[0] - sway) + ' ' + (q[1] - h) + ' ' + q[0] + ' ' + q[1];
+      }, '');
+    }
+    var svg = $('bm-road');
+    svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+    var go = svg.querySelector('.go'), near = d(pts.slice(0, cut));
+    svg.querySelector('.later').setAttribute('d', d(pts.slice(Math.max(0, cut - 1))));
+    svg.querySelector('.bed').setAttribute('d', near);
+    go.setAttribute('d', near);
+    if(draw && near && !still && go.animate){
+      var len = go.getTotalLength();
+      go.animate([{strokeDasharray:len, strokeDashoffset:len}, {strokeDasharray:len, strokeDashoffset:0}], {duration:700, easing:'cubic-bezier(.3,.7,.2,1)'});
+    }
+  }
+
+  /* Contour lines behind the map: height bands of a few soft hills, traced cell by cell. */
+  function contours(){
+    var c = $('bm-contours'), w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    if(!w || !h) return;
+    c.width = w * dpr; c.height = h * dpr;
+    var g = c.getContext('2d'), s = 10, cols = Math.ceil(w / s) + 1, rows = Math.ceil(h / s) + 1, v = [], x, y;
+    g.scale(dpr, dpr); g.lineWidth = 1;
+    for(y = 0; y <= rows; y++) for(x = 0; x <= cols; x++){
+      var X = x * s / 150, Y = y * s / 150;
+      v.push(Math.sin(X * 1.1 + Math.sin(Y * .8) * 1.3) + Math.cos(Y * .9 + Math.sin(X * .7 + 2) * 1.2) + .45 * Math.sin(X * 2.1 - Y * 1.6));
+    }
+    for(var k = 0, L = -2.2; L <= 2.3; L += .28, k++){
+      g.strokeStyle = k % 4 ? 'rgba(160,205,180,.09)' : 'rgba(160,205,180,.18)';
+      g.beginPath();
+      for(y = 0; y < rows; y++) for(x = 0; x < cols; x++){
+        var i = y * (cols + 1) + x, a = v[i], b = v[i+1], e = v[i+cols+2], f = v[i+cols+1], q = [];
+        if((a > L) !== (b > L)) q.push([x + (L-a)/(b-a), y]);
+        if((b > L) !== (e > L)) q.push([x + 1, y + (L-b)/(e-b)]);
+        if((f > L) !== (e > L)) q.push([x + (L-f)/(e-f), y + 1]);
+        if((a > L) !== (f > L)) q.push([x, y + (L-a)/(f-a)]);
+        for(var m = 0; m + 1 < q.length; m += 2){ g.moveTo(q[m][0]*s, q[m][1]*s); g.lineTo(q[m+1][0]*s, q[m+1][1]*s); }
+      }
+      g.stroke();
+    }
+  }
+
+  /* The whole map lives after the # so a link opens it again. */
+  function hash(){
+    var q = [];
+    if(state.site) q.push('site=' + state.site);
+    if(state.fix.length) q.push('fix=' + state.fix.join('.'));
+    if(state.set) q.push('budget=' + state.budget);
+    if(state.out.length) q.push('out=' + state.out.join('.'));
+    if(state.order.length) q.push('order=' + state.order.join('.'));
+    return q.join('&');
+  }
+  function save(){ var h = hash(); history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); }
+  function load(){
+    var q = new URLSearchParams(location.hash.slice(1));
+    var list = function(k, ok){ return (q.get(k) || '').split('.').filter(function(v, i, a){ return ok(v) && a.indexOf(v) === i; }); };
+    var offer = function(v){ return has(RANK, v); };
+    if(Object.prototype.hasOwnProperty.call(SITE, q.get('site') || '')) state.site = q.get('site');
+    state.fix = list('fix', function(v){ return FIXES.some(function(f){ return f[0] === v; }); });
+    state.out = list('out', offer); state.order = list('order', offer);
+    var b = Math.round(Number(q.get('budget')) / 250) * 250;
+    if(b >= MIN && b <= MAX){ state.budget = b; state.set = true; }
+  }
+  function link(){ return 'https://www.plainblackcreative.com/tools/build-map#' + hash(); }
+
+  function summary(p){
+    var L = [], line = function(s){ var o = OFFERS[s.id]; return '- ' + o.name + ': ' + priceText(o) + '. ' + o.does + (o.price === 0 ? ' https://www.plainblackcreative.com' + o.url : ''); };
+    if(state.site) L.push('Website now: ' + SITE[state.site]);
+    if(state.fix.length) L.push("What's not working:", state.fix.map(function(f){ return '- ' + fixName(f); }).join('\n'));
+    L.push('To spend at the start: ' + money(state.budget), '');
+    var now = p.on.filter(function(s){ return !s.later; }), later = p.on.filter(function(s){ return s.later; });
+    if(now.length) L.push('START WITH', now.map(line).join('\n'), '');
+    if(later.length) L.push('LATER', later.map(line).join('\n'), '');
+    if(p.out.length) L.push('LEFT OUT', p.out.map(function(s){ return '- ' + OFFERS[s.id].name; }).join('\n'), '');
+    L.push('In budget: ' + money(p.spend), 'Whole map: ' + wholeText(p), '', "Starting prices in NZD, plus GST. We agree the final price with you before any work starts. Google's ad spend, domains and other subscriptions are separate.", '', 'Open your map: ' + link());
+    return L.join('\n');
+  }
+
+  /* Wiring */
+  $('bm-fixes').innerHTML = FIXES.map(function(f){ return '<label class="bm-opt"><input type="checkbox" name="fix" value="' + f[0] + '"><span><i class="bm-tick" aria-hidden="true"></i>' + f[1] + '</span></label>'; }).join('');
+  load();
+  [].forEach.call($('bm-ask').elements, function(el){
+    if(el.name === 'site') el.checked = el.value === state.site;
+    if(el.name === 'fix') el.checked = has(state.fix, el.value);
   });
-
-  /* COMPONENTS: every line that can appear in the Studio.
-     PLACEHOLDER ROUGH prices in NZD/AUD. Adjust after Jay's pricing pass.
-     `diy` = null | { type, label, price, url?, title? }
-       type 'self'     = customer handles it themselves, $0
-       type 'playbook' = paid PlainBlack playbook, real $, links to landing page
-       type 'guide'    = free PlainBlack guide / blog post, $0, links to article
-     `tip` = plain-English jargon explanation (toggled via "?").
-     `weak` = inline question that pops in when the component is ON.
-        weak.q = question text, weak.a = answers + delta + footnote
-  */
-  var COMPONENTS = [
-    /* ─── FOUNDATION ─── */
-    { id:"domain_dns_email", bucket:"foundation",
-      name:"Domain, DNS, and business email",
-      desc:"Your web address, the routing that makes it work, and you@yourbusiness.com email.",
-      price:350,
-      diy:{ type:"self", label:"I've got this sorted", price:0, note:"You set up domain, DNS, and email yourself. We use what you provide." },
-      tip:"<strong>Domain:</strong> your web address (yourbusiness.com). <strong>DNS:</strong> the routing that points it at your website and email. <strong>Business email:</strong> a proper Google Workspace or Microsoft 365 inbox at your domain.",
-      weak:{
-        q:"Do you already own your domain and have admin login?",
-        a:[
-          { id:"yes",  label:"Yes, I have access",      delta:-50, note:"Saves us setup time. Small discount applied." },
-          { id:"no",   label:"Not sure or no access",   delta:0,   note:"We'll register or wrangle access. Already in price." }
-        ]
-      }
-    },
-    { id:"hosting_launch", bucket:"foundation",
-      name:"Hosting, SSL, and launch",
-      desc:"Reliable hosting, secure padlock, and a tested launch checklist so nothing breaks on day one.",
-      price:650, diy:false,
-      tip:"<strong>Hosting:</strong> the always-on computer your website lives on. <strong>SSL:</strong> the padlock in the browser that proves the site is secure.",
-      weak:{
-        q:"Do you have a website live right now we'd be replacing or migrating?",
-        a:[
-          { id:"yes",  label:"Yes, there's one live", delta:200, note:"Migration adds work: redirects, email continuity, downtime planning." },
-          { id:"no",   label:"No, fresh start",        delta:0,   note:"Clean slate. Easier launch." }
-        ]
-      }
-    },
-    { id:"core_pages", bucket:"foundation",
-      name:"Core pages, designed and built",
-      desc:"Home, About, Services, Contact. Mobile-first, fast, on-brand.",
-      price:2800, diy:false,
-      tip:"The core stack of pages every business needs. Designed in PlainBlack's editorial style and built to load fast on the phones most of your customers actually use.",
-      weak:{
-        q:"Do you have your own photos and main copy ready?",
-        a:[
-          { id:"have",  label:"All ready to go",         delta:-300, note:"Saves us writing time. Discount applied." },
-          { id:"some",  label:"Some of it, some gaps",   delta:0,    note:"We'll fill the gaps. Already in price." },
-          { id:"none",  label:"Need help with both",     delta:400,  note:"We'll bring photography and copy assist." }
-        ]
-      }
-    },
-    { id:"structured_services", bucket:"foundation",
-      name:"Structured service pages",
-      desc:"One page per service, written and structured so search engines and humans both find them.",
-      price:750, diy:false,
-      tip:"Search engines reward sites that have a dedicated, well-structured page for each service offered. So do humans, who skim."
-    },
-    { id:"brand_polish", bucket:"foundation",
-      name:"Brand polish",
-      desc:"Logo cleanup, consistent palette, font system, and a small photography pass.",
-      price:1800, diy:false,
-      tip:"Not a full rebrand. A polish: align the logo to vector, lock in the colour palette, choose the right two fonts, swap stocky photos for ones that look like you.",
-      weak:{
-        q:"Do you have your logo as a vector file? (.svg, .ai, or .pdf)",
-        a:[
-          { id:"vector",  label:"Yes, vector file", delta:0,   note:"Perfect. We can use it everywhere." },
-          { id:"raster",  label:"Only JPG or PNG",  delta:150, note:"We'll redraw to vector so it stays sharp at any size." }
-        ]
-      }
-    },
-    { id:"new_brand_kit", bucket:"foundation",
-      name:"New brand kit",
-      desc:"Name validation, logo, colour, type, and a starter brand guide. For when polish isn't enough.",
-      price:5500, diy:false,
-      tip:"Use this when you're starting from nothing, rebranding, or know the name and look aren't pulling weight. Replaces brand polish, doesn't sit alongside it."
-    },
-
-    /* ─── CONVERSION ─── */
-    { id:"messaging_framework", bucket:"conversion",
-      name:"Positioning and messaging",
-      desc:"One ideal customer, one promise, one set of words you say the same way every time.",
-      price:950, diy:false,
-      tip:"The strategy layer behind the copy. Who you're for, what you do for them, why anyone should care. Decided once, used everywhere.",
-      weak:{
-        q:"Do you serve one main customer type, or a few different audiences?",
-        a:[
-          { id:"one",      label:"One main type",         delta:0,   note:"Cleaner. We can lean fully into them." },
-          { id:"multiple", label:"A few audiences",       delta:200, note:"Multi-audience messaging takes more strategy time." }
-        ]
-      }
-    },
-    { id:"copywriting", bucket:"conversion",
-      name:"Conversion-focused copy",
-      desc:"Words on every page that pre-sell, qualify, and earn the click.",
-      price:1800,
-      diy:{ type:"self", label:"I'll write my own copy", price:0, note:"You write it, we polish where needed at the proof stage." },
-      tip:"Most websites describe what the business does. Conversion copy describes what the customer gets. The difference is your enquiry rate."
-    },
-    { id:"offer_clarity", bucket:"conversion",
-      name:"Offer clarity",
-      desc:"Each service explained as: who it's for, what it does, what it costs (or how pricing works).",
-      price:600, diy:false,
-      tip:"The opposite of \"call us for a quote\" energy. Even if pricing varies, you can show how it works.",
-      weak:{
-        q:"Comfortable showing pricing on the site, or do you prefer 'request a quote'?",
-        a:[
-          { id:"show",  label:"Happy to show pricing",  delta:0,   note:"Easier to convert. Pricing pages perform." },
-          { id:"quote", label:"Quote-only, no prices",  delta:150, note:"Quote-flow needs careful pre-qualification design." }
-        ]
-      }
-    },
-    { id:"contact_forms", bucket:"conversion",
-      name:"Smart enquiry forms",
-      desc:"Forms that ask the right questions, route to the right inbox, and don't get spammed.",
-      price:450, diy:false,
-      tip:"Default forms collect spam. Smart forms ask the questions that pre-qualify, drop honeypots for bots, and email you only the leads worth reading."
-    },
-    { id:"proof_section", bucket:"conversion",
-      name:"Proof section",
-      desc:"Real testimonials, real logos, real photos. The thing visitors actually look for before contacting you.",
-      price:550,
-      diy:{ type:"self", label:"I'll collect my own", price:0, note:"You gather testimonials and case-study material. We design the layout when it lands." },
-      tip:"Most owners think they have testimonials. Half don't. We help you collect them properly, then design a proof block that hits.",
-      weak:{
-        q:"Do you have testimonials and case-study material already collected?",
-        a:[
-          { id:"yes",  label:"Yes, ready to go",         delta:0,    note:"We'll lay them out beautifully." },
-          { id:"some", label:"Some, but messy",          delta:120,  note:"We'll tidy what's there and fill gaps." },
-          { id:"no",   label:"No, none collected",       delta:250,  note:"We'll run a review-request and case-study collection sprint." }
-        ]
-      }
-    },
-    { id:"ctas_funnel", bucket:"conversion",
-      name:"CTAs sequenced through the page",
-      desc:"The right call to action at the right scroll depth. Phone, form, or calendar booking.",
-      price:600, diy:false,
-      tip:"A page with the same \"Contact\" CTA five times converts worse than a page where the ask matches the moment. We sequence it."
-    },
-    { id:"google_basics", bucket:"conversion",
-      name:"Google Business Profile, Analytics, Search Console",
-      desc:"The free Google tools every small business needs but almost nobody sets up properly.",
-      price:550,
-      diy:false,
-      tip:"<strong>GBP:</strong> the Google listing that shows up on Maps and the right side of search. <strong>GA4:</strong> tracks who's visiting your site. <strong>Search Console:</strong> tells you what people search before clicking.",
-      weak:{
-        q:"Have you claimed your Google Business Profile already?",
-        a:[
-          { id:"yes",  label:"Yes, claimed and verified", delta:-80, note:"Saves us claim time. Small discount." },
-          { id:"no",   label:"Not yet",                    delta:0,   note:"We'll claim, verify, and optimise it." }
-        ]
-      }
-    },
-    { id:"seo_foundations", bucket:"conversion",
-      name:"On-page SEO foundations",
-      desc:"Page titles, headings, image alt text, structured data. The basics most websites miss.",
-      price:750,
-      diy:null,
-      tip:"<strong>SEO:</strong> the work that helps the right Google searches find your site. The foundations are technical hygiene; nothing flashy, but they decide whether you appear at all."
-    },
-    { id:"conversion_tracking", bucket:"conversion",
-      name:"Conversion events and goal tracking",
-      desc:"You'll know which pages, ads, and channels actually drive enquiries. Not guesses.",
-      price:850, diy:false,
-      tip:"<strong>Conversion event:</strong> the moment someone does the thing you wanted (submits a form, calls, books). Tracking these tells you what's working and what's wasting money."
-    },
-    { id:"lead_qualifier", bucket:"conversion",
-      name:"Lead-fit filter",
-      desc:"A short, smart pre-form filter that sends bad-fit enquiries elsewhere before they reach your inbox.",
-      price:2200, diy:false,
-      tip:"Like the Bradley Roofing tool we built on Day 3. Routes good-fit leads straight to you, asks maybe-fit leads for more details, redirects bad-fit politely."
-    },
-
-    /* ─── ON STEROIDS ─── */
-    { id:"ai_chat", bucket:"advantage",
-      name:"AI chat assistant",
-      desc:"Trained on your business. Answers questions 24/7. Hands off to a real person when needed.",
-      price:3500, diy:false,
-      tip:"Not a generic chatbot. Trained on your services, FAQs, pricing, and policies. Answers the questions you'd answer the same way every time, so you don't have to."
-    },
-    { id:"blog_generator", bucket:"advantage",
-      name:"AI blog generator",
-      desc:"Drafts on-brand blog posts for you to review and publish. Ten minutes of input, an hour of output.",
-      price:1800,
-      diy:null,
-      tip:"You give it the topic and a couple of bullets. It returns a draft in your voice, with the right structure for SEO. You review and ship.",
-      weak:{
-        q:"Will you have time to review one post a week, or do you want it more hands-off?",
-        a:[
-          { id:"hands_on",  label:"Yes, I'll review weekly",  delta:0,   note:"Lighter setup. You stay in the loop." },
-          { id:"hands_off", label:"Make it hands-off",         delta:400, note:"Heavier guardrails and brand-voice tuning needed for auto-publish." }
-        ]
-      }
-    },
-    { id:"custom_quote_tool", bucket:"advantage",
-      name:"Custom quote or pricing tool",
-      desc:"Built around your real services. Customer answers a few questions, gets a fitted quote.",
-      price:4500, diy:false,
-      tip:"Like a configurator for your business. Pre-qualifies before they reach your inbox, gives them a number to anchor on, weeds out tyre-kickers."
-    },
-    { id:"dashboard", bucket:"advantage",
-      name:"Internal dashboard",
-      desc:"Leads, jobs, quotes, or whatever you need to see in one place. Without paying for HubSpot.",
-      price:7500, diy:false,
-      tip:"A custom internal page only you can see. Pulls from your forms, spreadsheets, or other tools and shows the numbers you actually look at.",
-      weak:{
-        q:"Where does your business data live right now?",
-        a:[
-          { id:"software", label:"In software (Xero, HubSpot, etc.)", delta:0,   note:"We connect to it. Already in price." },
-          { id:"sheets",   label:"Spreadsheets",                         delta:300, note:"One-time data import and structuring." },
-          { id:"none",     label:"Nothing structured yet",               delta:600, note:"We set up the data spine before the dashboard." }
-        ]
-      }
-    },
-    { id:"automations", bucket:"advantage",
-      name:"Automations",
-      desc:"Enquiries routed, follow-ups sent, reminders fired, leads tagged. While you sleep.",
-      price:2200, diy:false,
-      tip:"Think of automations as a robot intern. New enquiry comes in, robot tags it, replies with the right info, books a call, reminds you tomorrow. You read the summary, not the noise."
-    },
-    { id:"upgrade_path", bucket:"advantage",
-      name:"Upgrade path baked in",
-      desc:"The site is built so phase two doesn't mean rebuild. Just add and turn on.",
-      price:0, diy:false,
-      tip:"Most cheap websites paint themselves into a corner: every upgrade is a rebuild. We architect for the next version even when we're not building it yet.",
-      forced:true
-    },
-    { id:"care_plan", bucket:"advantage",
-      name:"Care plan",
-      desc:"Updates, backups, monitoring, security patches, small content edits. Sleeps when nothing's broken.",
-      price:250, diy:false,
-      isMonthly:true,
-      tip:"Recurring, billed monthly. Covers WordPress / theme / plugin updates, daily backups, uptime monitoring, security patching, and a small monthly allowance for content edits. Cancel any time."
-    }
-  ];
-
-  /* SHAPE → DEFAULT-ON COMPONENT IDS: tuned so each shape's default total
-     lands mid-range against the planning band above. */
-  var DEFAULTS = {
-    /* Front Door target ~$5k. Skips brand_polish so the build stays lean. */
-    front_door: [
-      "domain_dns_email","hosting_launch","core_pages","upgrade_path",
-      "offer_clarity","contact_forms"
-    ],
-    /* Clear Offer target ~$10k. Adds the messaging stack + brand polish. */
-    clear_offer: [
-      "domain_dns_email","hosting_launch","core_pages","structured_services","brand_polish","upgrade_path",
-      "messaging_framework","copywriting","offer_clarity","contact_forms","proof_section","ctas_funnel"
-    ],
-    /* Growth Engine target ~$16k. Adds visibility + tracking + lead-fit logic. */
-    lead_engine: [
-      "domain_dns_email","hosting_launch","core_pages","structured_services","brand_polish","upgrade_path",
-      "messaging_framework","copywriting","offer_clarity","contact_forms","proof_section","ctas_funnel",
-      "google_basics","seo_foundations","conversion_tracking","lead_qualifier"
-    ],
-    /* Business System target ~$28k. Adds new brand kit, AI chat, automations, care plan. */
-    business_system: [
-      "domain_dns_email","hosting_launch","core_pages","structured_services","new_brand_kit","upgrade_path",
-      "messaging_framework","copywriting","offer_clarity","contact_forms","proof_section","ctas_funnel",
-      "google_basics","seo_foundations","conversion_tracking","lead_qualifier",
-      "ai_chat","automations","care_plan"
-    ]
-  };
-
-  /* RULES: how the picker maps to a shape (placeholder weights, easy to tune) */
-  var SHAPE_RULES = {
-    no_site:        { front_door:3, clear_offer:1 },
-    unprofessional: { front_door:2, clear_offer:2 },
-    no_convert:     { lead_engine:3, clear_offer:2 },
-    unclear_offer:  { clear_offer:3, lead_engine:1 },
-    more_enquiries: { lead_engine:3, business_system:1 },
-    bad_leads:      { business_system:2, lead_engine:2 },
-    want_tools:     { business_system:4 }
-  };
-
-  /* ─── STATE ─────────────────────────────────────────────── */
-  var state = {
-    problems:[],
-    shape:null,
-    shapeSecondary:null,
-    budget:null,                /* number */
-    components:{},              /* id -> 'on' | 'diy' | 'off' */
-    weak:{},                    /* id -> answer-id */
-    otherText:"",               /* required when 'other' is in problems */
-    intent:"email"              /* 'email' or 'lock'; set by which CTA was tapped */
-  };
-
-  /* ─── DOM REFS ─────────────────────────────────────────── */
-  var $problems   = document.getElementById("bm-problems");
-  var $build      = document.getElementById("bm-build");
-  var $counter    = document.getElementById("bm-counter");
-  var $studio     = document.getElementById("bm-studio");
-  var $chips      = document.getElementById("bm-chips");
-  var $editPicker = document.getElementById("bm-edit-picker");
-  var $shapeName  = document.getElementById("bm-shape-name");
-  var $shapeSub   = document.getElementById("bm-shape-sub");
-  var $shapeLede  = document.getElementById("bm-shape-lede");
-  var $hud        = document.getElementById("bm-hud");
-  var $hudBands   = document.getElementById("bm-hud__bands");
-  var $hudTotal   = document.getElementById("bm-hud__total");
-  var $hudOf      = document.getElementById("bm-hud__of-text");
-  var $hudFill    = document.getElementById("bm-hud__fill");
-  var $hudHint    = document.getElementById("bm-hud__hint");
-  var $stepProb   = document.getElementById("bm-step-problems");
-
-  /* ─── HELPERS ──────────────────────────────────────────── */
-  function fmt(n){
-    if(n == null || isNaN(n)) return "$0";
-    n = Math.max(0, Math.round(n));
-    return "$" + n.toLocaleString("en-NZ");
-  }
-  /* Signed formatter for deltas (can be negative). */
-  function fmtDelta(n){
-    if(n == null || isNaN(n)) return "$0";
-    var sign = n < 0 ? "-" : (n > 0 ? "+" : "");
-    return sign + "$" + Math.abs(Math.round(n)).toLocaleString("en-NZ");
-  }
-
-  /* ─── PICKER ───────────────────────────────────────────── */
-  PROBLEMS.forEach(function(p){
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "bm-problem";
-    btn.dataset.problem = p.id;
-    btn.setAttribute("aria-pressed","false");
-    btn.innerHTML =
-      '<span class="bm-problem__check" aria-hidden="true"></span>' +
-      '<span class="bm-problem__label">' + p.label +
-      '<span class="bm-problem__hint">' + p.hint + '</span></span>';
-    btn.addEventListener("click", function(e){
-      // Mint ripple
-      var rect = btn.getBoundingClientRect();
-      btn.style.setProperty("--rx", (e.clientX - rect.left) + "px");
-      btn.style.setProperty("--ry", (e.clientY - rect.top)  + "px");
-      btn.classList.remove("is-rippling"); void btn.offsetWidth; btn.classList.add("is-rippling");
-
-      btn.classList.toggle("is-on");
-      var on = btn.classList.contains("is-on");
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      if(on){ state.problems.push(p.id); }
-      else  { state.problems = state.problems.filter(function(x){ return x !== p.id; }); }
-      updateCounter();
-    });
-    $problems.appendChild(btn);
+  $('bm-budget').value = state.budget;
+  $('bm-ask').addEventListener('change', function(e){
+    var t = e.target;
+    if(t.name === 'site') state.site = t.value;
+    else if(t.name === 'fix') state.fix = [].filter.call($('bm-ask').elements, function(x){ return x.name === 'fix' && x.checked; }).map(function(x){ return x.value; });
+    else return;
+    render(true);
+    track('build_map_answer', {question:t.name, answer:t.value});
   });
-
-  function updateCounter(){
-    var n = state.problems.length;
-    $counter.innerHTML = n === 0
-      ? "No problems picked yet"
-      : "<strong>" + n + "</strong> problem" + (n>1?"s":"") + " selected";
-    $build.disabled = n === 0;
-  }
-  updateCounter();
-
-  /* ─── SHAPE PICKER ───────────────────────────────────────
-     Returns { primary, secondary } where secondary is the next-best
-     shape when its score is at least 60% of primary's score (i.e. the
-     user's problems span two shapes, so we surface a hybrid). */
-  function pickShape(picked){
-    var scores = { front_door:0, clear_offer:0, lead_engine:0, business_system:0 };
-    picked.forEach(function(id){
-      var rule = SHAPE_RULES[id]; if(!rule) return;
-      Object.keys(rule).forEach(function(s){ scores[s] += rule[s]; });
-    });
-    var order = ["business_system","lead_engine","clear_offer","front_door"];
-    var ranked = order.slice().sort(function(a,b){ return scores[b] - scores[a]; });
-    var primary = ranked[0];
-    if(scores[primary] === 0) return { primary:"front_door", secondary:null };
-    var secondary = null;
-    if(ranked[1] && scores[ranked[1]] > 0 && scores[ranked[1]] >= scores[primary] * 0.6){
-      secondary = ranked[1];
-    }
-    return { primary:primary, secondary:secondary };
-  }
-
-  /* ─── STUDIO RENDER ────────────────────────────────────── */
-  $build.addEventListener("click", openStudio);
-  $editPicker.addEventListener("click", function(){
-    $studio.classList.remove("is-shown");
-    $stepProb.style.display = "block";
-    var heading = document.getElementById("bm-problem-title");
-    heading.focus({ preventScroll:true });
-    heading.scrollIntoView({ block:"start" });
-  });
-
-  function openStudio(){
-    var picked = pickShape(state.problems);
-    state.shape = picked.primary;
-    state.shapeSecondary = picked.secondary;
-    /* Reset components and weak answers to defaults for this shape.
-       Hybrid: union of primary and secondary defaults so the studio
-       starts richer when problems span two shapes. */
-    state.components = {};
-    state.weak = {};
-    var defaultsList = (DEFAULTS[state.shape] || []).slice();
-    if(state.shapeSecondary){
-      (DEFAULTS[state.shapeSecondary] || []).forEach(function(id){
-        if(defaultsList.indexOf(id) === -1) defaultsList.push(id);
-      });
-    }
-    COMPONENTS.forEach(function(c){
-      if(c.forced){ state.components[c.id] = "on"; return; }
-      state.components[c.id] = defaultsList.indexOf(c.id) !== -1 ? "on" : "off";
-    });
-
-    renderShape();
-    renderChips();
-    renderComponents();
-    renderOtherTextarea();
-    recalcAndPaintHud();
-
-    /* Hide the picker step (still editable via the chip row), reveal studio */
-    $stepProb.style.display = "none";
-    $studio.classList.add("is-shown");
-    $studio.focus({ preventScroll:true });
-    $studio.scrollIntoView({ block:"start" });
-    if(window.gtag) gtag("event","build_map_studio_opened", { shape:SHAPES[state.shape].name, secondary:state.shapeSecondary || "" });
-  }
-
-  function renderShape(){
-    var s = SHAPES[state.shape];
-    $shapeName.textContent = s.name;
-    $shapeSub.textContent  = s.sub;
-    var lede = s.lede;
-    if(state.shapeSecondary){
-      var s2 = SHAPES[state.shapeSecondary];
-      lede += " You're also leaning into " + s2.name + " territory, so a few of those moves are pre-checked below.";
-    }
-    $shapeLede.textContent = lede;
-    var $range = document.getElementById("bm-shape-range");
-    if($range) $range.textContent = s.rangeLabel;
-
-    /* Build Challenge Special banner */
-    var $ch = document.getElementById("bm-challenge");
-    if($ch){
-      if(isChallengeLive() && CHALLENGE.discount){
-        $ch.hidden = false;
-        document.getElementById("bm-challenge__label").textContent = CHALLENGE.label + ": " + Math.round(CHALLENGE.discount * 100) + "% off";
-        document.getElementById("bm-challenge__note").textContent  = CHALLENGE.note + " Ends " + new Date(CHALLENGE.endISO).toLocaleDateString("en-NZ", {day:"numeric", month:"long"}) + ".";
-      } else {
-        $ch.hidden = true;
-      }
-    }
-  }
-
-  function renderOtherTextarea(){
-    var hasOther = state.problems.indexOf("other") !== -1;
-    var box = document.getElementById("bm-other-box");
-    if(box) box.style.display = hasOther ? "block" : "none";
-  }
-
-  function renderChips(){
-    /* Wipe existing chips except the lead label and edit button */
-    var lead = $chips.querySelector(".bm-chips__lead");
-    var edit = $chips.querySelector(".bm-chips__edit");
-    $chips.innerHTML = "";
-    $chips.appendChild(lead);
-    state.problems.forEach(function(pid){
-      var p = PROBLEMS.find(function(x){ return x.id === pid; });
-      if(!p) return;
-      var chip = document.createElement("span");
-      chip.className = "bm-chip";
-      chip.textContent = p.label.toLowerCase().replace(/^i /,"");
-      $chips.appendChild(chip);
-    });
-    $chips.appendChild(edit);
-  }
-
-  function renderComponents(){
-    ["foundation","conversion","advantage"].forEach(function(b){
-      var host = document.getElementById("bm-comps-" + b);
-      host.innerHTML = "";
-      COMPONENTS.filter(function(c){ return c.bucket === b; }).forEach(function(c){
-        host.appendChild(componentCard(c));
-      });
-    });
-    updateCounts();
-  }
-
-  function componentCard(c){
-    var st = state.components[c.id] || "off";
-    var card = document.createElement("article");
-    card.className = "bm-comp";
-    card.dataset.id = c.id;
-    if(c.forced) card.classList.add("is-forced");
-    refreshClass(card, st);
-
-    var stateButtons;
-    if(c.forced){
-      stateButtons = '<span class="bm-comp__diy-hint">Always included</span>';
-    } else {
-      var diyLabel = "";
-      if(c.diy){
-        if(c.diy.type === "playbook")    diyLabel = "Get playbook";
-        else if(c.diy.type === "guide")  diyLabel = "Free guide";
-        else                              diyLabel = "I'll DIY";
-      }
-      stateButtons =
-        '<div class="bm-comp__states" role="group" aria-labelledby="bm-comp-name-' + c.id + '">'
-        + '<button type="button" data-state="on">Include</button>'
-        + (c.diy ? '<button type="button" data-state="diy" data-diy-type="' + c.diy.type + '">' + diyLabel + (c.diy.price ? ' $' + c.diy.price : '') + '</button>' : '')
-        + '<button type="button" data-state="off">Skip</button>'
-        + '</div>';
-    }
-
-    var weakHTML = "";
-    if(c.weak){
-      weakHTML = '<div class="bm-comp__weak bm-comp__weak--present" data-weak-host>'
-              + '<p class="bm-comp__weak-q" id="bm-weak-q-' + c.id + '">' + c.weak.q + '</p>'
-              + '<div class="bm-comp__weak-yn" role="group" aria-labelledby="bm-weak-q-' + c.id + '">'
-              + c.weak.a.map(function(a){ return '<button type="button" data-ans="' + a.id + '">' + a.label + '</button>'; }).join("")
-              + '</div>'
-              + '<span class="bm-comp__weak-note" data-weak-note></span>'
-              + '</div>';
-    }
-
-    card.innerHTML =
-      '<div class="bm-comp__head">'
-      + '  <span class="bm-comp__name" id="bm-comp-name-' + c.id + '">' + c.name + '</span>'
-      + (c.tip ? '  <button type="button" class="bm-comp__info" aria-label="What does this mean?" aria-describedby="bm-comp-name-' + c.id + '" aria-expanded="false" aria-controls="bm-tip-' + c.id + '">?</button>' : '')
-      + '</div>'
-      + '<div class="bm-comp__price" data-price-host>' + priceHTML(c, st) + '</div>'
-      + '<p class="bm-comp__desc">' + c.desc + '</p>'
-      + stateButtons
-      + (c.tip ? '<div class="bm-comp__tip" id="bm-tip-' + c.id + '">' + c.tip + '</div>' : '')
-      + weakHTML;
-
-    /* Wire state buttons */
-    if(!c.forced){
-      Array.prototype.forEach.call(card.querySelectorAll(".bm-comp__states button"), function(btn){
-        btn.setAttribute("aria-pressed", String(btn.dataset.state === st));
-        if(btn.dataset.state === st) btn.classList.add("is-on");
-        btn.addEventListener("click", function(){
-          setComponent(c.id, btn.dataset.state);
-        });
-      });
-    }
-    /* Tooltip toggle */
-    if(c.tip){
-      var infoBtn = card.querySelector(".bm-comp__info");
-      var tipEl   = card.querySelector(".bm-comp__tip");
-      infoBtn.addEventListener("click", function(){
-        var expanded = tipEl.classList.toggle("is-shown");
-        infoBtn.setAttribute("aria-expanded", String(expanded));
-      });
-    }
-    /* Weak point answers */
-    if(c.weak){
-      Array.prototype.forEach.call(card.querySelectorAll(".bm-comp__weak-yn button"), function(btn){
-        var ansId = btn.dataset.ans;
-        btn.setAttribute("aria-pressed", String(state.weak[c.id] === ansId));
-        if(state.weak[c.id] === ansId) btn.classList.add("is-on");
-        btn.addEventListener("click", function(){
-          state.weak[c.id] = ansId;
-          /* Repaint that card's weak buttons + price */
-          Array.prototype.forEach.call(card.querySelectorAll(".bm-comp__weak-yn button"), function(b){ b.classList.remove("is-on"); b.setAttribute("aria-pressed", "false"); });
-          btn.classList.add("is-on");
-          btn.setAttribute("aria-pressed", "true");
-          var ans = c.weak.a.find(function(a){ return a.id === ansId; });
-          card.querySelector("[data-weak-note]").textContent = ans ? ans.note : "";
-          card.querySelector("[data-price-host]").innerHTML = priceHTML(c, state.components[c.id]);
-          recalcAndPaintHud();
-          if(window.gtag) gtag("event","build_map_weakpoint", { component:c.id, answer:ansId });
-        });
-      });
-      /* Pre-fill note if previously answered */
-      if(state.weak[c.id]){
-        var prev = c.weak.a.find(function(a){ return a.id === state.weak[c.id]; });
-        if(prev) card.querySelector("[data-weak-note]").textContent = prev.note;
-      }
-    }
-    return card;
-  }
-
-  function refreshClass(card, st){
-    card.classList.remove("is-on","is-diy","is-off");
-    if(st === "on")  card.classList.add("is-on");
-    if(st === "diy") card.classList.add("is-diy");
-    if(st === "off") card.classList.add("is-off");
-  }
-
-  function priceHTML(c, st){
-    if(c.forced) return '<span style="font-size:var(--t-caption,13px);color:var(--ink-soft);font-family:Figtree;font-weight:600">Included</span>';
-    if(st === "off") return '<span style="font-size:var(--t-caption,13px);color:var(--ink-soft);font-family:Figtree;font-weight:600">Skipped</span>';
-    if(st === "diy" && c.diy){
-      var diyP = c.diy.price || 0;
-      var was = '<span class="bm-comp__price-was">' + fmt(c.price) + (c.isMonthly?"/mo":"") + '</span>';
-      if(diyP === 0) return '<span style="font-size:var(--t-caption,13px);color:var(--mint-dark);font-family:Figtree;font-weight:700">DIY, $0</span>' + was;
-      return fmt(diyP) + was;
-    }
-    /* Monthly components show $X/mo instead of $X */
-    if(c.isMonthly && st === "on"){
-      return fmt(c.price) + '<span style="font-size:var(--t-small,15px);color:var(--ink-soft);font-weight:500">/mo</span>';
-    }
-    /* On: include weak-point delta if answered */
-    var ans = c.weak && state.weak[c.id] ? c.weak.a.find(function(a){ return a.id === state.weak[c.id]; }) : null;
-    var delta = ans ? ans.delta : 0;
-    var price = c.price + delta;
-    var html = fmt(price);
-    if(delta){
-      html += '<span class="bm-comp__price-was" style="text-decoration:none">' + fmtDelta(delta) + ' adj.</span>';
-    }
-    return html;
-  }
-
-  function setComponent(id, newState){
-    state.components[id] = newState;
-    var card = document.querySelector('.bm-comp[data-id="' + id + '"]');
-    if(card){
-      refreshClass(card, newState);
-      Array.prototype.forEach.call(card.querySelectorAll(".bm-comp__states button"), function(b){
-        b.classList.toggle("is-on", b.dataset.state === newState);
-        b.setAttribute("aria-pressed", String(b.dataset.state === newState));
-      });
-      var c = COMPONENTS.find(function(x){ return x.id === id; });
-      card.querySelector("[data-price-host]").innerHTML = priceHTML(c, newState);
-    }
-    recalcAndPaintHud();
-    updateCounts();
-    if(window.gtag) gtag("event","build_map_toggle", { component:id, state:newState });
-  }
-
-  function updateCounts(){
-    ["foundation","conversion","advantage"].forEach(function(b){
-      var n = COMPONENTS.filter(function(c){
-        return c.bucket === b && (state.components[c.id] === "on" || state.components[c.id] === "diy");
-      }).length;
-      var el = document.getElementById("bm-count-" + b);
-      if(el) el.textContent = n;
-    });
-  }
-
-  /* ─── BUDGET HUD ───────────────────────────────────────── */
-  Array.prototype.forEach.call($hudBands.querySelectorAll(".bm-hud__band"), function(btn){
-    btn.setAttribute("aria-pressed", "false");
-    btn.addEventListener("click", function(){
-      Array.prototype.forEach.call($hudBands.querySelectorAll(".bm-hud__band"), function(b){ b.classList.remove("is-on"); b.setAttribute("aria-pressed", "false"); });
-      btn.classList.add("is-on");
-      btn.setAttribute("aria-pressed", "true");
-      state.budget = parseInt(btn.dataset.budget, 10);
-      recalcAndPaintHud();
-      if(window.gtag) gtag("event","build_map_budget_set", { budget:state.budget });
-    });
-  });
-
-  /* calcTotal returns the one-off project subtotal.
-     `monthlyTotal` returns the recurring care-plan subtotal (separate). */
-  function calcTotal(){
-    var t = 0;
-    COMPONENTS.forEach(function(c){
-      var st = state.components[c.id];
-      if(c.forced){ t += 0; return; }
-      if(c.isMonthly){ return; } /* monthly components are summed separately */
-      if(st === "diy"){ t += (c.diy && c.diy.price) ? c.diy.price : 0; return; }
-      if(st === "on"){
-        var delta = 0;
-        if(c.weak && state.weak[c.id]){
-          var ans = c.weak.a.find(function(a){ return a.id === state.weak[c.id]; });
-          if(ans) delta = ans.delta;
-        }
-        t += c.price + delta;
-      }
-    });
-    return t;
-  }
-  function monthlyTotal(){
-    var t = 0;
-    COMPONENTS.forEach(function(c){
-      if(!c.isMonthly) return;
-      if(state.components[c.id] === "on") t += c.price;
-    });
-    return t;
-  }
-  /* Apply Challenge discount when active. Component cards still show the
-     regular price; the HUD shows discounted total + savings. */
-  function discountedTotal(rawTotal){
-    if(!isChallengeLive() || !CHALLENGE.discount) return rawTotal;
-    return Math.round(rawTotal * (1 - CHALLENGE.discount));
-  }
-
-  function recalcAndPaintHud(){
-    var raw = calcTotal();
-    var total = discountedTotal(raw);
-    var monthly = monthlyTotal();
-
-    /* Animated rolling-digit total: uses discounted figure during the challenge */
-    rollNumber($hudTotal, total);
-
-    /* "Was X" subtitle when the challenge discount is active */
-    var $was = document.getElementById("bm-hud__was");
-    if($was){
-      if(isChallengeLive() && raw !== total && raw > 0){
-        $was.style.display = "inline";
-        $was.innerHTML = 'Was <s>' + fmt(raw) + '</s>. Saving ' + fmt(raw - total) + ' with the Build Challenge Special.';
-      } else {
-        $was.style.display = "none";
-      }
-    }
-
-    /* Monthly care-plan readout sits below the project total */
-    var $mo = document.getElementById("bm-hud__monthly");
-    if($mo){
-      $mo.style.display = monthly > 0 ? "block" : "none";
-      if(monthly > 0) $mo.innerHTML = '+ <strong>' + fmt(monthly) + '/mo</strong> care plan';
-    }
-
-    if(state.budget == null){
-      $hudOf.textContent = "pick a budget";
-      $hudFill.style.width = "0%";
-      $hud.classList.remove("bm-hud--amber","bm-hud--over");
-      $hudHint.innerHTML = "Add a budget. Then watch the bar move as components flip on, off, or DIY.";
-      return;
-    }
-    $hudOf.textContent = "of " + fmt(state.budget) + " budget";
-    var pct = (total / state.budget) * 100;
-    /* Bar caps at 100% width but colour shows overshoot */
-    $hudFill.style.width = Math.min(100, pct) + "%";
-    $hud.classList.remove("bm-hud--amber","bm-hud--over");
-    if(pct > 100){
-      $hud.classList.add("bm-hud--over");
-      $hudHint.innerHTML = '<strong>Over by ' + fmt(total - state.budget) + '.</strong> Drop a Should-have to DIY, skip an LFG component, or stretch the budget.';
-    } else if(pct >= 90){
-      $hud.classList.add("bm-hud--amber");
-      $hudHint.innerHTML = '<strong>Closing in.</strong> You\'re within reach. Keep an eye on the bar as you flip more components on.';
-    } else {
-      $hudHint.innerHTML = '<strong>Plenty of room.</strong> Add more LFG components, or keep it lean and bring them in later.';
-    }
-  }
-
-  /* Rolling digit animation for the total. Tweens over ~450ms. */
-  function rollNumber(el, target){
-    var current = parseInt((el.textContent || "0").replace(/[^0-9-]/g,""), 10) || 0;
-    var start = current, change = target - current;
-    if(change === 0){ el.textContent = fmt(target); return; }
-    var t0 = performance.now(), dur = 450;
-    function tick(now){
-      var p = Math.min(1, (now - t0) / dur);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(start + change * eased);
-      if(p < 1) requestAnimationFrame(tick);
-      else el.textContent = fmt(target);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  /* ─── SUMMARY + FORM SUBMIT ────────────────────────────── */
-  function buildSummary(){
-    var shape = SHAPES[state.shape];
-    var problems = state.problems.map(function(id){
-      var p = PROBLEMS.find(function(x){ return x.id === id; });
-      return p ? p.label : id;
-    });
-
-    var on = [], diy = [], off = [], playbookLinks = [];
-    COMPONENTS.forEach(function(c){
-      var st = state.components[c.id];
-      if(c.forced){ on.push(c.name + " (always included)"); return; }
-      if(st === "on")  on.push(c.name);
-      if(st === "diy" && c.diy){
-        var detail;
-        if(c.diy.type === "playbook"){
-          detail = c.name + " (DIY: " + c.diy.title + ", $" + c.diy.price + ", " + c.diy.url + ")";
-          playbookLinks.push(c.diy.title + ": https://www.plainblackcreative.com" + c.diy.url);
-        } else if(c.diy.type === "guide"){
-          detail = c.name + " (DIY: free guide, " + (c.diy.url || "") + ")";
-          if(c.diy.url) playbookLinks.push((c.diy.title || "Free guide") + ": https://www.plainblackcreative.com" + c.diy.url);
-        } else {
-          detail = c.name + " (DIY: customer handles, $0)";
-        }
-        diy.push(detail);
-      }
-      if(st === "off") off.push(c.name);
-    });
-
-    var weak = [];
-    Object.keys(state.weak).forEach(function(cid){
-      var c = COMPONENTS.find(function(x){ return x.id === cid; });
-      var ans = c && c.weak.a.find(function(a){ return a.id === state.weak[cid]; });
-      if(c && ans) weak.push(c.name + ": " + ans.label + " (" + (ans.delta>0?"+":"") + fmt(ans.delta) + ")");
-    });
-
-    var lines = [];
-    lines.push("PlainBlack: The Next Move");
-    lines.push("");
-    lines.push("Problems they want to fix:");
-    problems.forEach(function(p){ lines.push("- " + p); });
-    lines.push("");
-    lines.push("Recommended build shape: " + shape.name);
-    lines.push(shape.sub + ".");
-    lines.push("");
-    if(state.budget != null){
-      var total = calcTotal();
-      lines.push("Budget aim: " + fmt(state.budget));
-      lines.push("Live total: " + fmt(total));
-      var pct = (total / state.budget) * 100;
-      if(pct > 100)      lines.push("Status: over by " + fmt(total - state.budget));
-      else if(pct >= 90) lines.push("Status: closing in");
-      else               lines.push("Status: under, room to grow");
-      lines.push("");
-    }
-    lines.push("Included (done for you):");
-    on.forEach(function(i){ lines.push("- " + i); });
-    if(diy.length){
-      lines.push("");
-      lines.push("Swapped to DIY playbook:");
-      diy.forEach(function(i){ lines.push("- " + i); });
-    }
-    if(off.length){
-      lines.push("");
-      lines.push("Skipped for now (could come in later):");
-      off.forEach(function(i){ lines.push("- " + i); });
-    }
-    if(weak.length){
-      lines.push("");
-      lines.push("Friction points answered:");
-      weak.forEach(function(i){ lines.push("- " + i); });
-    }
-    if(playbookLinks.length){
-      lines.push("");
-      lines.push("Playbook / guide landing pages they're getting:");
-      playbookLinks.forEach(function(l){ lines.push("- " + l); });
-    }
-    return { text:lines.join("\n"), problems:problems, on:on, diy:diy, off:off, weak:weak, playbookLinks:playbookLinks };
-  }
-
-  /* Wire CTAs:
-     - Email button (default submit): resets intent to 'email'
-     - Lock it in: sets intent to 'lock' then triggers submit */
-  document.addEventListener("DOMContentLoaded", function(){
-    var sendBtn = document.getElementById("bm-submit");
-    if(sendBtn){
-      sendBtn.addEventListener("click", function(){
-        state.intent = "email";
-        document.getElementById("hf_intent").value = "email";
-      });
-    }
-    var lockBtn = document.getElementById("bm-lock");
-    if(lockBtn){
-      lockBtn.addEventListener("click", function(){
-        if(SUBMISSION_PARKED){ openNotReadyModal(); return; }
-        state.intent = "lock";
-        document.getElementById("hf_intent").value = "lock";
-        document.getElementById("bm-form").requestSubmit
-          ? document.getElementById("bm-form").requestSubmit()
-          : window.bmHandleSubmit({ preventDefault:function(){}, _viaLock:true });
-      });
-    }
-    /* Track Other textarea live */
-    var otherBox = document.getElementById("bm-other-text");
-    if(otherBox){
-      otherBox.addEventListener("input", function(){ state.otherText = otherBox.value.trim(); });
+  $('bm-budget').addEventListener('input', function(){ state.budget = +this.value; state.set = true; render(true); });
+  $('bm-budget').addEventListener('change', function(){ track('build_map_budget_set', {budget:state.budget}); });
+  $('bm-map').addEventListener('click', function(e){
+    var b = e.target.closest('button'), id;
+    if(!b) return;
+    if((id = b.dataset.out)){ state.out.push(id); render(true); focusOn('[data-back="' + id + '"]'); }
+    else if((id = b.dataset.back)){ state.out = state.out.filter(function(x){ return x !== id; }); render(true); focusOn('[data-out="' + id + '"]'); }
+    else if((id = b.dataset.up)){
+      var on = plan().on.map(function(s){ return s.id; }), all = stopsFor().map(function(s){ return s.id; }), prev = on[on.indexOf(id) - 1];
+      all.splice(all.indexOf(id), 1); all.splice(all.indexOf(prev), 0, id);
+      state.order = all; render(true);
+      focusOn('[data-up="' + id + '"]') || focusOn('[data-id="' + id + '"] a');
     }
   });
+  function focusOn(sel){ var el = $('bm-map').querySelector(sel); if(el) el.focus({preventScroll:true}); return el; }
+  $('bm-copy').addEventListener('click', function(){
+    var b = this, say = function(t){ b.textContent = t; setTimeout(function(){ b.textContent = 'Copy link to this map'; }, 2500); };
+    if(!navigator.clipboard) return say("Couldn't copy. Use the address bar.");
+    navigator.clipboard.writeText(link()).then(function(){ say('Link copied'); }, function(){ say("Couldn't copy. Use the address bar."); });
+  });
 
-  window.bmHandleSubmit = function(e){
+  $('bm-form').addEventListener('submit', function(e){
     e.preventDefault();
-    /* While the send pipeline is parked, every submit opens the modal. */
-    if(SUBMISSION_PARKED){ openNotReadyModal(); return false; }
-    var form = document.getElementById("bm-form");
-    var btnSend  = document.getElementById("bm-submit");
-    var btnLock  = document.getElementById("bm-lock");
-    var err  = document.getElementById("bm-form-error");
-    var ok   = document.getElementById("bm-form-success");
-    err.classList.remove("is-shown"); err.textContent = "";
+    var form = this, btn = $('bm-submit'), err = $('bm-err'), p = plan(), wants = $('bm-followup').checked, to = $('bm-email').value.trim();
+    form.elements.subject.value = (wants ? '[GET IN TOUCH] ' : '') + 'New Build Map from PlainBlack website';
+    form.elements.pb_website.value = SITE[state.site] || 'Not answered';
+    form.elements.pb_problems.value = state.fix.map(fixName).join(', ');
+    form.elements.pb_budget.value = money(state.budget) + (state.set ? '' : ' (slider not moved)');
+    form.elements.pb_total.value = wholeText(p);
+    form.elements.pb_summary.value = summary(p);
+    err.hidden = true; btn.disabled = true; btn.textContent = 'Sending...';
+    fetch(form.action, {method:'POST', body:new FormData(form)}).then(function(r){ return r.json().then(function(d){ if(!r.ok || !d.ok) throw new Error('refused'); return d; }); }).then(function(d){
+      form.hidden = true;
+      var done = $('bm-done'), a = document.createElement('p');
+      a.textContent = (d.emailed === false ? "We've got your map. The email to " + to + ' may take a while.' : 'Your map is on its way to ' + to + '.') + (wants ? ' Jay or Ian will get in touch.' : '');
+      done.appendChild(a);
+      track('build_map_submitted', {budget:state.budget, total:p.whole, follow_up:wants});
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = 'Email me this map';
+      err.innerHTML = 'That didn\'t send. Try again, or email <a href="mailto:jayden@plainblackcreative.com">jayden@plainblackcreative.com</a>.';
+      err.hidden = false;
+    });
+  });
 
-    if(!state.shape){
-      err.textContent = "Pick at least one problem first, then build your map above.";
-      err.classList.add("is-shown");
-      return false;
-    }
-
-    /* Other: textarea is required if 'other' is in problems */
-    if(state.problems.indexOf("other") !== -1){
-      var otherEl = document.getElementById("bm-other-text");
-      var val = (otherEl && otherEl.value || "").trim();
-      state.otherText = val;
-      if(!val){
-        err.textContent = "You picked \"Something else\" up top. Tell us what we're missing in the box above before we send your next move.";
-        err.classList.add("is-shown");
-        if(otherEl){ otherEl.focus(); otherEl.scrollIntoView({behavior:"smooth", block:"center"}); }
-        return false;
-      }
-    }
-
-    /* Intent + subject */
-    document.getElementById("hf_intent").value = state.intent;
-    var subjectInput = form.querySelector('input[name="subject"]');
-    if(subjectInput){
-      var subj = state.intent === "lock"
-        ? "[LOCK IT IN] New Next Move ready to start"
-        : "New Next Move from PlainBlack website";
-      if(state.problems.indexOf("other") !== -1) subj = "[OTHER] " + subj;
-      subjectInput.value = subj;
-    }
-    var btn = state.intent === "lock" ? btnLock : btnSend;
-    var origLabel = btn.textContent;
-
-    var sum = buildSummary();
-    var total = calcTotal();
-    document.getElementById("hf_problems"  ).value = sum.problems.join(", ");
-    document.getElementById("hf_shape"     ).value = SHAPES[state.shape].name;
-    document.getElementById("hf_inclusions").value = sum.on.join(", ");
-    document.getElementById("hf_diy"       ).value = sum.diy.join(", ");
-    document.getElementById("hf_phase2"    ).value = sum.off.join(", ");
-    document.getElementById("hf_summary"   ).value = sum.text;
-    document.getElementById("hf_budget"    ).value = state.budget != null ? fmt(state.budget) : "";
-    document.getElementById("hf_total"     ).value = fmt(total);
-    document.getElementById("hf_state"     ).value = JSON.stringify(state.components);
-    document.getElementById("hf_weak"      ).value = sum.weak.join(", ");
-    document.getElementById("hf_playbooks" ).value = sum.playbookLinks.join("; ");
-    document.getElementById("hf_other"     ).value = (state.otherText || "");
-
-    var data = new FormData(form);
-    btn.disabled = true; btn.textContent = "Sending...";
-
-    fetch("https://pb-forms.jkbrownnz.workers.dev/submit?client=pbcreative", { method:"POST", body:data })
-      .then(function(r){
-        if(!r.ok) throw new Error("HTTP " + r.status);
-        return r.json().catch(function(){ return { ok:false, error:"Bad response from form service." }; });
-      })
-      .then(function(d){
-        if(d && d.ok){
-          form.style.display = "none";
-          var sTitle = document.getElementById("bm-form-success-title");
-          var sBody  = document.getElementById("bm-form-success-body");
-          if(state.intent === "lock"){
-            sTitle.textContent = "Locked in.";
-            sBody.textContent  = "We'll be in touch within one business day to confirm scope and send the invoice. Welcome aboard.";
-          } else {
-            sTitle.textContent = "Sent.";
-            sBody.textContent  = "Check your inbox in the next minute or two. If it's not there, peek in promotions.";
-          }
-          ok.classList.add("is-shown");
-          ok.focus();
-          ok.scrollIntoView({ behavior:"smooth", block:"center" });
-          if(window.gtag) gtag("event","build_map_submitted", { shape:SHAPES[state.shape].name, total:total, budget:state.budget, intent:state.intent });
-          return;
-        }
-        btn.disabled = false; btn.textContent = origLabel;
-        state.intent = "email"; /* reset for next attempt */
-        err.innerHTML = (d && d.message ? "Couldn't send: " + d.message + ". " : "Couldn't send your results. ") +
-                        "Or email <a href=\"mailto:ian@plainblackcreative.com\" style=\"color:var(--mint)\">ian@plainblackcreative.com</a> directly.";
-        err.classList.add("is-shown");
-      })
-      .catch(function(){
-        btn.disabled = false; btn.textContent = origLabel;
-        state.intent = "email";
-        err.innerHTML = "Couldn't reach the form service. Check your connection, or email <a href=\"mailto:ian@plainblackcreative.com\" style=\"color:var(--mint)\">ian@plainblackcreative.com</a> directly.";
-        err.classList.add("is-shown");
-      });
-    return false;
-  };
-
+  var mapSeen = false;
+  function bar(){ $('bm-bar').classList.toggle('is-on', !mapSeen && !!$('bm-stops').querySelector('[data-id]')); }
+  $('bm-bar').addEventListener('click', function(e){ e.preventDefault(); $('bm-map').scrollIntoView({behavior:still ? 'auto' : 'smooth'}); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ var r = es[0]; mapSeen = r.isIntersecting || r.boundingClientRect.top < 0; bar(); }, {rootMargin:'0px 0px -25% 0px'}).observe($('bm-map'));
+  if('ResizeObserver' in window) new ResizeObserver(function(){ road(false); contours(); }).observe($('bm-map'));
+  render(false); contours();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ road(false); });
 })();
 </script>
+
+<script src="/pb-edit.js?v=20261023s" defer></script>
 
 <!-- NOTE MODE (PlainBlack, 24 Nov 2026): inside the client's dashboard (Edit site), any part of this page can be clicked
      and the dashboard opens a note about it. On only in a frame opened with ?pb-notes=1 (kept for the frame's session, so
