@@ -95,14 +95,17 @@ padding:80px 0;
 .review-card blockquote p:last-child{margin-bottom:0}
 .review-card figcaption{font-size:var(--t-small,15px);line-height:1.5;color:var(--paper-mid);margin:0}
 .review-card figcaption strong{display:block;color:var(--paper-base)}
-/* One client's Google review beside the work and the prices. An exact sentence from the review in assets/work-cases.js. */
-.proof{margin:0 0 40px;padding-left:20px;border-left:2px solid var(--mint);max-width:760px}
-.proof blockquote{margin:0 0 10px}
-.proof blockquote p{font-size:var(--t-h3,20px);line-height:1.45;color:var(--paper-base);margin:0;text-wrap:balance}
-.proof figcaption{font-size:var(--t-small,15px);line-height:1.5;color:var(--paper-mid);margin:0}
-.proof figcaption strong{color:var(--paper-base)}
-.proof a{display:inline-block;padding:12px 0;font-size:var(--t-small,15px);color:var(--paper-base);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--mint)}
-.proof a:hover{color:var(--mint)}
+/* Bradley Roofing's Google review, whole, on the same white card as the home page's reviews. Links to their case study. */
+.grev{display:block;padding:18px 20px 16px;border-radius:14px;background:#fff;border:1px solid #dadce0;box-shadow:0 24px 60px rgba(0,0,0,.55);color:#202124;text-decoration:none;transition:transform .3s}
+.grev:hover{transform:translateY(-4px)}
+.grev:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.grev__top{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:var(--t-small,15px)}
+.grev__av{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#1a73e8;color:#fff}
+.grev__ch{margin-left:auto;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:var(--t-caption,13px);color:#5f6368}
+.grev__text{display:block;font-size:var(--t-small,15px);line-height:1.55}
+@media(prefers-reduced-motion:reduce){.grev,.grev:hover{transition:none;transform:none}}
+.hero-split{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:1024px){.hero-split{display:block}.hero-split .grev{margin-top:28px;max-width:560px}}
 /* Work grid: one simple card per client, each opening a case study (15 Oct 2026) */
 .cw-section{background:var(--ink-deep);color:var(--paper-base)}
 .cw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -169,21 +172,19 @@ padding:80px 0;
 
 <!-- ─── PAGE HERO ─── -->
 <section class="page-hero">
-<div class="container">
+<div class="container hero-split">
+<div>
 <div class="section-eyebrow" data-cms="work.eyebrow" data-cms-label="Small heading above the headline">Portfolio</div>
 <h1 data-cms="work.headline" data-cms-label="Headline at the top (the green words go plain once you change it)">Y<span style="color:var(--mint)">OUR WORK</span> ON DISPLAY</h1>
 <p class="section-subtitle" style="margin-bottom:0" data-cms="work.intro" data-cms-label="Paragraph at the top">A selection of websites and brands we've built. Strategy, purpose, and a whole lotta heart.</p>
+</div>
+<a class="grev" href="#bradley-roofing" data-case="bradley-roofing" aria-haspopup="dialog"><span class="grev__top"><span class="grev__av" aria-hidden="true">B</span><strong>Bradley Roofing</strong><span class="grev__ch">Google review</span></span><span class="grev__text">Really happy with the website PlainBlack built for us. It looks great, it's easy to use, and we're already getting enquiries through it. Jayden made the whole thing easy and knew exactly what we needed. Highly recommend them to any local business after a proper website.</span></a>
 </div>
 </section>
 
 <!-- ─── PORTFOLIO GRID ─── -->
 <section class="cw-section" aria-label="Our work">
 <div class="container">
-<figure class="proof">
-<blockquote><p>&ldquo;It looks great, it&rsquo;s easy to use, and we&rsquo;re already getting enquiries through it.&rdquo;</p></blockquote>
-<figcaption><strong>Bradley Roofing</strong>, Google review</figcaption>
-<a href="#bradley-roofing" data-case="bradley-roofing">See their website</a>
-</figure>
 <div class="cw-filter" id="cw-filter" role="group" aria-label="Filter our work">
 <button type="button" data-f="all" aria-pressed="true">All</button>
 <button type="button" data-f="websites" aria-pressed="false">Websites</button>
