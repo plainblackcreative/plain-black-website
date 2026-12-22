@@ -258,7 +258,7 @@ text-shadow:0 2px 30px rgba(0,0,0,.6);
 @media(max-width:600px){.ho-cap{bottom:64px}}
 .hero-dark:not(.is-pinned) .hero-orbit,.hero-dark:not(.is-pinned) .hero-moon,.hero-dark:not(.is-pinned) .ho-head,.hero-dark:not(.is-pinned) .ho-cap{display:none}
 /* The end of the hero: plain white, the PlainBlack dot pops up, then the question. Tapping the dot (or the
-   question) opens a short picker; the answer filters the magazine below and flicks it to the suggested article. */
+   question) opens a short picker: five needs go to the contact form, "Just having a look" to the magazine below. */
 .hero-end{position:absolute;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;pointer-events:none}
 /* "What's up?" section: black, the PlainBlack dot glowing in the middle; the light grows from it to white */
 .wu{position:relative;background:#050505;height:var(--wu-h,280vh)}
@@ -293,16 +293,17 @@ text-shadow:0 2px 30px rgba(0,0,0,.6);
 .hero-end__q.is-in{opacity:1;transform:none}
 .hero-end__pick{position:absolute;left:50%;top:50%;width:0;height:0;z-index:2}
 .hero-end__pick[hidden]{display:none}
-.hero-end__pick button{position:absolute;left:0;top:0;white-space:nowrap;font:inherit;font-weight:700;font-size:var(--t-small,15px);min-height:44px;padding:10px 18px;border-radius:999px;
+.hero-end__pick :is(a,button){display:inline-flex;align-items:center;text-decoration:none;position:absolute;left:0;top:0;white-space:nowrap;font:inherit;font-weight:700;font-size:var(--t-small,15px);min-height:44px;padding:10px 18px;border-radius:999px;
   border:1.5px solid #111;background:#fff;color:#111;cursor:pointer;opacity:0;transform:translate(-50%,-50%) scale(.3);
   transition:transform .6s cubic-bezier(.2,1.4,.4,1),opacity .35s ease,background .2s,color .2s;transition-delay:calc(var(--i,0) * 60ms)}
 .hero-end{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:719px){.hero-end.is-picking{transform:translateY(-24vh)}}
-.hero-end__pick.is-open button{opacity:1;transform:translate(calc(-50% + var(--bx,0px)),calc(-50% + var(--by,0px))) scale(1)}
-.hero-end__pick button:hover,.hero-end__pick button:focus-visible{background:#111;color:#fff;outline:none}
+.hero-end__pick.is-open :is(a,button){opacity:1;transform:translate(calc(-50% + var(--bx,0px)),calc(-50% + var(--by,0px))) scale(1)}
+.hero-end__pick :is(a,button):hover,.hero-end__pick :is(a,button):focus-visible{background:#111;color:#fff;outline:none}
 .wu.is-still .hero-end{position:relative;inset:auto;display:flex;background:#fff;pointer-events:auto;padding:72px 24px}
+.wu.is-still .hero-end.is-picking{transform:none;padding-bottom:380px}
 .wu.is-still .hero-end__lead,.wu.is-still .hero-end__icon,.wu.is-still .hero-end__q{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.hero-end__icon.is-in,.hero-end__icon.is-in .hero-end__dot,.hero-end__pick button{animation:none;opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-end__icon.is-in,.hero-end__icon.is-in .hero-end__dot,.hero-end__pick :is(a,button){animation:none;opacity:1;transform:none}}
 
 .hero-dark__sub{
 font-family:'Figtree',sans-serif;font-weight:400;
@@ -311,7 +312,13 @@ color:rgba(245,243,239,0.82);max-width:36ch;margin:0;
 text-shadow:0 1px 18px rgba(0,0,0,.8);
 }
 
+.hero-cta{display:none}
 @media(max-width:768px){
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:var(--t-body,17px);text-decoration:none;white-space:nowrap}
+.hero-cta__ask{background:var(--mint);color:#06140b}
+.hero-cta__prices{border:1.5px solid rgba(245,243,239,.6);background:rgba(5,5,5,.45);color:var(--paper-base)}
+.hero-cta a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .hero-dark__container{bottom:max(56px,8vh)}
 .hero-dark__shade{background:linear-gradient(180deg, rgba(5,5,5,0.55) 0%, rgba(5,5,5,0.8) 100%)}
 }
@@ -721,12 +728,10 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 @media(max-width:760px){
   .rv-band.is-pile .rv-pin{padding-top:calc(var(--header-height) + 16px)}
   .rv-band.is-pile .rv-board{padding:0 12px}
-  .rv-band.is-still{height:auto;padding:80px 0 56px}
-  .rv-band.is-still .rv-pin{position:static;height:auto;overflow:visible;padding-top:0}
-  .rv-band.is-still .rv-board{height:auto;display:grid;gap:16px;justify-items:center}
-  .rv-band.is-still .rv-card{position:relative;left:auto;top:auto;--r:0deg}
 }
-@media (prefers-reduced-motion:reduce){.rv-band.is-pile .rv-card{transition:none}}
+/* Reduced motion: the cards in still columns, below the hero */
+.rv-band.is-still .rv-board{columns:3 320px;column-gap:20px}
+.rv-band.is-still .rv-card{width:100%;margin:0 0 20px;break-inside:avoid}
 .mag__nav{display:flex;gap:12px;justify-content:center}
 .rv-btn{font:inherit;font-weight:700;font-size:var(--t-small,15px);color:var(--paper-base);background:transparent;border:1.5px solid rgba(245,243,239,.3);border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer}
 .rv-btn:hover{border-color:var(--mint);color:var(--mint)}
@@ -847,7 +852,7 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 }
 @media(max-width:768px){
 .site-header__nav{display:none}
-.site-header__cta-wrap{display:none}
+.site-header__cluster{gap:12px}
 .hamburger{display:block}
 .footer-grid{grid-template-columns:1fr}
 .footer-bottom{flex-direction:column;gap:8px;text-align:center}
@@ -908,6 +913,7 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 <div class="hero-dark__left hero-scene2__left">
 <h2 class="hero-dark__headline"><span data-s2-fade>Complicated stuff,</span><br><em><span data-s2-fade class="hero-s2-a">built simple. No</span> <span class="hero-dark__end"><span data-s2-fade class="hero-s2-b">fluff</span><span class="hero-mark hero-mark--spacer" aria-hidden="true"></span></span></em></h2>
 <p class="hero-dark__sub" data-s2-fade>Websites, dashboards and the clever tools behind them. We sort out the complicated bits so what you use is simple.</p>
+<div class="hero-cta-gap" aria-hidden="true"></div>
 </div>
 </div>
 </div>
@@ -921,6 +927,7 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 <div class="hero-dark__left">
 <h1 class="hero-dark__headline" id="hero-title" data-cms-editable="home-hero-headline"><span data-hero-fade data-cms="home.headline" data-cms-label="Headline at the top">Imagination</span><br><em><span data-hero-fade data-cms="home.headline-2" data-cms-label="Headline at the top, green line">with a business</span> <span class="hero-dark__end"><span data-hero-fade data-cms="home.headline-3" data-cms-label="Headline at the top, last word">brain</span><span class="hero-mark" aria-hidden="true"><svg viewBox="694.47 52.64 16 16"><defs><radialGradient id="hmGlowB"><stop offset="0" stop-color="currentColor" stop-opacity=".9"/><stop offset=".35" stop-color="currentColor" stop-opacity=".45"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="702.47" cy="60.64" r="8" fill="url(#hmGlowB)"/><circle cx="702.47" cy="60.64" r="8" fill="currentColor"/><path fill="#0e1a14" fill-opacity="0.55" d="m 707.93028,56.046415 a 7.7306862,7.7306927 45 0 0 -10.93281,0 7.7306862,7.7306927 45 0 0 -0.52283,0.603364 c 1.37462,-1.075045 3.03183,-1.622797 4.69461,-1.636537 1.97719,-0.01636 3.96061,0.719285 5.48043,2.210765 a 0.03877708,0.03877708 0 0 0 2e-5,3.2e-5 c 0.009,0.0082 0.0164,0.01678 0.0241,0.02565 0.0101,0.0082 0.0189,0.01675 0.0277,0.02579 l 9e-5,1.31e-4 c 2.78914,2.789464 2.99756,7.192886 0.62583,10.225973 a 7.7306862,7.7306927 45 0 0 0.60287,-0.522388 7.7306862,7.7306927 45 0 0 0,-10.932816 z m -1.88223,1.83521 c -0.008,-0.0068 -0.0158,-0.01369 -0.0231,-0.021 -2.69618,-2.645927 -7.01185,-2.610479 -9.66412,0.07946 -0.67957,0.689227 -1.18097,1.485779 -1.50908,2.333224 a 7.7306862,7.7306927 45 0 0 -0.0109,2.405083 c 0.22188,-0.448955 0.51526,-0.871471 0.88567,-1.24714 v -6.8e-5 c 0.93199,-0.945244 2.16089,-1.424066 3.39368,-1.434176 l 4e-5,3.4e-5 c 1.2328,-0.01017 2.46949,0.448482 3.41696,1.378246 a 0.05816561,0.05816561 0 0 1 1.2e-4,2.6e-4 c 0.005,0.0052 0.0101,0.01066 0.0148,0.0161 0.005,0.005 0.0114,0.0098 0.0168,0.01523 a 0.05816561,0.05816561 0 0 1 2.5e-4,1.3e-4 c 1.87729,1.87729 1.8809,4.929256 0.008,6.810954 -0.38317,0.38499 -0.81655,0.689378 -1.27831,0.917657 a 7.7306862,7.7306927 45 0 0 2.40323,-0.01067 c 0.86705,-0.335585 1.68041,-0.852441 2.37953,-1.554854 2.66483,-2.677391 2.65991,-6.99297 -0.011,-9.664151 -0.008,-0.0078 -0.0155,-0.016 -0.0228,-0.02443 z m -3.9311,3.94941 c -0.004,-0.0043 -0.0101,-0.0084 -0.0144,-0.01305 -1.65595,-1.62508 -4.30527,-1.603199 -5.93423,0.04892 -0.54291,0.550623 -0.89847,1.212784 -1.07627,1.910389 a 7.7306862,7.7306927 45 0 0 0.21604,0.62902 c 0.11368,-0.177278 0.24607,-0.34597 0.3997,-0.501768 0.59626,-0.604737 1.38283,-0.911206 2.17186,-0.917789 6e-5,0 10e-5,0 10e-5,0 h 6e-5 c 0.78904,-0.0065 1.58057,0.286889 2.18673,0.881677 l 9e-5,1.3e-4 c 0.003,0.0028 0.006,0.0064 0.009,0.0096 l 9e-5,3.7e-5 c 10e-4,0.0014 0.003,0.0028 0.004,0.0046 l -0.003,-0.0037 c 0.003,0.0031 0.008,0.0064 0.0109,0.0097 l 9e-5,1.27e-4 c 1.20081,1.201226 1.2031,3.155113 0.004,4.358997 -0.16151,0.162275 -0.33734,0.301472 -0.52262,0.420217 a 7.7306862,7.7306927 45 0 0 0.62845,0.215875 c 0.71027,-0.180874 1.38348,-0.545668 1.93912,-1.103924 1.63672,-1.644439 1.63359,-4.294056 -0.006,-5.93464 -0.004,-0.0048 -0.0101,-0.0096 -0.0139,-0.0147 z m -2.39421,2.405015 c -0.003,-0.0025 -0.005,-0.0052 -0.009,-0.0079 -1.01831,-0.999336 -2.64559,-0.985887 -3.64733,0.03007 -0.21199,0.215018 -0.37835,0.457331 -0.49947,0.715363 a 7.7306862,7.7306927 45 0 0 0.20983,0.397212 c 0.37254,-0.327875 0.8386,-0.496092 1.30713,-0.500019 0.51321,-0.0043 1.02806,0.186208 1.42187,0.572585 l 9e-5,1.28e-4 c 0.002,0.0025 0.004,0.0051 0.006,0.0075 0.002,0.0022 0.004,0.0041 0.006,0.0063 0.75045,0.750881 0.77799,1.955403 0.0858,2.742137 a 7.7306862,7.7306927 45 0 0 0.39714,0.209841 c 0.26508,-0.124598 0.51354,-0.296568 0.73261,-0.516653 1.00649,-1.011247 1.00453,-2.638513 -0.004,-3.647389 a 0.09694267,0.09694267 0 0 1 -8e-5,-6.8e-5 c -0.003,-0.0028 -0.005,-0.006 -0.009,-0.0091 z m -1.54665,1.546844 c -0.27912,-0.274532 -0.66298,-0.442579 -1.08588,-0.439597 -0.41024,0.0028 -0.7806,0.167154 -1.05369,0.431147 a 7.7306862,7.7306927 45 0 0 0.9609,1.204817 7.7306862,7.7306927 45 0 0 1.20533,0.961217 c 0.26649,-0.275678 0.43101,-0.650511 0.43101,-1.064627 a 0.06386647,0.06386647 0 0 1 3.7e-4,-0.0072 0.06386647,0.06386647 0 0 1 -3.7e-4,-0.0073 c -0.004,-0.422878 -0.17838,-0.803904 -0.45749,-1.078438 z"/></svg></span></span></em></h1>
 <p class="hero-dark__sub" data-hero-fade data-cms-editable="home-hero-sub" data-cms="home.intro" data-cms-label="Paragraph under the headline">We create imaginative websites built around your business, your customers and what makes you worth choosing.</p>
+<div class="hero-cta" data-hero-fade><a class="hero-cta__ask" href="/contact?interest=website">Ask about a website</a><a class="hero-cta__prices" href="/services#website-prices">See prices</a></div>
 </div>
 </div>
 </div>
@@ -1094,11 +1101,11 @@ text-shadow:0 1px 18px rgba(0,0,0,.8);
 <div class="hero-end__hub">
 <button type="button" class="hero-end__icon" aria-expanded="false" aria-controls="heroPick" aria-label="Show what we can help with"><span class="hero-end__dot"></span></button>
 <div class="hero-end__pick" id="heroPick" role="group" aria-labelledby="heroQ" hidden>
-<button type="button" data-need="customers">I need more customers</button>
-<button type="button" data-need="website">My website isn't pulling its weight</button>
-<button type="button" data-need="ai">I want AI doing the boring bits</button>
-<button type="button" data-need="brand">My brand feels off</button>
-<button type="button" data-need="idea">I've got an idea I can't shake</button>
+<a href="/contact?interest=googleads">I need more customers</a>
+<a href="/contact?interest=website">My website isn't pulling its weight</a>
+<a href="/contact?interest=customtool">I want AI doing the boring bits</a>
+<a href="/contact?interest=branding">My brand feels off</a>
+<a href="/contact?interest=other">I've got an idea I can't shake</a>
 <button type="button" data-need="look">Just having a look</button>
 </div>
 </div>
@@ -1189,13 +1196,16 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const pin=hero.querySelector('.hero-dark__pin'),left=hero.querySelector('#hero-title').closest('.hero-dark__left'),fade=hero.querySelector('.hero-dark__fade'),
         mark=hero.querySelector('#hero-title .hero-mark'),strip=hero.querySelector('.hero-dark__strip'),
-        s2=hero.querySelector('.hero-scene2'),left2=s2.querySelector('.hero-dark__left'),partA=s2.querySelector('.hero-s2-a'),partB=s2.querySelector('.hero-s2-b'),spacer=s2.querySelector('.hero-mark--spacer');
+        s2=hero.querySelector('.hero-scene2'),left2=s2.querySelector('.hero-dark__left'),partA=s2.querySelector('.hero-s2-a'),partB=s2.querySelector('.hero-s2-b'),spacer=s2.querySelector('.hero-mark--spacer'),
+        cta=left.querySelector('.hero-cta'),ctaGap=s2.querySelector('.hero-cta-gap');
   /* Fit the second scene's green line to the first's, piece by piece ("AI does the hard" to "with a business", "yards"
      to "brain"), so it wraps the same way at any width; then nudge the block so its spacer sits exactly on the mark */
   const ref=mark.closest('em'),refA=ref.querySelector('[data-cms="home.headline-2"]'),refB=ref.querySelector('[data-cms="home.headline-3"]');
   function fitPart(el,to){el.style.letterSpacing='';const n=Math.max(1,el.textContent.length),base=parseFloat(getComputedStyle(el).letterSpacing)||0;
     el.style.letterSpacing=(base+(to.getBoundingClientRect().width-el.getBoundingClientRect().width)/n).toFixed(2)+'px'}
   function fit(){
+    /* the phone buttons lift the first scene's words: hold the same room under the second scene's */
+    ctaGap.style.height=cta.offsetHeight?cta.offsetHeight+parseFloat(getComputedStyle(cta).marginTop)+'px':'0';
     left2.style.transform='';fitPart(partA,refA);fitPart(partB,refB);
     const a=mark.getBoundingClientRect(),b=spacer.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
     if(Math.abs(dx)<60&&Math.abs(dy)<60)left2.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
@@ -1294,7 +1304,7 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
        instead of jumping with it, so a phone flick glides through rather than snapping */
     const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight,pt=span>0?clamp(-r.top/span):0,tn=performance.now(),dt=lastU?Math.min(.1,(tn-lastU)/1000):1;lastU=tn;
     ps=ps==null||Math.abs(pt-ps)>.35?pt:ps+(pt-ps)*(1-Math.exp(-dt/.2));if(Math.abs(pt-ps)<.0002)ps=pt;const p=ps;window.PBHero.p=p;
-    left.style.setProperty('--copy-o',(1-sm(clamp((p-.012)/.07))).toFixed(3));left.style.pointerEvents=p>.07?'none':'';
+    left.style.setProperty('--copy-o',(1-sm(clamp((p-.012)/.07))).toFixed(3));left.style.pointerEvents=p>.07?'none':'';cta.style.visibility=p>.082?'hidden':'';
     /* the second scene: in, hold, words out, photo out; the first full stop hands over to the second's */
     /* the second scene mirrors the first: photo in over .08, words in over .08; later words out, then photo out */
     s2.style.opacity=p>.16&&p<.5?'1':'0';
@@ -1396,32 +1406,32 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
   document.addEventListener('DOMContentLoaded',kick);
   update();
 
-  /* "What's up?": the dot (or the question) opens the picker. The answer goes to the magazine (PBMag), which
-     filters to the articles that fit and flicks to the first one. ?to=<name> adds the visitor's name. */
+  /* "What's up?": the dot (or the question) opens the picker. Each need is a link to the contact form
+     with its topic picked; "Just having a look" opens the magazine (PBMag). ?to=<name> adds the visitor's name. */
   function initEnd(){
     const box=document.querySelector('#whatsup .hero-end'),icon=box.querySelector('.hero-end__icon'),q=box.querySelector('.hero-end__q'),pick=box.querySelector('.hero-end__pick');
     const raw=new URLSearchParams(location.search).get('to')||'',nm=raw.replace(/[^\p{L}\p{M}' -]/gu,'').trim().slice(0,40);
     if(nm)q.textContent='What can we do for you, '+nm.charAt(0).toUpperCase()+nm.slice(1)+'?';
     /* the choices burst out of the icon to spots all round it; on a phone they drop into a column under it */
-    const btns=[...pick.querySelectorAll('button')];
-    function place(){const w=innerWidth,narrow=w<720,rx=Math.min(330,w*.34),ry=Math.min(230,innerHeight*.28);
+    const btns=[...pick.querySelectorAll('a,button')];
+    function place(){const w=innerWidth,narrow=w<720||box.closest('.wu').classList.contains('is-still'),rx=Math.min(330,w*.34),ry=Math.min(230,innerHeight*.28);
       const ANG=[-90,-18,198,52,128,90];
       btns.forEach((b,i)=>{let x,y;if(narrow){x=0;y=84+i*52}else{const a=ANG[i%ANG.length]*Math.PI/180;x=Math.cos(a)*rx;y=Math.sin(a)*ry;if(ANG[i]===-90)y=-ry-40}
         b.style.setProperty('--bx',x.toFixed(0)+'px');b.style.setProperty('--by',y.toFixed(0)+'px');b.style.setProperty('--i',i)})}
     addEventListener('resize',place);place();
-    const openPick=()=>{place();pick.hidden=false;box.classList.add('is-picking');requestAnimationFrame(()=>requestAnimationFrame(()=>pick.classList.add('is-open')));icon.setAttribute('aria-expanded','true');const b=pick.querySelector('button');if(b)setTimeout(()=>b.focus({preventScroll:true}),450)};
+    const openPick=()=>{place();pick.hidden=false;box.classList.add('is-picking');requestAnimationFrame(()=>requestAnimationFrame(()=>pick.classList.add('is-open')));icon.setAttribute('aria-expanded','true');const b=btns[0];if(b)setTimeout(()=>b.focus({preventScroll:true}),450)};
     icon.addEventListener('click',openPick);q.addEventListener('click',openPick);
-    pick.addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(!b)return;
+    pick.addEventListener('click',e=>{const b=e.target.closest('a,button');if(!b)return;
       document.dispatchEvent(new Event('pb:picked'));
-      (window.PBMagQueue=window.PBMagQueue||[]).push({need:b.dataset.need,label:b.textContent.trim()});
-      if(window.PBMag)window.PBMag.flush()});
+      if(b.tagName==='A')return;
+      window.PBMagAsked=true;if(window.PBMag)window.PBMag.flush()});
   }
 })();
 
 /* "What's up?" (18 Nov 2026): after the reviews, a black screen with the PlainBlack dot glowing in the middle.
    Scrolling grows light from it, brighter and wider, the mark showing in the light, then plain white; then in turn
    "But enough about us.", "What can we do for you?" (with the ?to= name), and the dot popping up. Tapping the dot
-   bursts the choices out of it all round. Its picker steers the magazine below (initEnd in the hero script). */
+   bursts the choices out of it all round (initEnd in the hero script). */
 (function(){
   const sec=document.getElementById('whatsup');if(!sec)return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){sec.classList.add('is-still');return}
@@ -1658,7 +1668,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(innerWidth<760)cards.forEach(c=>{if(c.classList.contains('rv-thread')||c.offsetHeight<=innerHeight*.5)return;c.classList.add('rv-clamp');
     const b=document.createElement('button');b.type='button';b.className='rv-all';b.textContent='Read all';
     b.addEventListener('click',()=>{const o=c.classList.toggle('rv-open');b.textContent=o?'Show less':'Read all';dispatchEvent(new Event('resize'))});c.appendChild(b)});
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){sec.classList.add('is-pile','is-still');cards.forEach(c=>c.classList.add('is-in'));return}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){sec.classList.add('is-still');return}
   sec.classList.add('is-pile');
   const n=cards.length;sec.style.setProperty('--rv-h',(100+n*(innerWidth<760?30:22))+'vh');
   /* scatter: across the board in a loose grid, each a little turned */
@@ -1684,30 +1694,18 @@ document.addEventListener('DOMContentLoaded',function(){
   const L=document.getElementById('magL'),R=document.getElementById('magR'),dlg=document.getElementById('magRead');
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,ISSUE=24,PICKED=12,PER=innerWidth<760?34:26;   // articles per issue; picked issue; scroll (vh) per page turn
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,ISSUE=24,PER=innerWidth<760?34:26;   // articles per issue; scroll (vh) per page turn
   fetch('/blog.html').then(r=>r.text()).then(html=>{
     const doc=new DOMParser().parseFromString(html,'text/html');
     const all=[...doc.querySelectorAll('#blog-grid .blog-card')].map(c=>{const a=c.querySelector('h3 a'),m=c.querySelectorAll('.blog-card__meta span'),d=c.querySelector('.blog-card__body > p'),im=c.querySelector('.blog-card__img img');
       return a&&{href:a.getAttribute('href'),title:a.textContent.trim(),cat:m[0]?m[0].textContent.trim():'',date:m[1]?m[1].textContent.trim():'',dek:d?d.textContent.trim():'',img:im?im.getAttribute('src'):'',alt:im?im.getAttribute('alt')||'':''}}).filter(Boolean);
     if(!all.length)return;
-    let posts=all.slice(0,ISSUE),picked='';
-    /* What each "What's up?" answer looks for (tuned 28 Nov 2026 against all the blog's articles): a word in the title
-       counts 2, in the summary 1, a matching blog category 1; an article needs 2 to count. Short words must match whole. */
-    const NEEDS={customers:{w:['customer','enquir','lead','marketing','advert','ads','google','review','sell','sales','funnel','social','trust','local','tradie'],c:['Marketing','Strategy']},
-      website:{w:['website','site','web','page','404','landing','dns','seo','search','book now','button','contact form','form','filler','click','checklist','homepage'],c:['Design']},
-      ai:{w:['ai','automat','chatbot','claude','prompt','assistant','robot','gpt'],c:['AI Tools']},
-      brand:{w:['brand(s|ing)?\\b','rebrand','logo','design','font','typeface','nam(e|es|ing)\\b','identity','graphic','polish'],c:['Branding','Design']},
-      idea:{w:['idea','pivot','founder','product','start','launch','workshop','nda','business model','side hustle','could this'],c:['Business']}};
-    const wordRe=w=>new RegExp('\\b'+w+(/^[a-z ]{1,3}$/.test(w)?'\\b':''),'i');
-    function rank(need){const N=NEEDS[need];if(!N)return all.slice(0,ISSUE);
-      const res=N.w.map(wordRe),score=p=>{let s=N.c.includes(p.cat)?1:0;res.forEach(r=>{if(r.test(p.title))s+=2;else if(r.test(p.dek))s+=1});return s};
-      const hit=all.map((p,i)=>({p,i,s:score(p)})).filter(x=>x.s>1).sort((a,b)=>b.s-a.s||a.i-b.i).map(x=>x.p);
-      return (hit.length>=4?hit:hit.concat(all.filter(p=>!hit.includes(p)))).slice(0,PICKED)}
+    const posts=all.slice(0,ISSUE);
     const KINDS=['photo','ink','split','feature','mint'];
     /* page 0 is the cover; page n is post n-1 */
     function pageHTML(i){
       if(i<0||i>posts.length)return '';
-      if(i===0)return `<div class="pg pg--cover"><p class="pg__mast">Plain<br>Black<span>.</span></p><div class="pg__issue"><span>${picked?esc(picked):'The journal'}</span><span>${esc(posts[0].date)}</span></div><ul>${posts.slice(0,3).map(p=>`<li><small>${esc(p.cat)}</small>${esc(p.title)}</li>`).join('')}</ul></div>`;
+      if(i===0)return `<div class="pg pg--cover"><p class="pg__mast">Plain<br>Black<span>.</span></p><div class="pg__issue"><span>The journal</span><span>${esc(posts[0].date)}</span></div><ul>${posts.slice(0,3).map(p=>`<li><small>${esc(p.cat)}</small>${esc(p.title)}</li>`).join('')}</ul></div>`;
       const p=posts[i-1];let k=KINDS[(i-1)%KINDS.length];if((k==='photo'||k==='split')&&!p.img)k='feature';
       const run=`<div class="pg__run"><span>PlainBlack</span><span>${esc(p.cat)}</span></div>`,foot=`<div class="pg__foot"><span>${esc(p.date)}</span><span>${i}</span></div>`,img=`<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async">`;
       if(k==='photo')return `<div class="pg pg--photo">${img}${run}<div class="pg__over"><div class="pg__kicker">${esc(p.cat)}</div><h3 class="pg__title">${esc(p.title)}</h3></div></div>`;
@@ -1715,7 +1713,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if(k==='feature')return `<div class="pg pg--feature">${run}<div class="pg__kicker">${esc(p.cat)}</div><h3 class="pg__title">${esc(p.title)}</h3><p class="pg__dek">${esc(p.dek)}</p>${foot}</div>`;
       return `<div class="pg pg--ad pg--${k}"><div class="pg__ad-top">${esc(p.cat)}</div><h3 class="pg__ad-title">${esc(p.title)}</h3><div class="pg__ad-sign"><span>PlainBlack<span>.</span></span><small>${esc(p.date)}</small></div></div>`;
     }
-    const narrow=()=>innerWidth<=760;let last=posts.length;
+    const narrow=()=>innerWidth<=760;const last=posts.length;
     /* Turns: wide = spreads [blank|cover], [1|2], [3|4]...; narrow = one page at a time */
     const turns=()=>narrow()?last:Math.ceil(last/2);
     /* Fit each page to its paper (28 Nov 2026: titles and summaries ran off the bottom on small phones). While a page
@@ -1801,9 +1799,8 @@ document.addEventListener('DOMContentLoaded',function(){
       scrollTurn();
     }
     [L,R].forEach(el=>el.addEventListener('click',()=>{const i=+el.dataset.i;if(i>0)open(i)}));
-    /* Picked from the hero's "What's up?": a new issue of the articles that fit, then flick to the first one */
-    window.PBMag={flush(){const Q=window.PBMagQueue||[];if(!Q.length)return;const {need,label}=Q.pop();Q.length=0;
-      posts=need==='look'?all.slice(0,ISSUE):rank(need);picked=need==='look'?'':label;last=posts.length;L.dataset.i=R.dataset.i='';leaves.forEach(o=>{o.fi=o.bi=null});
+    /* "Just having a look": open the magazine and flick to the first article */
+    window.PBMag={flush(){if(!window.PBMagAsked)return;window.PBMagAsked=false;
       /* the magazine opens below the picker (Jay, 1 Dec 2026), keeping the picker where it is on screen */
       const wu=document.getElementById('whatsup');
       if(wu&&wu.nextElementSibling!==sec){const y=wu.getBoundingClientRect().top;wu.after(sec);window.scrollTo({top:scrollY+wu.getBoundingClientRect().top-y,behavior:'instant'})}
