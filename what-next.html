@@ -302,10 +302,6 @@ body.wn-loading{overflow:hidden}
 .wn-cap p{color:var(--paper-mid);margin:0}
 .wn-cap a{color:var(--mint);font-weight:600}
 @media(hover:hover){.wn-cap:hover{padding-left:18px}.wn-cap:hover h3{color:var(--mint)}}
-.wn-peek{position:fixed;left:0;top:0;width:300px;height:180px;border-radius:12px;overflow:hidden;pointer-events:none;z-index:50;opacity:0;transform:translate(-9999px,0);transition:opacity 0.25s;box-shadow:0 24px 60px rgba(0,0,0,0.6)}
-.wn-peek.is-on{opacity:1}
-.wn-peek div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 0.3s}
-.wn-peek div.is-on{opacity:1}
 .wn-note{margin-top:26px;color:var(--paper-soft);font-size:var(--t-small,15px);max-width:640px}
 .wn-note a{color:var(--mint);font-weight:600}
 
@@ -758,20 +754,13 @@ body.wn-loading{overflow:hidden}
 <div class="wn-eyebrow">The rest of it</div>
 <h2 class="wn-h2">What else we do</h2>
 <div class="wn-caps">
-<div class="wn-cap" data-peek="0"><h3>Brand and identity</h3><p>Names, logos, messaging and an identity people recognise.</p></div>
-<div class="wn-cap" data-peek="1"><h3>Websites and improvements</h3><p>New websites where they're needed, or better use of the one you already have.</p></div>
-<div class="wn-cap" data-peek="2"><h3>Campaigns and creative ideas</h3><p>Ways to get attention, explain your offers and keep your marketing moving.</p></div>
-<div class="wn-cap" data-peek="3"><h3>Useful systems</h3><p>Booking, enquiry, follow-up and workflow improvements that cut out unnecessary work.</p></div>
-<div class="wn-cap" data-peek="4"><h3>Do-it-yourself options</h3><p>Practical tools and guides for owners who want to handle more themselves. <a href="/tools">See the free tools</a></p></div>
+<div class="wn-cap"><h3>Brand and identity</h3><p>Names, logos, messaging and an identity people recognise.</p></div>
+<div class="wn-cap"><h3>Websites and improvements</h3><p>New websites where they're needed, or better use of the one you already have.</p></div>
+<div class="wn-cap"><h3>Campaigns and creative ideas</h3><p>Ways to get attention, explain your offers and keep your marketing moving.</p></div>
+<div class="wn-cap"><h3>Useful systems</h3><p>Booking, enquiry, follow-up and workflow improvements that cut out unnecessary work.</p></div>
+<div class="wn-cap"><h3>Do-it-yourself options</h3><p>Practical tools and guides for owners who want to handle more themselves. <a href="/tools">See the free tools</a></p></div>
 </div>
 <p class="wn-note">Not every business needs all of this. Bigger or custom projects get scoped with our <a href="/tools/build-map">Build Map</a> first.</p>
-</div>
-<div class="wn-peek" id="peek" aria-hidden="true">
-<div style="background-image:url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-brand-spark-hero-1600x900.webp')"></div>
-<div style="background-image:url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-first-fix-hero-1600x900.webp')"></div>
-<div style="background-image:url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-founder-desk-hero-1600x900.webp')"></div>
-<div style="background-image:url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-build-map-hero-1600x900.webp')"></div>
-<div style="background-image:url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-underdog-toolkit-hero-1600x900.webp')"></div>
 </div>
 </section>
 
@@ -1468,22 +1457,6 @@ body.wn-loading{overflow:hidden}
     window.addEventListener('scroll', function(){ if (!sched){ sched = true; requestAnimationFrame(function(){ sched = false; update(); }); } }, { passive: true });
     window.addEventListener('resize', update);
     update();
-  })();
-
-  /* ─── CAPABILITIES: a photo follows the pointer down the list ─── */
-  (function(){
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    var peek = $('#peek'), imgs = $$('div', peek), caps = $$('.wn-cap'), x = 0, y = 0, tx = 0, ty = 0, vx = 0;
-    caps.forEach(function(c){
-      c.addEventListener('pointerenter', function(e){ peek.classList.add('is-on'); var n = +c.getAttribute('data-peek'); imgs.forEach(function(im, i){ im.classList.toggle('is-on', i === n); }); if (!x){ x = tx = e.clientX; y = ty = e.clientY; } });
-      c.addEventListener('pointerleave', function(){ peek.classList.remove('is-on'); });
-    });
-    $('.wn-caps').addEventListener('pointermove', function(e){ tx = e.clientX; ty = e.clientY; });
-    addTicker(function(){
-      if (!peek.classList.contains('is-on')) return;
-      var nx = x + (tx - x) * 0.14; vx = nx - x; x = nx; y += (ty - y) * 0.14;
-      peek.style.transform = 'translate(' + (x + 28) + 'px,' + (y - 90) + 'px) rotate(' + clamp(vx * 0.6, -8, 8) + 'deg)';
-    }, $('#what-else'));
   })();
 
   /* ─── STICKY BAR on phones ─── */
