@@ -153,10 +153,9 @@ body{background:var(--ink-deep)}
 .bm-form input[type=text],.bm-form input[type=email],.bm-form textarea{display:block;width:100%;min-height:48px;padding:11px 14px;border:1.5px solid #8b8f8b;border-radius:8px;background:#fff;color:var(--ink-deep);font:400 var(--t-body,17px)/1.4 var(--font-body)}
 .bm-form textarea{min-height:96px;resize:vertical}
 .bm-send :focus-visible{outline-color:#10734a}
-.bm-check{display:flex;gap:12px;align-items:center;min-height:44px;font-size:var(--t-body,17px);line-height:1.4;cursor:pointer}
-.bm-check input{flex:none;width:22px;height:22px;accent-color:#10734a;margin:0}
 .bm-form .btn{justify-content:center;min-height:52px;font-size:var(--t-body,17px);background:var(--ink-deep);color:var(--paper-base)}
-.bm-form .btn:hover{background:#10734a;color:#fff}
+.bm-form .btn.bm-btn--line{background:transparent;color:var(--ink-deep);box-shadow:inset 0 0 0 2px var(--ink-deep)}
+.bm-form .btn:hover,.bm-form .btn.bm-btn--line:hover{background:#10734a;color:#fff;box-shadow:none}
 .bm-form .btn[disabled]{opacity:.6;cursor:wait}
 .bm-err{color:#a32018;font-weight:600;margin:0}
 .bm-send a{color:#10734a}
@@ -291,8 +290,11 @@ body{background:var(--ink-deep)}
         <div><label class="bm-l" for="bm-email">Email</label><input type="email" id="bm-email" name="email" required autocomplete="email"></div>
       </div>
       <div><label class="bm-l" for="bm-notes">Anything we should know? (optional)</label><textarea id="bm-notes" name="pb_notes" maxlength="4000"></textarea></div>
-      <label class="bm-check"><input type="checkbox" name="pb_followup" value="yes" id="bm-followup"><span>I'd like Jay or Ian to get in touch about it</span></label>
-      <button type="submit" class="btn" id="bm-submit">Email me this map</button>
+      <input type="hidden" name="pb_followup" value="yes" id="bm-followup" disabled>
+      <div class="bm-form__row">
+        <button type="submit" class="btn bm-btn--line" id="bm-submit">Email me this map</button>
+        <button type="submit" class="btn" id="bm-touch">Send it and get in touch</button>
+      </div>
       <p class="bm-err" id="bm-err" role="alert" hidden></p>
     </form>
     <div class="bm-done" id="bm-done" role="status"></div>
@@ -624,14 +626,16 @@ body{background:var(--ink-deep)}
 
   $('bm-form').addEventListener('submit', function(e){
     e.preventDefault();
-    var form = this, btn = $('bm-submit'), err = $('bm-err'), p = plan(), wants = $('bm-followup').checked, to = $('bm-email').value.trim();
+    var form = this, btns = [$('bm-submit'), $('bm-touch')], wants = e.submitter === btns[1], btn = btns[wants ? 1 : 0], label = btn.textContent,
+      err = $('bm-err'), p = plan(), to = $('bm-email').value.trim();
+    $('bm-followup').disabled = !wants;
     form.elements.subject.value = (wants ? '[GET IN TOUCH] ' : '') + 'New Build Map from PlainBlack website';
     form.elements.pb_website.value = SITE[state.site] || 'Not answered';
     form.elements.pb_problems.value = state.fix.map(fixName).join(', ');
     form.elements.pb_budget.value = money(state.budget) + (state.set ? '' : ' (slider not moved)');
     form.elements.pb_total.value = wholeText(p);
     form.elements.pb_summary.value = summary(p);
-    err.hidden = true; btn.disabled = true; btn.textContent = 'Sending...';
+    err.hidden = true; btns.forEach(function(b){ b.disabled = true; }); btn.textContent = 'Sending...';
     fetch(form.action, {method:'POST', body:new FormData(form)}).then(function(r){ return r.json().then(function(d){ if(!r.ok || !d.ok) throw new Error('refused'); return d; }); }).then(function(d){
       form.hidden = true;
       var done = $('bm-done'), a = document.createElement('p');
@@ -639,7 +643,7 @@ body{background:var(--ink-deep)}
       done.appendChild(a);
       track('build_map_submitted', {budget:state.budget, total:p.whole, follow_up:wants});
     }).catch(function(){
-      btn.disabled = false; btn.textContent = 'Email me this map';
+      btns.forEach(function(b){ b.disabled = false; }); btn.textContent = label;
       err.innerHTML = 'That didn\'t send. Try again, or email <a href="mailto:jayden@plainblackcreative.com">jayden@plainblackcreative.com</a>.';
       err.hidden = false;
     });
