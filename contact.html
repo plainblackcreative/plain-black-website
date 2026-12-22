@@ -161,6 +161,9 @@
 .contact-form textarea:focus,
 .contact-form select:focus{outline:none;border-color:var(--mint)}
 .contact-form textarea{height:140px;resize:vertical}
+.contact-form__pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.contact-form__pair{grid-template-columns:1fr;gap:0}}
+.contact-form__reply{font-size:var(--t-small,15px);color:var(--paper-mid);margin:0 0 12px}
 .contact-form button{
   background:var(--mint);
   color:var(--ink);
@@ -486,14 +489,17 @@ border-left-color:var(--mint);
 <div><label for="name">Your Name</label><input type="text" name="name" id="name" required placeholder="Jane Smith"></div>
 <div><label for="email">Email</label><input type="email" name="email" id="email" required placeholder="jane@example.com"></div>
 </div>
-<label for="business">Business Name</label>
-<input type="text" name="business" id="business" placeholder="Your business name (optional)">
+<div class="contact-form__pair">
+<div><label for="business">Business Name</label><input type="text" name="business" id="business" placeholder="Your business name (optional)"></div>
+<div><label for="phone">Phone</label><input type="tel" name="phone" id="phone" autocomplete="tel" placeholder="If you&rsquo;d like a call (optional)"></div>
+</div>
 <label for="interest">What are you interested in?</label>
-<select name="interest" id="interest">
-<option value="branding">Branding Services (Name &amp; Frame / Brand Sprint)</option>
-<option value="ideaengine">Idea Engine (One-off Creative)</option>
+<select name="interest" id="interest" required>
+<option value="">Choose one</option>
 <option value="website">Website Design</option>
 <option value="googleads">Google Ads</option>
+<option value="branding">Branding Services (Name &amp; Frame / Brand Sprint)</option>
+<option value="ideaengine">Idea Engine (One-off Creative)</option>
 <option value="brief">A brief I've written (Get A Brief, Not A Quote tool)</option>
 <option value="quotefilter">Quote-fit filter for my trade business</option>
 <option value="customtool">Custom development / AI tool trained on my business</option>
@@ -501,6 +507,7 @@ border-left-color:var(--mint);
 </select>
 <label for="message">Tell us a bit about your project</label>
 <textarea name="message" id="message" placeholder="What are you working on? What do you need help with?"></textarea>
+<p class="contact-form__reply">We reply within 24 hours on weekdays.</p>
 <button type="submit" id="submitBtn">Send Message</button>
 <div class="error" id="errorMsg" role="alert" aria-live="polite"></div>
 </form>
