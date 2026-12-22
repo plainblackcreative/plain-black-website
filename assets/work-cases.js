@@ -48,6 +48,8 @@
     if (c.review) info += '<h3>What they said</h3><figure class="cw-review"><blockquote>' + c.review.text.map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</blockquote><figcaption><strong>' + esc(c.review.who) + '</strong>' + esc(c.review.where) + '</figcaption></figure>';
     if (c.more) info += '<p><a class="cw-dialog__more" href="' + esc(c.more[0]) + '" target="_blank" rel="noopener">' + esc(c.more[1]) + '</a></p>';
     if (c.note) info += '<p class="cw-dialog__note">' + esc(c.note) + '</p>';
+    /* Opens the contact form with the topic picked: a website, or branding for a brand-only job. */
+    info += '<a class="btn btn--primary cw-dialog__want" href="/contact?interest=' + (/website/i.test(c.line) ? 'website' : 'branding') + '&amp;from=work-' + esc(c.slug) + '">Want one like this? <span>&rarr;</span></a>';
     if (c.url) info += '<a class="cw-dialog__visit" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.visit || ('Visit ' + (host.indexOf('facebook.com') === 0 ? 'their Facebook page' : host))) + '</a>';
     /* A brand board: the first view is every piece in one grid, then each piece, all inside the screen with no long scroll
        (Jay, 20 Dec 2026: "the modal stays in the page/viewport is a good design"). A showcase only: no logo files or downloads. */
