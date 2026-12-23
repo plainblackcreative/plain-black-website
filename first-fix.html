@@ -368,6 +368,7 @@
   margin-top:24px;
 }
 .ff-result-cta-row .ff-btn{padding:14px 28px}
+.ff-result-cta-row [hidden]{display:none}
 .ff-result-soft{
   color:rgba(245,243,239,0.6);
   font-size:var(--t-small,15px);
@@ -805,7 +806,6 @@ const VERDICT_B = {
   ctaHref: FF_CONFIG.callBookingHref,
   secondaryCtaLabel: "Run the Build Map first",
   secondaryCtaHref: "/tools/build-map",
-  hideCall: true,
   softCta: 'If you\'d rather not talk yet, <a href="/tools/build-map">poke at the Build Map</a> on your own first.'
 };
 
@@ -814,7 +814,7 @@ const VERDICT_C_PLAYBOOK = {
   title: "Start lean before bigger work.",
   recommendation: "From your answers, the smartest move is to get the basics in place first. Use our free tools to map the problem, then a quick conversation to see what fits.",
   reason: "When the basics aren't in place yet, a service engagement adds overhead before you're ready for it. Get the system clear first, then bring us in.",
-  ctaLabel: "Talk to us",
+  ctaLabel: "Get in touch",
   ctaHref: "/contact",
   softCta: 'If we\'ve misread it, <a href="{contactUrl}">tell us</a> and we\'ll take another look.',
   softCtaPrompt: "I think you've misread my situation. Here's why:",
@@ -840,12 +840,13 @@ const VERDICT_C_PLAYBOOK = {
   const nav = $('.ff-nav');
   const HANDOFF_KEY = 'plainblack:first-fix:contact:v1';
   let contactHandoff = null;
+  let softMessage = '';
   let emailJob = null;
 
-  function saveContactHandoff(){
+  function saveContactHandoff(message){
     if(!contactHandoff) return;
     try {
-      sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ ...contactHandoff, createdAt: Date.now() }));
+      sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ ...contactHandoff, message: message || contactHandoff.message, createdAt: Date.now() }));
     } catch (err) {
       // Contact still opens if this browser blocks storage.
     }
@@ -912,10 +913,10 @@ const VERDICT_C_PLAYBOOK = {
         reason: "We work mostly with NZ and AU businesses, so take this as our general read rather than a tailored response. The shape of the fix is the same; the delivery options may not all apply.",
         ctaLabel: base.ctaLabel || VERDICT_B.ctaLabel,
         ctaHref: base.ctaHref || VERDICT_B.ctaHref,
+        contactInterest: base.contactInterest,
         softCta: 'Or start with our free tools at <a href="/tools">/tools</a>, they work from anywhere.',
         recLabel: "Our general read",
-        recSoft: true,
-        hideCall: true
+        recSoft: true
       };
     }
 
@@ -999,8 +1000,7 @@ const VERDICT_C_PLAYBOOK = {
         ctaLabel: "Ask for a 30-minute call",
         ctaHref: FF_CONFIG.callBookingHref,
         secondaryCtaLabel: fix.ctaLabel,
-        secondaryCtaHref: fix.ctaHref,
-        hideCall: true
+        secondaryCtaHref: fix.ctaHref
       };
     }
 
@@ -1072,8 +1072,7 @@ const VERDICT_C_PLAYBOOK = {
       lines.push('Your recommendation: ' + verdict.recommendation);
       lines.push('');
     }
-    lines.push(verdict.softCtaPrompt || "Here's what I want to talk about:");
-    lines.push('');
+    const messageEnding = (prompt) => lines.concat(prompt, '').join('\n');
 
     const params = new URLSearchParams();
     params.set('from', 'first-fix-' + (a.q1 || 'unknown'));
@@ -1081,8 +1080,10 @@ const VERDICT_C_PLAYBOOK = {
     params.set('handoff', 'first-fix');
     contactHandoff = {
       version: 1, from: params.get('from'),
-      name: a.name, email: a.email, message: lines.join('\n')
+      name: a.name, email: a.email, message: messageEnding("Here's what I want to talk about:")
     };
+    // The small link under the buttons can ask something more specific than the buttons do.
+    softMessage = messageEnding(verdict.softCtaPrompt || "Here's what I want to talk about:");
     saveContactHandoff();
     return '/contact?' + params.toString();
   }
@@ -1096,32 +1097,22 @@ const VERDICT_C_PLAYBOOK = {
     $('[data-result-reason]').textContent = verdict.reason || '';
 
     const contactUrl = buildContactUrl(verdict);
-    const ctaHref = verdict.ctaHref === '/contact' || !verdict.ctaHref ? contactUrl : verdict.ctaHref;
-    const cta = $('[data-result-cta]');
-    cta.textContent = verdict.ctaLabel || 'Next step';
-    cta.setAttribute('href', ctaHref);
-    cta.onclick = function(){
-      emit('first_fix_cta', { verdict: verdict.kind, href: ctaHref });
+    const setButton = function(sel, label, href, event){
+      const btn = $(sel);
+      btn.hidden = !label;
+      if(!label) return;
+      btn.textContent = label;
+      btn.setAttribute('href', href);
+      btn.onclick = function(){ emit(event, { verdict: verdict.kind, href: href }); };
     };
 
-    // Secondary CTA: explicit secondaryCta, else default to "Or book a call" unless hideCall.
-    const secondary = $('[data-result-secondary-cta]');
-    if(verdict.secondaryCtaLabel){
-      secondary.textContent = verdict.secondaryCtaLabel;
-      secondary.setAttribute('href', verdict.secondaryCtaHref);
-      secondary.hidden = false;
-      secondary.onclick = function(){
-        emit('first_fix_secondary_cta', { verdict: verdict.kind, href: verdict.secondaryCtaHref });
-      };
-    } else if(!verdict.hideCall){
-      secondary.textContent = 'Or ask for a 30-minute call';
-      secondary.setAttribute('href', FF_CONFIG.callBookingHref);
-      secondary.hidden = false;
-      secondary.onclick = function(){
-        emit('first_fix_call_cta', { verdict: verdict.kind });
-      };
+    // Every result's main button opens the contact form. The page or tool it suggests is the second button.
+    if(verdict.ctaHref === '/contact' || !verdict.ctaHref){
+      setButton('[data-result-cta]', verdict.ctaLabel || 'Get in touch', contactUrl, 'first_fix_cta');
+      setButton('[data-result-secondary-cta]', verdict.secondaryCtaLabel, verdict.secondaryCtaHref, 'first_fix_secondary_cta');
     } else {
-      secondary.hidden = true;
+      setButton('[data-result-cta]', 'Get in touch', contactUrl, 'first_fix_call_cta');
+      setButton('[data-result-secondary-cta]', verdict.ctaLabel, verdict.ctaHref, 'first_fix_cta');
     }
 
     // Soft CTA with optional contact-URL substitution.
@@ -1288,7 +1279,7 @@ const VERDICT_C_PLAYBOOK = {
     // Refresh the one-use handoff when returning here with the Back button.
     result.addEventListener('click', (event) => {
       const link = event.target.closest('a');
-      if(link && link.pathname === '/contact') saveContactHandoff();
+      if(link && link.pathname === '/contact') saveContactHandoff(link.closest('[data-result-soft]') ? softMessage : '');
     });
     // Allow Enter to advance on text inputs.
     $$('.ff-input, .ff-textarea').forEach(el => {
