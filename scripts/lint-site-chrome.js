@@ -105,6 +105,7 @@ const EXEMPTIONS = {
   'givesback.html': [
     'Ian tap-to-show phone button',
     'Jayden tap-to-show phone button',
+    'reveal-phone.js (without it Tap to show does nothing)',
     'Ian email link',
     'Jayden email link',
   ],
@@ -135,6 +136,7 @@ const REQUIRED = [
   { sig: 'class="footer-socials"',                                      label: 'footer socials wrapper class' },
   { sig: 'data-pb-reveal="ian"',                                        label: 'Ian tap-to-show phone button' },
   { sig: 'data-pb-reveal="jayden"',                                     label: 'Jayden tap-to-show phone button' },
+  { sig: 'src="/assets/reveal-phone.js"',                               label: 'reveal-phone.js (without it Tap to show does nothing)' },
   { sig: 'mailto:ian@plainblackcreative.com',                           label: 'Ian email link' },
   { sig: 'mailto:jayden@plainblackcreative.com',                        label: 'Jayden email link' },
   { sig: 'linkedin-icon.svg',                                           label: 'LinkedIn social icon' },
