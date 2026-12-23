@@ -237,6 +237,37 @@ body.scroll-lock{overflow:hidden}
 }
 .value-item p{font-size:var(--t-body,17px);color:rgba(255,255,255,0.55);line-height:var(--lh-body)}
 
+/* ─── JOURNEY: one client's work as a golden spiral. Each card holds the next; scrolling turns and zooms into it.
+   Without the script, or with reduced motion, the cards sit in a plain grid. ─── */
+.jr{background:#050505;color:var(--paper-base)}
+.jr__world{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1200px;margin:0 auto;padding:64px 24px}
+.jr__card{position:relative;background:#0c0f0e;border:1px solid rgba(245,243,239,.16);overflow:hidden;display:flex;flex-direction:column}
+.jr__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jr__card:has(img){aspect-ratio:1;justify-content:flex-end}
+.jr__card:has(img)::after{content:"";opacity:var(--shade,1);transition:opacity .3s;position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 42%,rgba(5,5,5,.8) 66%,rgba(5,5,5,.94) 100%)}
+.jr__txt{position:relative;z-index:2;padding:24px}
+.jr__date{margin:0;font-size:var(--t-small,15px);font-weight:600;color:var(--mint)}
+.jr__card h2,.jr__card h3{font-family:'Figtree',sans-serif;font-weight:700;color:inherit;line-height:1.15;margin:2px 0 8px;letter-spacing:0;text-transform:none}
+.jr__card h2{font-size:var(--t-h1,28px)}
+.jr__card h3{font-size:var(--t-h2,22px)}
+.jr__card p{font-size:var(--t-body,17px);line-height:1.4;margin:0;max-width:34em}
+.jr__card .jr__date{font-size:var(--t-small,15px)}
+.jr__card--plain .jr__txt{flex:1;display:flex;flex-direction:column;justify-content:center}
+.jr__card--end{background:var(--mint);color:#050505}
+.jr__card--end .btn{align-self:flex-start;margin-top:18px;background:#050505;color:var(--paper-base)}
+.jr__arc,.jr__more{display:none}
+.jr.is-live{height:560vh;position:relative;padding:0}
+.jr.is-live .jr__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.jr.is-live .jr__world{display:block;position:absolute;max-width:none;margin:0;padding:0}
+.jr.is-live .jr__lvl{display:block;position:absolute;left:0;top:0;transform-origin:0 0}
+.jr.is-live .jr__txt{padding:0 6% 7% 10%;transition:opacity .3s}
+.jr.is-live .jr__card--plain .jr__txt{justify-content:flex-end}
+.jr.is-live .jr__arc{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+/* the first card is a photo of people, so the line stays off their faces */
+.jr.is-live .jr__lvl:first-child .jr__arc{display:none}
+.jr__arc path{fill:none;stroke:var(--mint);stroke-width:1.5;opacity:.75;vector-effect:non-scaling-stroke}
+.jr.is-live.is-tall .jr__txt{padding:0 12% 6% 6%}
+
 @media(max-width:1024px){
 .story__inner{grid-template-columns:1fr}
 .team-grid{grid-template-columns:1fr 1fr}
@@ -388,6 +419,21 @@ padding:80px 0;
 <p>Our ethos is to help small businesses go head-to-head with large corporations by leading with passion, kindness, and generosity. We carefully select our clients based on the value they can add to the world.</p>
 </div>
 </div>
+</div>
+</div>
+</section>
+
+<!-- ─── JOURNEY ─── -->
+<section class="jr" aria-label="Our work with The Lakes Accountants">
+<div class="jr__pin">
+<div class="jr__world">
+<div class="jr__lvl"><div class="jr__card"><img src="/assets/work/taca/spiral/team.webp" alt="The Lakes Accountants team" loading="lazy" decoding="async"><div class="jr__txt"><h2>It started with a website</h2><p>What we&rsquo;ve made with The Lakes Accountants in Tauranga since May.</p></div></div></div>
+<div class="jr__lvl"><article class="jr__card"><img src="/assets/work/taca/spiral/site.webp" alt="The Lakes Accountants website home page" loading="lazy" decoding="async"><div class="jr__txt"><p class="jr__date">May 2026</p><h3>Website</h3><p>Fixed prices, a GST calculator and a tax deadline tracker, all on their own site.</p></div></article></div>
+<div class="jr__lvl"><article class="jr__card"><img src="/assets/work/taca/spiral/dash.webp" alt="The Lakes Accountants dashboard on a phone, with sample details" loading="lazy" decoding="async"><div class="jr__txt"><p class="jr__date">August 2026</p><h3>Dashboard</h3><p>Their website, messages and brand files in one private place.</p></div></article></div>
+<div class="jr__lvl"><article class="jr__card"><img src="/assets/work/taca/spiral/brand.webp" alt="The Lakes Accountants logo" loading="lazy" decoding="async"><div class="jr__txt"><p class="jr__date">November 2026</p><h3>New brand</h3><p>Town &amp; Country Accountants became The Lakes Accountants, with a logo and colours to match.</p></div></article></div>
+<div class="jr__lvl"><article class="jr__card"><img src="/assets/work/taca/spiral/card.webp" alt="The Lakes Accountants business card" loading="lazy" decoding="async"><div class="jr__txt"><p class="jr__date">November 2026</p><h3>Business cards</h3><p>Ready to print, with a 3D version to turn over on screen.</p></div></article></div>
+<div class="jr__lvl"><article class="jr__card"><img src="/assets/work/taca/spiral/dates.webp" alt="The 2027 tax dates page on The Lakes Accountants website" loading="lazy" decoding="async"><div class="jr__txt"><p class="jr__date">December 2026</p><h3>2027 tax calendar</h3><p>GST and tax dates their clients can save to their phones.</p></div></article></div>
+<div class="jr__lvl"><div class="jr__card jr__card--plain jr__card--end"><div class="jr__txt"><h3>Start with one thing</h3><p>Come back when you need the next. No lock-in.</p><a class="btn" href="/contact">Get in touch <span>&rarr;</span></a></div></div></div>
 </div>
 </div>
 </section>
@@ -720,6 +766,60 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
     if (e.data.type === 'pb-note-mode') { on = !!e.data.on; try { sessionStorage.setItem(KEY + '-mode', on ? 'note' : 'browse'); } catch (x) {} if (!on) unhover(); }
   });
   say({ type: 'pb-note-page', page: here(), title: document.title, on: on });
+})();
+</script>
+<script>
+/* Journey: the golden spiral. Card n+1 sits inside card n's rectangle, a quarter turn on and 1/1.618 the size, so turning
+   and zooming about the spiral's centre brings each card upright at full size in turn. */
+(()=>{
+const sec=document.querySelector('.jr');
+if(!sec||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const PHI=(1+Math.sqrt(5))/2,pin=sec.querySelector('.jr__pin'),world=sec.querySelector('.jr__world');
+const cards=[...sec.querySelectorAll('.jr__lvl')],N=cards.length,link=cards[N-1].querySelector('a');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const mul=(A,B)=>[A[0]*B[0]+A[2]*B[1],A[1]*B[0]+A[3]*B[1],A[0]*B[2]+A[2]*B[3],A[1]*B[2]+A[3]*B[3],A[0]*B[4]+A[2]*B[5]+A[4],A[1]*B[4]+A[3]*B[5]+A[5]];
+const lv=[...cards];
+/* empty squares after the last card, so the spiral carries on past it */
+for(let i=0;i<5;i++){const d=document.createElement('div');d.className='jr__lvl jr__more';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="jr__card"></div>';world.appendChild(d);lv.push(d)}
+lv.forEach(d=>d.firstElementChild.insertAdjacentHTML('beforeend','<svg class="jr__arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>'));
+let vw=0,vh=0,live=false;
+function build(){
+  /* a phone on its side is too short for the cards, so it gets the plain grid */
+  const on=innerHeight>=520;
+  if(on!==live){live=on;vw=0;sec.classList.toggle('is-live',on)}
+  if(!on){sec.classList.remove('is-tall');world.removeAttribute('style');link.removeAttribute('style');link.removeAttribute('tabindex');
+    lv.forEach(d=>{d.removeAttribute('style');d.firstElementChild.removeAttribute('style');const x=d.querySelector('.jr__txt');if(x)x.removeAttribute('style')});return}
+  const w=pin.clientWidth,h=pin.clientHeight;if(w===vw&&Math.abs(h-vh)<2)return;vw=w;vh=h;
+  const head=document.querySelector('.site-header'),top=head?head.offsetHeight:0,free=vh-top;
+  const tall=free>vw*1.05,W=tall?1:PHI,H=tall?PHI:1;
+  const U=tall?Math.min(vw-32,(free-32)/PHI):Math.min(vw*.9/PHI,free-48);
+  const M=tall?[0,1/PHI,-1/PHI,0,1,1]:[0,1/PHI,-1/PHI,0,PHI,0];
+  const x=tall?1/(PHI*PHI+1):PHI**3/(PHI*PHI+1),pole=tall?[x,1+x/PHI]:[x,x/PHI];
+  sec.classList.toggle('is-tall',tall);
+  Object.assign(world.style,{width:W*U+'px',height:H*U+'px',left:(vw-W*U)/2+'px',top:top+(free-H*U)/2+'px',transformOrigin:pole[0]*U+'px '+pole[1]*U+'px'});
+  let T=[1,0,0,1,0,0];
+  for(const d of lv){
+    d.style.transform=`matrix(${T.slice(0,4)},${T[4]*U},${T[5]*U})`;
+    const c=d.firstElementChild;c.style.width=c.style.height=U+'px';
+    c.querySelector('path').setAttribute('d',tall?'M0 0 A100 100 0 0 1 100 100':'M0 100 A100 100 0 0 1 100 0');
+    T=mul(T,M);
+  }
+}
+function paint(){
+  if(!live)return;
+  const span=sec.offsetHeight-innerHeight,p=span>0?clamp(-sec.getBoundingClientRect().top/span):0;
+  const L=N-1,raw=p*L,k=Math.min(L-1,Math.floor(raw)),t=p>=1?L:k+ease(clamp((raw-k-.2)/.6));
+  world.style.transform=`rotate(${(-90*t).toFixed(3)}deg) scale(${Math.pow(PHI,t).toFixed(5)})`;
+  lv.forEach((d,n)=>{
+    d.style.opacity=clamp(1+n-t);d.style.visibility=n>t-1?'visible':'hidden';
+    const txt=d.querySelector('.jr__txt');if(txt){const on=Math.abs(n-t)<.45?1:0;txt.style.opacity=on;d.style.setProperty('--shade',on)}
+  });
+  link.tabIndex=t>L-.45?0:-1;link.style.pointerEvents=t>L-.45?'auto':'none';
+}
+let raf=0;const kick=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()})};
+addEventListener('scroll',kick,{passive:true});
+addEventListener('resize',()=>{build();kick()});
+build();paint();
 })();
 </script>
 </body>
