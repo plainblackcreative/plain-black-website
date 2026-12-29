@@ -19,6 +19,7 @@ const tiles = (list, cls) => `<div class="tiles ${cls}">${list.map((p) => `<i st
 const site = (s) => `assets/work/${s}/site-desktop-800w.webp`;
 
 const PAGES = {
+  dashboard: { page: 'dashboard.html', title: 'Your dashboard', right: photo('assets/work/dashboard/hero.webp', '45% 40%') },
   work: { page: 'work.html', title: 'Websites, brands and tools we’ve built', right: tiles(['hex-hybrid-racing', 'blst', 'hammond-floorings', 'black-knives-catering', 'coastline-pools', 'mane'].map(site), 'sites') },
   contact: { page: 'contact.html', title: 'Let’s talk', right: art(`<path d="M60 80h210a26 26 0 0 1 26 26v96a26 26 0 0 1-26 26H150l-54 46v-46H60a26 26 0 0 1-26-26v-96a26 26 0 0 1 26-26z"/><path stroke="${G}" d="M330 168h8a26 26 0 0 1 26 26v84a26 26 0 0 1-26 26h-18v40l-48-40h-70a26 26 0 0 1-24-18"/><path d="M96 132h140M96 176h90"/>`) },
   blog: { page: 'blog.html', title: 'The PlainBlack blog', right: tiles(['the-laptop-nearly-went-out-the-window-1.png', 'what-tool-can-teach-you-about-marketing-1.jpg', 'google-ads-with-ai-do-you-need-to-hire-someone-1.png', 'paywalled-and-forgotten-1.webp', 'the-four-prompt-work-week-1.png', 'local-trust-1.jpg'].map((f) => `assets/blog/${f}`), 'sites') },
