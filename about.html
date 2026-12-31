@@ -162,6 +162,9 @@
 .ab-yin img{position:absolute;inset:0;width:100%;height:100%}
 .ab-yin img:first-child{animation:ab-west 1.3s cubic-bezier(.2,.8,.15,1)}
 .ab-yin img:last-child{animation:ab-east 1.3s cubic-bezier(.2,.8,.15,1)}
+/* both start black and white, then the colour fades in once the circle is on screen (script beside the pictures) */
+.ab-yin:not(.is-grey) img{transition:filter 2s ease-in-out}
+.ab-yin.is-grey img{filter:grayscale(1)}
 @keyframes ab-west{from{transform:translateX(-14%)}}
 @keyframes ab-east{from{transform:translateX(14%)}}
 @media (prefers-reduced-motion:reduce){.ab-yin img:first-child,.ab-yin img:last-child{animation:none}}
@@ -338,9 +341,23 @@ body.scroll-lock{overflow:hidden}
 <a class="btn ab-btn" href="/contact">Let’s talk about your business</a>
 </div>
 <div class="ab-yin">
-<img src="/assets/about/yin-jayden.webp" width="1200" height="1200" alt="Jayden Brown, smiling, in black and white" fetchpriority="high">
-<img src="/assets/about/yang-ian.webp" width="1200" height="1200" alt="Ian Clarquinn in a multicoloured propeller cap, in full colour" fetchpriority="high">
+<img src="/assets/about/yin-jayden-colour.webp" width="1200" height="1200" alt="Jayden Brown, smiling" fetchpriority="high">
+<img src="/assets/about/yang-ian.webp" width="1200" height="1200" alt="Ian Clarquinn in a multicoloured propeller cap" fetchpriority="high">
 </div>
+<script>
+(()=>{
+const c=document.querySelector('.ab-yin');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+c.classList.add('is-grey');
+const io=new IntersectionObserver(es=>{
+  if(!es.some(e=>e.isIntersecting))return;
+  io.disconnect();
+  /* wait for both pictures, then for the halves to finish sliding together */
+  Promise.all([...c.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>setTimeout(()=>c.classList.remove('is-grey'),1500));
+},{threshold:.6});
+io.observe(c);
+})();
+</script>
 </div>
 </section>
 
