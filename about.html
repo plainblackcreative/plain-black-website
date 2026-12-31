@@ -131,40 +131,101 @@
   gtag('config', 'G-GP1WQCC0DY');
 </script>
 <style>
-/* Page-specific: about */
-.page-hero{padding:80px 0 48px;background:var(--paper)}
-.page-hero h1{font-size:var(--t-display,34px);margin-bottom:12px}
-.page-hero h1 .serif{font-size:var(--t-display,34px);color:var(--ink-mid);line-height:var(--lh-tight);margin-top:0.15em;display:inline}
+/* Page-specific: about. White, black and green sections, 1 Jan 2027. No hero class, so the shared header stays solid
+   over the white top of the page. */
+.site-header{background:rgba(14,26,20,.92)}
+.ab{padding:0;overflow:hidden;background:#fff;color:#000;text-wrap:pretty}
+.ab--black{background:#000;color:#fff}
+.ab--green{background:var(--mint);color:#000}
+.ab-wrap{max-width:1200px;margin:0 auto;padding:clamp(72px,8vw,120px) 24px}
+.ab p{font-size:var(--t-body,17px);line-height:1.6;margin:0}
+.ab h1,.ab h2,.ab h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.ab h1,.ab .ab-big{font-size:var(--t-display,34px);line-height:1.08}
+.ab h2,.ab h3{font-size:var(--t-h1,28px);line-height:1.12}
+.ab .ab-lead{font-size:var(--t-h3,20px);line-height:1.45}
+.ab .ab-strong{font-weight:700;font-size:var(--t-h3,20px);line-height:1.35}
+.ab-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ab-split{display:flex;flex-wrap:wrap;gap:32px clamp(40px,6vw,96px)}
+.ab-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px clamp(40px,6vw,96px)}
+.ab-pair>*{max-width:580px}
+.btn.ab-btn{align-self:flex-start;min-height:52px;margin-top:8px;background:#000;color:#fff;font-size:var(--t-body,17px)}
+.btn.ab-btn:hover{background:var(--mint);color:#000}
+.ab--green .btn.ab-btn:hover{background:#fff}
+.ab a:focus-visible,.ab button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.ab .btn.ab-btn:focus-visible{outline-color:#000}
 
-.prose{max-width:680px}
-.prose p,.person__body>p{font-size:var(--t-body,17px);line-height:var(--lh-body);color:var(--paper-mid);margin:0 0 16px}
-.prose p:last-child{margin-bottom:0}
-.story,.team,.together,.values{color:var(--paper-base)}
-.team .section-title,.together .section-title,.values .section-title{text-transform:none;letter-spacing:0;font-size:var(--t-h1,28px);line-height:1.15;color:var(--paper-base);margin-bottom:20px;max-width:22em}
-/* one person per row: photo and words split 1 to 1.618 */
-.person{display:grid;grid-template-columns:1fr 1.618fr;gap:56px;align-items:start;margin-top:72px}
-.person--flip{grid-template-columns:1.618fr 1fr}
-.person--flip .person__img{order:2}
-.person__img{position:sticky;top:96px}
-.person__img img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center top;border-radius:var(--radius)}
-.person__body{max-width:680px}
-.person__body h3{font-family:'Figtree',sans-serif;font-weight:700;font-size:var(--t-h2,22px);color:var(--paper-base);margin:0 0 4px}
-.person__body .person__tag{font-weight:600;color:var(--mint);margin:0}
-.person__body .person__role{font-size:var(--t-small,15px);margin:0 0 20px}
-.person__body strong{color:var(--paper-base)}
-.person__social{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:4px 0 0 -8px;opacity:.8;transition:opacity .2s;background:none;border:0;padding:0;cursor:pointer}
-.person__social:hover{opacity:1}
-.person__social img{width:28px;height:28px;display:block}
+/* hero: Jayden and Ian as yin and yang */
+.ab-hero .ab-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px clamp(40px,5vw,80px);padding-top:clamp(40px,4vw,64px)}
+.ab-hero__words{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.ab-hero__words p{max-width:460px}
+.ab-yin{position:relative;flex:1.3 1 340px;min-width:0;max-width:640px;margin:0 auto;aspect-ratio:1}
+.ab-yin img{position:absolute;inset:0;width:100%;height:100%}
+.ab-yin img:first-child{animation:ab-west 1.3s cubic-bezier(.2,.8,.15,1)}
+.ab-yin img:last-child{animation:ab-east 1.3s cubic-bezier(.2,.8,.15,1)}
+@keyframes ab-west{from{transform:translateX(-14%)}}
+@keyframes ab-east{from{transform:translateX(14%)}}
+@media (prefers-reduced-motion:reduce){.ab-yin img:first-child,.ab-yin img:last-child{animation:none}}
 
-.offices{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:80px}
-.office{border-top:1px solid rgba(245,243,239,0.14);padding-top:22px}
-.office h3{font-family:'Figtree',sans-serif;font-weight:700;font-size:var(--t-h3,20px);text-transform:uppercase;letter-spacing:0.04em;color:var(--paper-base);margin:0}
-.office .office__clock{font-family:var(--font-heading,'Playfair Display',serif);font-weight:700;font-size:var(--t-h2,22px);color:var(--mint);margin:8px 0 6px;line-height:1.2}
-.office p{font-size:var(--t-body,17px);color:var(--paper-mid);margin:0}
-.office a{color:var(--paper-mid)}
-.office a:hover{color:var(--mint)}
-.team__media{margin-top:36px;font-size:var(--t-body,17px)}
-.team__media a{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.ab-story .ab-wrap{padding-top:0;display:flex;flex-direction:column;gap:clamp(40px,4.5vw,64px)}
+.ab .ab-story__open{max-width:1040px;font-family:var(--font-display);font-weight:700;font-size:var(--t-h1,28px);line-height:1.24;letter-spacing:-.01em}
+.ab-story .ab-pair{gap:24px clamp(40px,6vw,96px)}
+
+.ab-duo .ab-split{align-items:flex-end}
+.ab-duo h2{flex:1.618 1 440px;min-width:0}
+.ab-duo .ab-stack{flex:1 1 320px}
+
+/* one person per band: photo and words split 1 to 1.618 */
+.ab-person{display:flex;flex-wrap:wrap}
+.ab-person--flip{flex-direction:row-reverse}
+.ab-person__img{position:relative;flex:38.2 1 340px;min-height:420px}
+.ab-person__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.ab-person--flip .ab-person__img img{object-position:44% 0}
+.ab-person__words{flex:61.8 1 540px;min-width:0;padding:clamp(40px,6vw,96px) clamp(24px,6vw,96px) clamp(72px,8vw,120px)}
+.ab-person__words .ab-stack{max-width:640px}
+.ab-person--flip .ab-stack{margin-left:auto}
+.ab-who{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
+.ab .ab-who p:last-child{font-size:var(--t-small,15px)}
+.ab--black .ab-who p:first-child{color:var(--mint)}
+.ab--black .ab-who p:last-child{color:#c4c4c4}
+.ab .ab-quote{margin:16px 0;font-family:var(--font-display);font-style:italic;font-weight:700;font-size:var(--t-h1,28px);line-height:1.2;text-wrap:balance}
+.ab-nowrap{white-space:nowrap}
+.ab-social{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;width:44px;height:44px;margin:4px 0 0 -8px;padding:0;background:none;border:0;cursor:pointer}
+.ab-social img{width:28px;height:28px}
+.ab:not(.ab--black) .ab-social img{filter:brightness(0)}
+/* stacked: the photo keeps the whole face, the words line up with the rest of the page */
+@media(max-width:1100px){
+.ab-person__img{flex:1 1 100%;min-height:min(420px,100vw);max-height:640px;aspect-ratio:5/4}
+.ab-person__img img,.ab-person--flip .ab-person__img img{object-position:50% 25%}
+.ab-person__words{flex:1 1 100%;padding-left:24px;padding-right:24px}
+.ab-person--flip .ab-stack{margin-left:0}
+}
+
+/* Leonardo, with the golden spiral ending at his eye */
+.ab-leo .ab-wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:48px clamp(40px,6vw,96px);padding-bottom:0}
+.ab-leo__img{position:relative;flex:1 1 340px;min-width:0;max-width:560px;aspect-ratio:720/762}
+.ab-leo__img img{position:absolute;inset:0;width:100%;height:100%}
+.ab-leo__img svg{position:absolute;left:-31.6%;top:14.2%;width:110%;height:auto;overflow:visible;transform:scaleY(-1)}
+.ab-leo .ab-stack{flex:1.3 1 400px;max-width:640px;padding-bottom:clamp(72px,7vw,104px)}
+
+.ab-both .ab-wrap{display:flex;flex-direction:column;gap:clamp(56px,6vw,96px)}
+.ab-both h2{flex:1 1 320px;min-width:0}
+.ab-both .ab-split .ab-stack{flex:1.618 1 440px}
+.ab-both .ab-split p{max-width:660px}
+.ab-both .ab-big{font-family:var(--font-display);font-weight:700;line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+.ab-both__end{gap:28px}
+.ab-both__end .ab-strong{color:var(--mint)}
+
+.ab-succeed .ab-wrap{display:flex;flex-direction:column;gap:40px}
+
+.ab-talk h2{flex:1 1 320px;min-width:0;font-size:var(--t-display,34px);line-height:1.06}
+.ab-talk .ab-split .ab-stack{flex:1.3 1 400px}
+.ab-talk .ab-stack p{max-width:620px}
+.ab-offices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px clamp(40px,6vw,96px);margin-top:clamp(64px,7vw,104px)}
+.ab .ab-offices h3{font-family:var(--font-body);font-size:var(--t-h3,20px);letter-spacing:0;line-height:1.3}
+.ab .ab-offices .ab-clock{font-family:var(--font-display);font-weight:700;font-size:var(--t-h2,22px);line-height:1.2;margin:6px 0}
+.ab-offices a,.ab-media a{color:#000;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:9px 0}
+.ab-offices a:hover,.ab-media a:hover{color:#fff}
+.ab .ab-media{margin-top:24px}
 
 /* ─── SCROLL LIGHTBOX (Leo's medieval LinkedIn) ─── */
 .scroll-lightbox{
@@ -199,7 +260,7 @@ body.scroll-lock{overflow:hidden}
 
 /* ─── JOURNEY: one client's work as a golden spiral. Each card holds the next; scrolling turns and zooms into it.
    Without the script, or with reduced motion, the cards sit in a plain grid. ─── */
-.jr{background:#050505;color:var(--paper-base)}
+.jr{background:#000;color:var(--paper-base)}
 .jr__world{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1200px;margin:0 auto;padding:64px 24px}
 .jr__card{position:relative;background:#0c0f0e;border:1px solid rgba(245,243,239,.16);overflow:hidden;display:flex;flex-direction:column}
 .jr__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -228,70 +289,6 @@ body.scroll-lock{overflow:hidden}
 .jr__arc path{fill:none;stroke:var(--mint);stroke-width:1.5;opacity:.75;vector-effect:non-scaling-stroke}
 .jr.is-live.is-tall .jr__txt{padding:0 12% 6% 6%}
 
-@media(max-width:1024px){
-.person,.person--flip{gap:36px}
-}
-@media(max-width:768px){
-.page-hero h1{font-size:var(--t-display,34px)}
-.page-hero h1 .serif{font-size:var(--t-display,34px)}
-.person,.person--flip{grid-template-columns:1fr;gap:24px;margin-top:56px}
-.person--flip .person__img{order:0}
-.person__img{position:static}
-.offices{grid-template-columns:1fr;gap:28px}
-}
-
-/* ─── DARK CINEMATIC ─── */
-.page-hero{
-position:relative;overflow:hidden;
-padding:120px 0 80px;
-background:
-  linear-gradient(90deg, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.6) 50%, rgba(5,5,5,0.2) 100%),
-  url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-founder-desk-hero-1600x900.webp') center/cover no-repeat,
-  var(--ink-deep);
-color:var(--paper-base);
-}
-.page-hero h1{color:var(--paper-base)}
-.page-hero h1 .serif{color:var(--mint)}
-.page-hero .section-eyebrow{color:var(--mint)}
-.page-hero .section-subtitle{color:var(--paper-mid)}
-
-.story{
-background:
-  linear-gradient(90deg, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.78) 50%, rgba(5,5,5,0.55) 100%),
-  url('/assets/plainblack_asset_pack/website/section-1920x1080/pb-section-background-section-1920x1080.webp') right center/cover no-repeat,
-  var(--ink-deep);
-color:var(--paper-base);
-}
-
-.team{
-background:
-  linear-gradient(90deg, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.78) 50%, rgba(5,5,5,0.55) 100%),
-  url('/assets/plainblack_asset_pack/website/section-1920x1080/pb-mess-to-control-section-1920x1080.webp') right center/cover no-repeat,
-  var(--ink-deep);
-color:var(--paper-base);
-}
-.team .section-eyebrow{color:var(--mint)}
-.together{background:var(--ink-deep)}
-
-.values{
-background:
-  linear-gradient(90deg, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.78) 50%, rgba(5,5,5,0.55) 100%),
-  url('/assets/plainblack_asset_pack/website/section-1920x1080/pb-underdog-toolkit-section-1920x1080.webp') right center/cover no-repeat,
-  var(--ink-deep);
-}
-
-.cta-banner{
-background:
-  linear-gradient(180deg, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.82) 100%),
-  url('/assets/plainblack_asset_pack/website/section-1920x1080/pb-founder-desk-section-1920x1080.webp') center/cover no-repeat,
-  var(--ink-deep);
-color:var(--paper-base);
-padding:80px 0;
-}
-.cta-banner h2{color:var(--paper-base)}
-.cta-banner p{color:var(--paper-mid)}
-.cta-banner .btn{background:var(--mint);color:var(--ink-deep)}
-.cta-banner .btn:hover{background:var(--paper-base);color:var(--ink-deep)}
 </style>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"64eabe41287e4eb2aaa70c82e21597c3"}'></script>
@@ -333,112 +330,129 @@ padding:80px 0;
 </nav>
 
 <!-- ─── PAGE HERO ─── -->
-<section class="page-hero">
-<div class="container">
-<div class="section-eyebrow" data-cms-editable="about-hero-eyebrow" data-cms="about.eyebrow" data-cms-label="Small heading above the headline">About PlainBlack</div>
+<section class="ab ab-hero">
+<div class="ab-wrap">
+<div class="ab-hero__words">
 <h1 data-cms-editable="about-hero-headline" data-cms="about.headline" data-cms-label="Headline at the top">Good businesses deserve to be better known.</h1>
-<p class="section-subtitle" style="margin-bottom:0" data-cms-editable="about-hero-sub" data-cms="about.intro" data-cms-label="Paragraph at the top">We're two blokes on opposite sides of the Tasman who get genuinely excited about what other people's businesses could become.</p>
+<p class="ab-lead" data-cms-editable="about-hero-sub" data-cms="about.intro" data-cms-label="Paragraph at the top">We’re two blokes on opposite sides of the Tasman who get genuinely excited about what other people’s businesses could become.</p>
+<a class="btn ab-btn" href="/contact">Let’s talk about your business</a>
+</div>
+<div class="ab-yin">
+<img src="/assets/about/yin-jayden.webp" width="1200" height="1200" alt="Jayden Brown, smiling, in black and white" fetchpriority="high">
+<img src="/assets/about/yang-ian.webp" width="1200" height="1200" alt="Ian Clarquinn in a multicoloured propeller cap, in full colour" fetchpriority="high">
+</div>
 </div>
 </section>
 
 <!-- ─── STORY ─── -->
-<section class="story">
-<div class="container">
-<div class="prose">
-<p>You probably started your business because you were passionate about something. Somewhere along the way, you also became responsible for marketing, websites, technology, sales and approximately seventeen other jobs you never applied for.</p>
-<p>That's where we come in.</p>
-<p>We help good businesses get found, understood and chosen by the people who should be buying from them. And when we spot an opportunity to make your business work better, we've usually got the skills to build something that does exactly that.</p>
+<section class="ab ab-story" aria-label="Why we started">
+<div class="ab-wrap">
+<p class="ab-story__open">You probably started your business because you were passionate about something. Somewhere along the way, you also became responsible for marketing, websites, technology, sales and approximately seventeen other jobs you never applied for.</p>
+<div class="ab-pair">
+<div class="ab-stack">
+<p class="ab-strong">That’s where we come in.</p>
+<p>We help good businesses get found, understood and chosen by the people who should be buying from them. And when we spot an opportunity to make your business work better, we’ve usually got the skills to build something that does exactly that.</p>
+</div>
+<div class="ab-stack">
 <p>PlainBlack started in 2017 because we believed small businesses deserved access to the same quality of thinking, creativity and technology as the big guys, without needing their marketing budgets.</p>
-<p>We still believe that.</p>
+<p class="ab-strong">We still believe that.</p>
+</div>
 </div>
 </div>
 </section>
 
 <!-- ─── TEAM ─── -->
-<section class="team">
-<div class="container">
-<div class="section-eyebrow" data-cms-editable="about-team-eyebrow">The Team</div>
-<h2 class="section-title" data-cms-editable="about-team-title">Yin and yang. Plus one honorary medieval mathematician.</h2>
-<div class="prose">
+<section class="ab ab--black ab-duo">
+<div class="ab-wrap ab-split">
+<h2 class="ab-big" data-cms-editable="about-team-title">Yin and yang. Plus one honorary medieval mathematician.</h2>
+<div class="ab-stack">
 <p>One of us is fascinated by how things work. The other is fascinated by how people work.</p>
 <p>Get us talking about your business and things become interesting rather quickly.</p>
 </div>
-<article class="person">
-<div class="person__img"><img src="/assets/profile-pics/jayden-brown.webp" alt="Jayden Brown, co-founder of PlainBlack in New Zealand" loading="lazy" decoding="async"></div>
-<div class="person__body">
-<h3>Jayden Brown</h3>
-<p class="person__tag">The introvert. The inventor.</p>
-<p class="person__role">Co-founder, Papamoa, New Zealand</p>
-<p>Jayden is the kind of bloke you should be careful mentioning an idea to. There's a reasonable chance he'll work out how to make it happen.</p>
-<p>A dreamer and a builder by his own description, Jay has several neurodiversities, endless curiosity and a particular interest in making things work better than they currently do.</p>
-<p>Before spending much of his time building websites, software and AI tools, Jay co-founded The Cave, growing a single virtual reality and sim racing studio into a multi-location franchise business across New Zealand. He understands what it takes to turn an interesting idea into an actual business, with actual customers and all the wonderfully inconvenient realities that come with both.</p>
-<p>Today, he builds the websites, dashboards, software and systems behind much of what we do at PlainBlack. He's even built software that helps him build software.</p>
-<p>Apparently, there weren't enough hours in the day.</p>
-<p>What makes Jay particularly useful to a business owner is his ability to see possibilities beyond the original brief. A conversation about your website might uncover a way to save your staff hours of administration every week. An annoying business problem might become a piece of software you never knew you could afford to have built.</p>
-<p>Underneath all that technical curiosity is a bloke who genuinely believes the world would be a better place if everyone practised a little more habitual kindness.</p>
-<p>Helping people is a fairly natural consequence of how Jay sees the world.</p>
-<a href="https://www.linkedin.com/in/jkbrownnz" target="_blank" rel="noopener" class="person__social" aria-label="Jayden Brown on LinkedIn"><img src="/assets/icons/linkedin-icon.svg" alt="" loading="lazy"></a>
-</div>
-</article>
-<article class="person person--flip">
-<div class="person__img"><img src="/assets/profile-pics/ian-clarquinn.webp" alt="Ian Clarquinn, co-founder of PlainBlack in Australia" loading="lazy" decoding="async"></div>
-<div class="person__body">
-<h3>Ian Clarquinn</h3>
-<p class="person__tag">The extrovert. The professional idea-haver.</p>
-<p class="person__role">Co-founder, Devonport, Tasmania</p>
-<p>Ian is fascinated by people. Why we buy things, why we trust certain people, why we remember some stories and completely forget others.</p>
-<p>With more than 20 years of experience in sales, marketing and communication, Ian has spent much of his working life figuring out how to get people excited about things that deserve their attention.</p>
-<p>He also became a teacher in his late thirties, which led to an interesting observation: the best teachers are remarkably good salespeople. They understand how to get people interested in something, help them make sense of it and give them a reason to care.</p>
-<p>When Ian discovered that this wasn't being taught to trainee teachers, he remembered his grandmother's favourite instruction:</p>
-<p><strong>&ldquo;Well, don't just stand there, fix it.&rdquo;</strong></p>
-<p>So he wrote a book.</p>
-<p>That same instinct drives his work at PlainBlack. Ian helps business owners articulate the value of what they do, understand why people buy from them and develop brands, campaigns and ideas that give those people a reason to pay attention.</p>
-<p>He's particularly fond of working with business owners who are brilliant at what they do but hopeless at telling the rest of the world about it.</p>
-<p>An early adopter of just about anything involving the internet, Ian was enthusiastic about social media long before emojis were a glint in the semicolon's eye. He remains disproportionately excited by new ideas and disproportionately offended by Comic Sans.</p>
-<p>His dad jokes are unfortunately included in every package.</p>
-<a href="https://www.linkedin.com/in/ianclarquinn" target="_blank" rel="noopener" class="person__social" aria-label="Ian Clarquinn on LinkedIn"><img src="/assets/icons/linkedin-icon.svg" alt="" loading="lazy"></a>
-</div>
-</article>
-<article class="person">
-<div class="person__img"><img src="/assets/profile-pics/leo.webp" alt="Leonardo Fibonacci, honorary team member" loading="lazy" decoding="async"></div>
-<div class="person__body">
-<h3>Leonardo Fibonacci</h3>
-<p class="person__tag">The quiet one.</p>
-<p class="person__role">Honorary team member, Medieval Italy</p>
-<p>Leonardo is considerably older than the other two members of PlainBlack and has been unavailable for meetings since the thirteenth century.</p>
-<p>His work with numbers reminds us that creativity and mathematics are rather good friends. There's enormous value in understanding the structure, proportions and patterns behind the things we create.</p>
-<p>Good design deserves good thinking.</p>
-<p>Leonardo also contributes significantly less to our meeting times than Ian, which Jay appreciates.</p>
-<button type="button" class="person__social" data-scroll-open aria-label="View Leonardo Fibonacci's medieval LinkedIn profile"><img src="/assets/icons/linkedin-icon.svg" alt="" loading="lazy"></button>
-</div>
-</article>
-
-<div class="offices">
-<div class="office">
-<h3>Papamoa, New Zealand</h3>
-<p class="office__clock" data-clock-wrap hidden><span class="office-clock" data-tz="Pacific/Auckland"></span></p>
-<p>Jayden · <a href="mailto:jayden@plainblackcreative.com">jayden@plainblackcreative.com</a></p>
-</div>
-<div class="office">
-<h3>Devonport, Tasmania</h3>
-<p class="office__clock" data-clock-wrap hidden><span class="office-clock" data-tz="Australia/Hobart"></span></p>
-<p>Ian · <a href="mailto:ian@plainblackcreative.com">ian@plainblackcreative.com</a></p>
-</div>
-</div>
-<p class="team__media"><a href="/media">Media enquiries, photos and logos</a></p>
 </div>
 </section>
 
+<article class="ab ab--black ab-person">
+<div class="ab-person__img"><img src="/assets/about/jayden-brown.webp" width="1254" height="1254" alt="Jayden Brown, co-founder of PlainBlack in New Zealand" loading="lazy" decoding="async"></div>
+<div class="ab-person__words">
+<div class="ab-stack">
+<h3>Jayden Brown</h3>
+<div class="ab-who">
+<p class="ab-strong">The introvert. The inventor.</p>
+<p>Co-founder, Papamoa, New Zealand</p>
+</div>
+<p class="ab-lead">Jayden is the kind of bloke you should be careful mentioning an idea to. There’s a reasonable chance he’ll work out how to make it happen.</p>
+<p>A dreamer and a builder by his own description, Jay is neurodivergent, endlessly curious and particularly interested in making things work better than they currently do.</p>
+<p>Before spending much of his time building websites, software and AI tools, Jay co-founded The Cave, growing a single virtual reality and sim racing studio into a multi-location franchise business across New Zealand. He understands what it takes to turn an interesting idea into an actual business, with actual customers and all the wonderfully inconvenient realities that come with both.</p>
+<p>Today, he builds the websites, dashboards, software and systems behind much of what we do at PlainBlack. He’s even built software that helps him build software.</p>
+<p>Apparently, there weren’t enough hours in the day.</p>
+<p>What makes Jay particularly useful to a business owner is his ability to see possibilities beyond the original brief. A conversation about your website might uncover a way to save your staff hours of administration every week. An annoying business problem might become a piece of software you never knew you could afford to have built.</p>
+<p>Underneath all that technical curiosity is a bloke who genuinely believes the world would be a better place if everyone practised a little more habitual kindness.</p>
+<p>Helping people is a fairly natural consequence of how Jay sees the world.</p>
+<a href="https://www.linkedin.com/in/jkbrownnz" target="_blank" rel="noopener" class="ab-social" aria-label="Jayden Brown on LinkedIn"><img src="/assets/icons/linkedin-icon.svg" alt="" loading="lazy"></a>
+</div>
+</div>
+</article>
+
+<article class="ab ab-person ab-person--flip">
+<div class="ab-person__img"><img src="/assets/about/ian-clarquinn.webp" width="794" height="794" alt="Ian Clarquinn, co-founder of PlainBlack in Australia" loading="lazy" decoding="async"></div>
+<div class="ab-person__words">
+<div class="ab-stack">
+<h3>Ian Clarquinn</h3>
+<div class="ab-who">
+<p class="ab-strong">The extrovert. The professional <span class="ab-nowrap">idea-haver.</span></p>
+<p>Co-founder, Devonport, Tasmania</p>
+</div>
+<p class="ab-lead">Ian is fascinated by people. Why we buy things, why we trust certain people, why we remember some stories and completely forget others.</p>
+<p>With more than 20 years of experience in sales, marketing and communication, Ian has spent much of his working life figuring out how to get people excited about things that deserve their attention.</p>
+<p>He also became a teacher in his late thirties, which led to an interesting observation: the best teachers are remarkably good salespeople. They understand how to get people interested in something, help them make sense of it and give them a reason to care.</p>
+<p>When Ian discovered that this wasn’t being taught to trainee teachers, he remembered his grandmother’s favourite instruction:</p>
+<p class="ab-quote">“Well, don’t just stand there, fix it.”</p>
+<p>So he wrote a book.</p>
+<p>That same instinct drives his work at PlainBlack. Ian helps business owners articulate the value of what they do, understand why people buy from them and develop brands, campaigns and ideas that give those people a reason to pay attention.</p>
+<p>He’s particularly fond of working with business owners who are brilliant at what they do but hopeless at telling the rest of the world about it.</p>
+<p>An early adopter of just about anything involving the internet, Ian was enthusiastic about social media long before emojis were a glint in the semicolon’s eye. He remains disproportionately excited by new ideas and disproportionately offended by Comic Sans.</p>
+<p>His dad jokes are unfortunately included in every package.</p>
+<a href="https://www.linkedin.com/in/ianclarquinn" target="_blank" rel="noopener" class="ab-social" aria-label="Ian Clarquinn on LinkedIn"><img src="/assets/icons/linkedin-icon.svg" alt="" loading="lazy"></a>
+</div>
+</div>
+</article>
+
+<article class="ab ab--green ab-leo">
+<div class="ab-wrap">
+<div class="ab-leo__img">
+<img src="/assets/about/leonardo-fibonacci.webp" width="720" height="762" alt="Engraved portrait of Leonardo Fibonacci in a draped cap" loading="lazy" decoding="async">
+<svg aria-hidden="true" viewBox="0 0 1618 1000"><path d="M0 1000 A1000 1000 0 0 1 1000 0 A618 618 0 0 1 1618 618 A382 382 0 0 1 1236 1000 A236 236 0 0 1 1000 764 A146 146 0 0 1 1146 618 A90 90 0 0 1 1236 708 A56 56 0 0 1 1180 764 A34 34 0 0 1 1146 730" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+</div>
+<div class="ab-stack">
+<h3>Leonardo Fibonacci</h3>
+<div class="ab-who">
+<p class="ab-strong">The quiet one.</p>
+<p>Honorary team member, Medieval Italy</p>
+</div>
+<p class="ab-lead">Leonardo is considerably older than the other two members of PlainBlack and has been unavailable for meetings since the thirteenth century.</p>
+<p>His work with numbers reminds us that creativity and mathematics are rather good friends. There’s enormous value in understanding the structure, proportions and patterns behind the things we create.</p>
+<p>Good design deserves good thinking.</p>
+<p>Leonardo also contributes significantly less to our meeting times than Ian, which Jay appreciates.</p>
+<button type="button" class="ab-social" data-scroll-open aria-label="View Leonardo Fibonacci's medieval LinkedIn profile"><img src="/assets/icons/linkedin-icon.svg" alt="" loading="lazy"></button>
+</div>
+</div>
+</article>
+
 <!-- ─── TOGETHER ─── -->
-<section class="together">
-<div class="container">
-<h2 class="section-title">What happens when you put the two of us together?</h2>
-<div class="prose">
-<p>You get people who understand both the commercial and the human side of your business, with the technical ability to do something about it.</p>
-<p>We can help you work out why people aren't finding your business, why your website isn't generating the right enquiries, how to communicate the value of what you do, or how technology could make your working life considerably easier.</p>
-<p>Sometimes that means building a brand from scratch. Sometimes it's fixing a website, developing a marketing campaign or building a piece of software specifically for your business.</p>
-<p>Sometimes it's telling you that the thing you were about to spend thousands of dollars on probably isn't what you need.</p>
-<p>We'd rather have that conversation before you spend the money.</p>
+<section class="ab ab--black ab-both">
+<div class="ab-wrap">
+<div class="ab-split">
+<h2>What happens when you put the two of us together?</h2>
+<div class="ab-stack">
+<p class="ab-lead">You get people who understand both the commercial and the human side of your business, with the technical ability to do something about it.</p>
+<p>We can help you work out why people aren’t finding your business, why your website isn’t generating the right enquiries, how to communicate the value of what you do, or how technology could make your working life considerably easier.</p>
+<p>Sometimes that means building a brand from scratch. Sometimes it’s fixing a website, developing a marketing campaign or building a piece of software specifically for your business.</p>
+</div>
+</div>
+<div class="ab-stack ab-both__end">
+<p class="ab-big">Sometimes it’s telling you that the thing you were about to spend thousands of dollars on probably isn’t what you need.</p>
+<p class="ab-strong">We’d rather have that conversation before you spend the money.</p>
 </div>
 </div>
 </section>
@@ -459,27 +473,48 @@ padding:80px 0;
 </section>
 
 <!-- ─── SUCCEED ─── -->
-<section class="values">
-<div class="container">
-<h2 class="section-title">We'd quite like to see you succeed.</h2>
-<div class="prose">
-<p>We get a ridiculous amount of satisfaction from watching people do well with something they've put their heart into.</p>
-<p>There's something particularly rewarding about seeing a small business owner grow into the business they once imagined. Watching them hire another staff member, reach a new market, get their evenings back or finally start attracting the sort of customers they've always wanted.</p>
-<p>That's the work we enjoy.</p>
-<p>We want you to understand what we're doing with your business and why we're doing it. We want you to own what we build for you, and we want you to keep working with us because we're useful, not because there's a contract saying you have to.</p>
+<section class="ab ab-succeed">
+<div class="ab-wrap">
+<h2>We’d quite like to see you succeed.</h2>
+<div class="ab-pair">
+<div class="ab-stack">
+<p>We get a ridiculous amount of satisfaction from watching people do well with something they’ve put their heart into.</p>
+<p>There’s something particularly rewarding about seeing a small business owner grow into the business they once imagined. Watching them hire another staff member, reach a new market, get their evenings back or finally start attracting the sort of customers they’ve always wanted.</p>
+<p>That’s the work we enjoy.</p>
+</div>
+<div class="ab-stack">
+<p>We want you to understand what we’re doing with your business and why we’re doing it. We want you to own what we build for you, and we want you to keep working with us because we’re useful, not because there’s a contract saying you have to.</p>
 <p>The better your business does, the more interesting things we get to do together.</p>
+</div>
 </div>
 </div>
 </section>
 
-<!-- ─── CTA BANNER ─── -->
-<section class="cta-banner">
-<div class="container">
+<!-- ─── TALK TO US ─── -->
+<section class="ab ab--green ab-talk">
+<div class="ab-wrap">
+<div class="ab-split">
 <h2>Tell us about your business.</h2>
-<p>What you've built. What you're proud of. What's frustrating you. What you'd love to do if you had the time, the money or someone who could help you work out how.</p>
-<p>You don't need a marketing brief, a technical specification or even a particularly coherent plan.</p>
+<div class="ab-stack">
+<p class="ab-lead">What you’ve built. What you’re proud of. What’s frustrating you. What you’d love to do if you had the time, the money or someone who could help you work out how.</p>
+<p>You don’t need a marketing brief, a technical specification or even a particularly coherent plan.</p>
 <p>A conversation will do.</p>
-<a href="/contact" class="btn">Let's talk about your business <span>&rarr;</span></a>
+<a href="/contact" class="btn ab-btn">Let’s talk about your business</a>
+</div>
+</div>
+<div class="ab-offices">
+<div>
+<h3>Papamoa, New Zealand</h3>
+<p class="ab-clock" data-clock-wrap hidden><span class="office-clock" data-tz="Pacific/Auckland"></span></p>
+<p>Jayden<br><a href="mailto:jayden@plainblackcreative.com">jayden@plainblackcreative.com</a></p>
+</div>
+<div>
+<h3>Devonport, Tasmania</h3>
+<p class="ab-clock" data-clock-wrap hidden><span class="office-clock" data-tz="Australia/Hobart"></span></p>
+<p>Ian<br><a href="mailto:ian@plainblackcreative.com">ian@plainblackcreative.com</a></p>
+</div>
+</div>
+<p class="ab-media"><a href="/media">Media enquiries, photos and logos</a></p>
 </div>
 </section>
 
