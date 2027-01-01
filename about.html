@@ -131,15 +131,21 @@
   gtag('config', 'G-GP1WQCC0DY');
 </script>
 <style>
-/* Page-specific: about. White, black and green sections, 1 Jan 2027. No hero class, so the shared header stays solid
-   over the white top of the page. */
-.site-header{background:rgba(14,26,20,.92)}
-.ab{padding:0;overflow:hidden;background:#fff;color:#000;text-wrap:pretty}
-.ab--black{background:#000;color:#fff}
-.ab--green{background:var(--mint);color:#000}
+/* Page-specific: about. Dark sections over the brand photos, the same treatment as Services and Work, 1 Jan 2027. */
+body{background:var(--ink-deep)}
+.ab{--wash:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.78) 50%,rgba(5,5,5,.55) 100%);
+  padding:0;overflow:hidden;background:var(--ink-deep);color:var(--paper-base);text-wrap:pretty;border-bottom:1px solid rgba(245,243,239,.10)}
+.ab-story{background:var(--wash),url('/assets/plainblack_asset_pack/website/section-1920x1080/pb-mess-to-control-section-1920x1080.webp') right center/cover no-repeat,var(--ink-deep)}
+.ab-duo{background:var(--wash),url('/assets/plainblack_asset_pack/website/section-1920x1080/pb-section-background-section-1920x1080.webp') right center/cover no-repeat,var(--ink-deep)}
+.ab-leo{background:linear-gradient(rgba(5,5,5,.84),rgba(5,5,5,.84)),url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-build-map-hero-1600x900.webp') center/cover no-repeat,var(--ink-deep)}
+.ab-both{background:var(--wash),url('/assets/plainblack_asset_pack/website/section-1920x1080/pb-underdog-toolkit-section-1920x1080.webp') right center/cover no-repeat,var(--ink-deep)}
+.ab-succeed{background:var(--wash),url('/assets/plainblack_asset_pack/website/section-1920x1080/pb-founder-desk-section-1920x1080.webp') right center/cover no-repeat,var(--ink-deep)}
+.ab-talk{background:var(--wash),url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-mess-to-control-hero-1600x900.webp') center/cover no-repeat,var(--ink-deep)}
+/* the photos hold still while the words scroll over them, as on the other pages (style.css, PARALLAX) */
+@media (min-width:1024px) and (prefers-reduced-motion:no-preference){.ab:not(.ab-person){background-attachment:fixed}}
 .ab-wrap{max-width:1200px;margin:0 auto;padding:clamp(72px,8vw,120px) 24px}
 .ab p{font-size:var(--t-body,17px);line-height:1.6;margin:0}
-.ab h1,.ab h2,.ab h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.ab h1,.ab h2,.ab h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;text-transform:none;text-wrap:balance;margin:0}
 .ab h1,.ab .ab-big{font-size:var(--t-display,34px);line-height:1.08}
 .ab h2,.ab h3{font-size:var(--t-h1,28px);line-height:1.12}
 .ab .ab-lead{font-size:var(--t-h3,20px);line-height:1.45}
@@ -148,28 +154,31 @@
 .ab-split{display:flex;flex-wrap:wrap;gap:32px clamp(40px,6vw,96px)}
 .ab-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px clamp(40px,6vw,96px)}
 .ab-pair>*{max-width:580px}
-.btn.ab-btn{align-self:flex-start;min-height:52px;margin-top:8px;background:#000;color:#fff;font-size:var(--t-body,17px)}
-.btn.ab-btn:hover{background:var(--mint);color:#000}
-.ab--green .btn.ab-btn:hover{background:#fff}
-.ab a:focus-visible,.ab button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.ab .btn.ab-btn:focus-visible{outline-color:#000}
+.btn.ab-btn{align-self:flex-start;min-height:52px;margin-top:8px;background:var(--mint);color:var(--ink-deep);font-size:var(--t-body,17px)}
+.btn.ab-btn:hover{background:var(--paper-base);color:var(--ink-deep)}
+.ab a:focus-visible,.ab button:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
 
-/* hero: Jayden and Ian as yin and yang */
+/* hero: Jayden and Ian as yin and yang. It starts under the see-through header, like the other pages' heroes. */
+.ab-hero{margin-top:calc(var(--header-height) * -1);padding-top:var(--header-height);
+  background:linear-gradient(90deg,rgba(5,5,5,.85) 0%,rgba(5,5,5,.6) 50%,rgba(5,5,5,.2) 100%),url('/assets/plainblack_asset_pack/website/hero-1600x900/pb-section-background-hero-1600x900.webp') center/cover no-repeat,var(--ink-deep)}
 .ab-hero .ab-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px clamp(40px,5vw,80px);padding-top:clamp(40px,4vw,64px)}
 .ab-hero__words{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .ab-hero__words p{max-width:460px}
 .ab-yin{position:relative;flex:1.3 1 340px;min-width:0;max-width:640px;margin:0 auto;aspect-ratio:1}
+/* the pale disc is the line between the two halves; it fades in once they have met */
+.ab-yin::before{content:"";position:absolute;inset:1px;border-radius:50%;background:var(--paper-base);animation:ab-disc 1.7s}
+@keyframes ab-disc{0%,75%{opacity:0}}
 .ab-yin img{position:absolute;inset:0;width:100%;height:100%}
-.ab-yin img:first-child{animation:ab-west 1.3s cubic-bezier(.2,.8,.15,1)}
-.ab-yin img:last-child{animation:ab-east 1.3s cubic-bezier(.2,.8,.15,1)}
+.ab-yin img:first-of-type{animation:ab-west 1.3s cubic-bezier(.2,.8,.15,1)}
+.ab-yin img:last-of-type{animation:ab-east 1.3s cubic-bezier(.2,.8,.15,1)}
 /* both start black and white, then the colour fades in once the circle is on screen (script beside the pictures) */
 .ab-yin:not(.is-grey) img{transition:filter 2s ease-in-out}
 .ab-yin.is-grey img{filter:grayscale(1)}
 @keyframes ab-west{from{transform:translateX(-14%)}}
 @keyframes ab-east{from{transform:translateX(14%)}}
-@media (prefers-reduced-motion:reduce){.ab-yin img:first-child,.ab-yin img:last-child{animation:none}}
+@media (prefers-reduced-motion:reduce){.ab-yin::before,.ab-yin img:first-of-type,.ab-yin img:last-of-type{animation:none}}
 
-.ab-story .ab-wrap{padding-top:0;display:flex;flex-direction:column;gap:clamp(40px,4.5vw,64px)}
+.ab-story .ab-wrap{display:flex;flex-direction:column;gap:clamp(40px,4.5vw,64px)}
 .ab .ab-story__open{max-width:1040px;font-family:var(--font-display);font-weight:700;font-size:var(--t-h1,28px);line-height:1.24;letter-spacing:-.01em}
 .ab-story .ab-pair{gap:24px clamp(40px,6vw,96px)}
 
@@ -188,13 +197,12 @@
 .ab-person--flip .ab-stack{margin-left:auto}
 .ab-who{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
 .ab .ab-who p:last-child{font-size:var(--t-small,15px)}
-.ab--black .ab-who p:first-child{color:var(--mint)}
-.ab--black .ab-who p:last-child{color:#c4c4c4}
+.ab-who p:first-child{color:var(--mint)}
+.ab-who p:last-child{color:var(--paper-mid)}
 .ab .ab-quote{margin:16px 0;font-family:var(--font-display);font-style:italic;font-weight:700;font-size:var(--t-h1,28px);line-height:1.2;text-wrap:balance}
 .ab-nowrap{white-space:nowrap}
 .ab-social{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;width:44px;height:44px;margin:4px 0 0 -8px;padding:0;background:none;border:0;cursor:pointer}
 .ab-social img{width:28px;height:28px}
-.ab:not(.ab--black) .ab-social img{filter:brightness(0)}
 /* stacked: the photo keeps the whole face, the words line up with the rest of the page */
 @media(max-width:1100px){
 .ab-person__img{flex:1 1 100%;min-height:min(420px,100vw);max-height:640px;aspect-ratio:5/4}
@@ -203,9 +211,10 @@
 .ab-person--flip .ab-stack{margin-left:0}
 }
 
-/* Leonardo, with the golden spiral ending at his eye */
+/* Leonardo, with the golden spiral ending at his eye. The engraving is black ink, so a green glow sits behind it. */
 .ab-leo .ab-wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:48px clamp(40px,6vw,96px);padding-bottom:0}
 .ab-leo__img{position:relative;flex:1 1 340px;min-width:0;max-width:560px;aspect-ratio:720/762}
+.ab-leo__img::before{content:"";position:absolute;left:-4%;top:-10%;width:108%;aspect-ratio:1;background:radial-gradient(closest-side,var(--mint) 0%,var(--mint) 66%,rgba(62,207,142,.35) 84%,rgba(62,207,142,0) 100%)}
 .ab-leo__img img{position:absolute;inset:0;width:100%;height:100%}
 .ab-leo__img svg{position:absolute;left:-31.6%;top:14.2%;width:110%;height:auto;overflow:visible;transform:scaleY(-1)}
 .ab-leo .ab-stack{flex:1.3 1 400px;max-width:640px;padding-bottom:clamp(72px,7vw,104px)}
@@ -226,8 +235,8 @@
 .ab-offices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px clamp(40px,6vw,96px);margin-top:clamp(64px,7vw,104px)}
 .ab .ab-offices h3{font-family:var(--font-body);font-size:var(--t-h3,20px);letter-spacing:0;line-height:1.3}
 .ab .ab-offices .ab-clock{font-family:var(--font-display);font-weight:700;font-size:var(--t-h2,22px);line-height:1.2;margin:6px 0}
-.ab-offices a,.ab-media a{color:#000;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:9px 0}
-.ab-offices a:hover,.ab-media a:hover{color:#fff}
+.ab-offices a,.ab-media a{color:var(--paper-base);text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:9px 0}
+.ab-offices a:hover,.ab-media a:hover{color:var(--mint)}
 .ab .ab-media{margin-top:24px}
 
 /* ─── SCROLL LIGHTBOX (Leo's medieval LinkedIn) ─── */
@@ -333,7 +342,7 @@ body.scroll-lock{overflow:hidden}
 </nav>
 
 <!-- ─── PAGE HERO ─── -->
-<section class="ab ab-hero">
+<section class="page-hero ab ab-hero">
 <div class="ab-wrap">
 <div class="ab-hero__words">
 <h1 data-cms-editable="about-hero-headline" data-cms="about.headline" data-cms-label="Headline at the top">Good businesses deserve to be better known.</h1>
@@ -379,7 +388,7 @@ io.observe(c);
 </section>
 
 <!-- ─── TEAM ─── -->
-<section class="ab ab--black ab-duo">
+<section class="ab ab-duo">
 <div class="ab-wrap ab-split">
 <h2 class="ab-big" data-cms-editable="about-team-title">Yin and yang. Plus one honorary medieval mathematician.</h2>
 <div class="ab-stack">
@@ -389,7 +398,7 @@ io.observe(c);
 </div>
 </section>
 
-<article class="ab ab--black ab-person">
+<article class="ab ab-person">
 <div class="ab-person__img"><img src="/assets/about/jayden-brown.webp" width="1254" height="1254" alt="Jayden Brown, co-founder of PlainBlack in New Zealand" loading="lazy" decoding="async"></div>
 <div class="ab-person__words">
 <div class="ab-stack">
@@ -435,7 +444,7 @@ io.observe(c);
 </div>
 </article>
 
-<article class="ab ab--green ab-leo">
+<article class="ab ab-leo">
 <div class="ab-wrap">
 <div class="ab-leo__img">
 <img src="/assets/about/leonardo-fibonacci.webp" width="720" height="762" alt="Engraved portrait of Leonardo Fibonacci in a draped cap" loading="lazy" decoding="async">
@@ -457,7 +466,7 @@ io.observe(c);
 </article>
 
 <!-- ─── TOGETHER ─── -->
-<section class="ab ab--black ab-both">
+<section class="ab ab-both">
 <div class="ab-wrap">
 <div class="ab-split">
 <h2>What happens when you put the two of us together?</h2>
@@ -508,7 +517,7 @@ io.observe(c);
 </section>
 
 <!-- ─── TALK TO US ─── -->
-<section class="ab ab--green ab-talk">
+<section class="ab ab-talk">
 <div class="ab-wrap">
 <div class="ab-split">
 <h2>Tell us about your business.</h2>
