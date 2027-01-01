@@ -81,6 +81,15 @@ test('one confirmed enquiry produces one event; double clicks and repeated compl
   assert.doesNotMatch(JSON.stringify(p),/Private|private|@|\?/);assert.equal(f.nodes.successMsg.style.display,'block');
   assert.equal(f.calls[0][1].body.get('source_page'),'/services');assert.equal(f.calls[0][1].body.get('email'),'private@example.invalid');
 });
+test('contact form counts as contact; a named form counts as itself on its own page',async()=>{
+  const c=fixture({url:'https://www.plainblackcreative.com/contact'});c.submit();await tick();
+  assert.equal(c.events[0][2].form_id,'contact');assert.equal(c.events[0][2].page_location,'https://www.plainblackcreative.com/contact');
+  const b=fixture({url:'https://www.plainblackcreative.com/marketing?utm_source=google&email=private@example.invalid'});
+  b.context.PBEnquiry.confirmed('other','budget');b.context.PBEnquiry.confirmed('other','budget');
+  assert.equal(b.events.length,2);assert.equal(b.events[0][2].form_id,'budget');
+  assert.equal(b.events[0][2].page_location,'https://www.plainblackcreative.com/marketing');assert.equal(b.events[0][2].enquiry_campaign_source,'google');
+  assert.equal(b.events[1][1],'conversion');assert.doesNotMatch(JSON.stringify(b.events),/private|@/);
+});
 test('failed attempt followed by accepted retry counts exactly once',async()=>{
   let count=0;const f=fixture({fetcher:async()=>new Response(JSON.stringify({ok:++count>1}))});
   f.submit();await tick();f.submit();await tick();assert.equal(f.calls.length,2);assert.equal(f.events.length,2);
