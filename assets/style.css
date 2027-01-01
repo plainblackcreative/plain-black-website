@@ -62,7 +62,7 @@ body{
   font-family:var(--font-body);
   font-size:var(--t-body,17px);
   color:var(--ink);
-  background:var(--white);
+  background:var(--ink-deep);   /* dark: iPhone Safari paints its top and bottom bars with it */
   line-height:var(--lh-body);
   -webkit-font-smoothing:antialiased;
   font-synthesis:none;
@@ -290,6 +290,10 @@ a:hover{color:var(--mint)}
 
 /* Lock body scroll while drawer is open — set via JS */
 body.mobile-nav-open{overflow:hidden}
+/* Blog posts are read on white, edge to edge, over the dark page. */
+.post-layout{border-image:linear-gradient(var(--white),var(--white)) fill 0//0 100vmax}
+/* The header comes above the open drawer, so the menu button's cross shows and closes it. */
+body.mobile-nav-open .site-header{z-index:1002}
 
 /* ─── PULSE DOT ─── */
 .pulse-dot{
