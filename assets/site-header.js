@@ -112,7 +112,8 @@
         enquiry_campaign: state.campaign || '(not set)'
       };
     },
-    confirmed: function(interest){
+    // formId names a form that is not on /contact; it is counted on the page it was sent from.
+    confirmed: function(interest, formId){
       if(sent) return;
       sent = true;
       // Analytics failures must never turn an accepted enquiry into a form error.
@@ -121,8 +122,9 @@
         var data = this.context();
         var services = ['branding','ideaengine','website','brief','quotefilter','customtool','other'];
         data.service_interest = services.indexOf(interest) >= 0 ? interest : 'other';
-        data.form_id = 'contact';
-        data.page_location = location.origin + '/contact';
+        var form = label(formId) || 'contact';
+        data.form_id = form;
+        data.page_location = location.origin + (form === 'contact' ? '/contact' : current);
         data.page_referrer = previous ? location.origin + previous : '';
         window.gtag('event', 'generate_lead', data);
         window.gtag('event', 'conversion', { send_to: ADS_ENQUIRY });
